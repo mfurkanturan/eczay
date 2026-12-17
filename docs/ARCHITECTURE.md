@@ -293,9 +293,9 @@ Koşul sözlüğü kapalı ve sınırlıdır: yeni bir koşul türü eklemek gel
 
 **Not:** ABD NLM'nin RxNav etkileşim API'si 2024'te kapatıldı; ona güvenilmemeli.
 
-**A1'de ilaç listesi:** Ürün → etken madde → ATC eşlemesi TİTCK "E-Reçete İlaç Listesi"nden `scripts/urun-derle.mjs` ile üretilir (`kb/urunler-titck.json`, elle düzenlenmez). `kb/urunler.json` içindeki jenerik örnekler önde durur ve testlerde kullanılır.
+**A1'de ilaç listesi:** Ürün → etken madde → ATC eşlemesi TİTCK "E-Reçete İlaç Listesi"nden `scripts/urun-derle.mjs` ile yerelde üretilir (`kb/yerel/`, depoya girmez). Yayındaki site listeyi depoda taşımaz: eczacı kendi indirdiği TİTCK dosyasını yükler, liste yalnız onun tarayıcısında tutulur. `kb/urunler.json` içindeki jenerik örnekler önde durur ve testlerde kullanılır.
 
-**SUT kurallarının durumu:** 10 taslak kural vardır, onaylı kural yoktur.
+**Kuralların durumu (17.12.2026):** 539 SUT rapor kuralı, 52 etkileşim, 50 böbrek/karaciğer/gebelik ve 18 yaş kuralı vardır. Hepsi **taslaktır**, onaylı kural yoktur. Eczacı onayı Kurallar sayfasındaki "Doğru / Hatalı" düğmeleriyle toplanır (bkz. §15).
 
 **Strateji:** A1'de kamuya açık kaynaklar (SUT, EK-4/A, TİTCK) ile alan uzmanının girdiği kurallar kullanılır. Etkileşim verisinin lisansı netleşmeden ticari dağıtım yapılmaz.
 
@@ -314,7 +314,7 @@ Koşul sözlüğü kapalı ve sınırlıdır: yeni bir koşul türü eklemek gel
 
 **Altyapı (ücretsiz katmanlar):**
 - Eczacı arayüzü: statik site (GitHub Pages / Cloudflare Pages / Netlify ücretsiz katmanı)
-- Kural kaynağı (A1): Google Sheets
+- Kural kaynağı (A1): depodaki CSV tablosu (`kb/kaynak/`), Excel ya da Google Sheets ile düzenlenir
 - Merkez veritabanı (A2): Supabase ücretsiz katmanı (limitleri pilot için yeterli; aşılırsa yeniden değerlendirilir)
 - Masaüstü (A3): Tauri ve yerel OCR motoru (açık kaynak)
 - AI yardımcı: A1–A2'de kullanılmaz (ücretli API gerektirir). İhtiyaç olursa yerel/açık modeller değerlendirilir.
@@ -452,18 +452,19 @@ eczay/
 
 Aşağıdakiler bu dokümanda **önerilmiş ama henüz onaylanmamış** kararlardır:
 
-1. **Dağıtım modeli:** A (yerel motor + merkezden paket) önerildi.
-2. **Ortak anahtar:** ATC kodu önerildi.
-3. **A1 kural kaynağı:** Yapılandırılmış tablo (CSV) → JSON derleme uygulandı (`kb/kaynak/`); onay bekliyor.
-9. **SUT taslaklarının onayı:** 10 taslak kural (statin, yüksek doz statin, klopidogrel, YOAK, DPP-4, SGLT2) alan uzmanı onayı bekliyor. Belirsizlikler her satırın `not` sütununda.
-4. **Teknoloji:** TypeScript + React/Vite; A2'de Supabase Postgres önerildi.
-5. **Etkileşim kaynağı:** DDInter ile başlamak önerildi (lisans doğrulanana kadar yalnızca geliştirme ve pilot amaçlı).
-6. **MVP ilaç kapsamı:** En sık rapor hatası yapılan 30–50 ilaç.
-7. **Eşleme güven eşiği:** 0,9.
+1. **Kuralların onayı (en önemlisi):** 539 SUT kuralı ve 120 klinik kural taslak. Eczacı Kurallar sayfasında her kuralı "Doğru" ya da "Hatalı + not" diye işaretler, indirdiği CSV dosyası kurallara işlenir; onaylananlar `onayli` olur. Onaya kalan açık sorular: [eczaciya-sorulacaklar.md](eczaciya-sorulacaklar.md) ve [araştırma notu](arastirma/eczaci-sorulari-arastirma.md).
+2. **Dağıtım modeli:** A (yerel motor + merkezden paket) önerildi. Şu an motor ve kurallar statik sitenin içinde, tarayıcıda çalışıyor.
+3. **Ortak anahtar:** ATC kodu. Uygulamada kullanılıyor; onay bekliyor.
+4. **Teknoloji:** TypeScript + React/Vite uygulandı. A2'de Supabase Postgres önerildi.
+5. **Etkileşim kaynağı:** DDInter yalnız yerelde geliştirme için kullanılıyor (CC BY-NC-SA 4.0); yayına ve depoya girmiyor. Yayındaki 52 etkileşim kuralı elle yazıldı.
+6. **MVP ilaç kapsamı:** İlk öneri 30–50 ilaçtı; SUT 4.2 ve EK-4/E, EK-4/F'nin tamamı girildi (539 kural).
+7. **Eşleme güven eşiği:** 0,9 (uygulamada).
 8. **"Stanford" kaynağı:** Hangi kaynak kastedildiği netleştirilmeli.
 
 **Kesinleşen kararlar:**
 - ✅ **Ücretsiz model:** Ürün şimdilik ücretsiz; ücretli kaynak ve altyapı kullanılmaz (bkz. §6.1).
+- ✅ **A1 kural kaynağı:** CSV tablosu → JSON derleme (`kb/kaynak/`, `npm run kb:derle`).
+- ✅ **İlaç listesi depoda yok:** TİTCK listesi ve barkodlar yayınlanmaz; eczacı kendi dosyasını yükler.
 
 ---
 

@@ -122,6 +122,19 @@ export function Kontrol() {
   const eslesmeyen = bulgular.filter((b) => b.kuralId === "SIS/belirsiz" || b.kuralId === "SIS/taninmadi").length;
   const karar = kararVer(sayac, kontroller.length - tamamlanan, eslesmeyen, hayir);
 
+  /** İlaç satırındaki kısa durum: en ağır sorun ya da cevapsız soru sayısı. */
+  const ilacDurumu = (ad: string): ReactNode => {
+    const ilgili = bulgular.filter((b) => b.ilgiliIlaclar.includes(ad));
+    const uyari = ilgili.filter((b) => b.tur !== "kontrol");
+    if (uyari.some((b) => b.seviye === "engelleyici")) return <Rozet tur="engel">Engel</Rozet>;
+    const soru = ilgili.filter((b) => b.tur === "kontrol");
+    if (soru.some((b) => cevaplar[kontrolAnahtari(b)] === "hayir")) return <Rozet tur="engel">Hayır cevabı</Rozet>;
+    if (uyari.some((b) => b.seviye === "dikkat")) return <Rozet tur="kontrol">Dikkat</Rozet>;
+    const acik = soru.filter((b) => !cevaplar[kontrolAnahtari(b)]).length;
+    if (acik) return <Rozet tur="kontrol">{acik} soru</Rozet>;
+    return <Rozet tur="tamam">Sorun yok</Rozet>;
+  };
+
   // Liste kısalırsa son sayfada kal. Bulgular ağırdan hafife sıralıdır: engeller ilk sayfadadır.
   const sayfala = (adet: number, istenen: number) => {
     const sayisi = Math.max(1, Math.ceil(adet / SAYFA_BOYU));
@@ -288,6 +301,7 @@ export function Kontrol() {
                         no={i + 1}
                         satir={s}
                         raporVar={raporVar}
+                        durumu={ilacDurumu}
                         onChange={(deg) => guncelle(i, deg)}
                         onSil={() => degistir({ satirlar: satirlar.length > 1 ? satirlar.filter((_, j) => j !== i) : [bosSatir()] })}
                       />
@@ -538,10 +552,11 @@ function Sayac({ ad, deger, sinif }: { ad: string; deger: ReactNode; sinif: stri
   );
 }
 
-function IlacSatiri({ no, satir, raporVar, onChange, onSil }: {
+function IlacSatiri({ no, satir, raporVar, durumu, onChange, onSil }: {
   no: number;
   satir: Satir;
   raporVar: boolean;
+  durumu: (ad: string) => ReactNode;
   onChange: (d: Partial<Satir>) => void;
   onSil: () => void;
 }) {
@@ -550,9 +565,15 @@ function IlacSatiri({ no, satir, raporVar, onChange, onSil }: {
   const ilk = adaylar[0];
 
   let durum: ReactNode = null;
-  if (secili) durum = <span className="text-tamam">✓ {secili.ad}</span>;
+  const taninan = (ad: string) => (
+    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span className="text-tamam">✓ {ad}</span>
+      {durumu(ad)}
+    </span>
+  );
+  if (secili) durum = taninan(secili.ad);
   else if (!satir.sorgu.trim()) durum = null;
-  else if (ilk && ilk.guven >= ESLEME_ESIGI) durum = <span className="text-tamam">✓ {ilk.urun.ad}</span>;
+  else if (ilk && ilk.guven >= ESLEME_ESIGI) durum = taninan(ilk.urun.ad);
   else if (ilk)
     durum = (
       <select
