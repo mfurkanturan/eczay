@@ -3,7 +3,8 @@ import { Fragment, useState, type ReactNode } from "react";
 import type { SutKural } from "@eczay/engine";
 import { bilgiTabani } from "../../../../kb";
 import { Alinti, DurumRozeti } from "../ortak";
-import { Acilir, Girdi, SayfaBasligi, Sayfalama, Sekmeler, basHucre, cn, sayfaSinifi } from "../ui/bilesenler";
+import { Acilir, Dugme, Girdi, Liste, Rozet, SayfaBasligi, Sayfalama, Sekmeler, alanSinifi, basHucre, cn, sayfaSinifi } from "../ui/bilesenler";
+import { csvIndir, useGeriBildirim, type GeriBildirim } from "../geri-bildirim";
 
 const GRUPLAR = [
   ["SUT-4.2.28", "Kolesterol ilaçları"],
@@ -184,9 +185,15 @@ export function Kurallar() {
   const [ara, setAra] = useState("");
   const [sayfa, setSayfa] = useState(0);
   const [seciliAnahtar, setSeciliAnahtar] = useState<string>();
+  const [suzgec, setSuzgec] = useState<Suzgec>("hepsi");
+  const gb = useGeriBildirim();
   const secili = SEKMELER.find((s) => s.id === sekme)!;
   const kucuk = (s: string) => s.toLocaleLowerCase("tr-TR");
-  const gorunen = secili.satirlar.filter((s) => kucuk(`${s.grup} ${s.ad} ${s.ozet} ${s.sag}`).includes(kucuk(ara.trim())));
+  const gorunen = secili.satirlar.filter(
+    (s) => kucuk(`${s.grup} ${s.ad} ${s.ozet} ${s.sag}`).includes(kucuk(ara.trim())) && suzgecteMi(suzgec, gb.kayitlar[s.anahtar]),
+  );
+  const isaretli = Object.values(gb.kayitlar);
+  const hatali = isaretli.filter((g) => g.karar === "hatali").length;
   // Aynı gruptakiler yan yana dursun, sonra sayfalara bölünsün.
   const sirali = [...new Set(gorunen.map((s) => s.grup))].flatMap((g) => gorunen.filter((s) => s.grup === g));
   const sayfaSayisi = Math.max(1, Math.ceil(sirali.length / SAYFA_BOYU));
@@ -204,14 +211,44 @@ export function Kurallar() {
     // Dar ekranda ayrıntı tablonun altındadır: oraya kaydır.
     if (window.matchMedia("(max-width: 1023px)").matches) document.getElementById("kural-ayrinti")?.scrollIntoView({ behavior: "smooth" });
   };
+  /** İşaretledikten sonra sıradaki kurala geç: eczacı listeyi baştan sona hızlıca gezsin. */
+  const sonrakine = (anahtar: string) => {
+    const i = sirali.findIndex((s) => s.anahtar === anahtar);
+    const sonraki = sirali[i + 1];
+    if (!sonraki) return;
+    setSayfa(Math.floor((i + 1) / SAYFA_BOYU));
+    setSeciliAnahtar(sonraki.anahtar);
+  };
 
   return (
     <main className={sayfaSinifi}>
       <SayfaBasligi
         baslik="Kurallar"
         aciklama={<>Programın baktığı {SEKMELER.reduce((t, s) => t + s.satirlar.length, 0)} kural. {secili.not}</>}
-        eylem={<Girdi aria-label="Kurallarda ara" type="search" placeholder="İlaç, etken madde ya da SUT maddesi" value={ara} onChange={(e) => { setAra(e.target.value); setSayfa(0); }} className="sm:!w-80" />}
+        eylem={
+          <>
+            <Liste aria-label="Değerlendirmeye göre süz" value={suzgec} onChange={(e) => { setSuzgec(e.target.value as Suzgec); setSayfa(0); }} className="!w-auto">
+              <option value="hepsi">Bütün kurallar</option>
+              <option value="bakilmadi">Bakılmamış</option>
+              <option value="dogru">Doğru dedikleriniz</option>
+              <option value="hatali">Hatalı dedikleriniz</option>
+            </Liste>
+            <Girdi aria-label="Kurallarda ara" type="search" placeholder="İlaç, etken madde ya da SUT maddesi" value={ara} onChange={(e) => { setAra(e.target.value); setSayfa(0); }} className="sm:!w-80" />
+          </>
+        }
       />
+
+      {isaretli.length > 0 && (
+        <section aria-label="Eczacı değerlendirmesi" className="cerceve flex flex-wrap items-center gap-x-4 gap-y-2 bg-panel px-4 py-3">
+          <Rozet tur="tamam">{isaretli.length - hatali} doğru</Rozet>
+          <Rozet tur="engel">{hatali} hatalı</Rozet>
+          <p className="min-w-0 flex-[1_1_20rem] text-soluk">
+            Değerlendirmeleriniz bu cihazda saklanıyor. Bitince dosyayı indirip programı geliştirene iletin; kurallar ona göre düzeltilir.
+          </p>
+          <Dugme birincil onClick={() => csvIndir(gb.kayitlar, bilgiTabani.surum)}>Değerlendirmeyi indir</Dugme>
+          <Dugme onClick={() => { if (window.confirm(`${isaretli.length} değerlendirme bu cihazdan silinsin mi? Bu geri alınamaz.`)) gb.hepsiniSil(); }}>Hepsini sil</Dugme>
+        </section>
+      )}
 
       <Sekmeler
         etiket="Kural türü"
@@ -246,7 +283,7 @@ export function Kurallar() {
                       <tr className={cn(acik ? "bg-secili" : "hover:bg-yuz")}>
                         <td className="border-b border-[#f2f4f7] p-0">
                           <button type="button" aria-pressed={acik} onClick={() => sec(s.anahtar)} className="block w-full px-4 py-3 text-left">
-                            <span className="flex flex-wrap items-center gap-2 font-semibold">{s.ad}<OnayDurumu anahtar={s.anahtar} /></span>
+                            <span className="flex flex-wrap items-center gap-2 font-semibold">{s.ad}<OnayDurumu anahtar={s.anahtar} /><DegerlendirmeRozeti g={gb.kayitlar[s.anahtar]} /></span>
                             {s.ozet && <span className="block text-[13px] text-soluk">{s.ozet}</span>}
                           </button>
                         </td>
@@ -274,6 +311,16 @@ export function Kurallar() {
               {ayrinti.ozet && <p className="pt-1 text-soluk">{ayrinti.ozet}</p>}
             </div>
             <div className="flex flex-col gap-3 p-4">{ayrinti.detay}</div>
+            <Degerlendirme
+              key={ayrinti.anahtar}
+              g={gb.kayitlar[ayrinti.anahtar]}
+              sonrakiVar={sirali.findIndex((s) => s.anahtar === ayrinti.anahtar) < sirali.length - 1}
+              dogru={() => { gb.isaretle(ayrinti.anahtar, ayrinti.ad, "dogru"); sonrakine(ayrinti.anahtar); }}
+              hatali={() => gb.isaretle(ayrinti.anahtar, ayrinti.ad, "hatali", gb.kayitlar[ayrinti.anahtar]?.not ?? "")}
+              notYaz={(not) => gb.notYaz(ayrinti.anahtar, not)}
+              gerial={() => gb.kaldir(ayrinti.anahtar)}
+              sonraki={() => sonrakine(ayrinti.anahtar)}
+            />
           </aside>
         )}
       </div>
@@ -285,4 +332,53 @@ export function Kurallar() {
 function OnayDurumu({ anahtar }: { anahtar: string }) {
   const k = bilgiTabani.sutKurallari.find((x) => x.id === anahtar);
   return k?.durum === "onayli" ? <DurumRozeti durum="onayli" onayliDaGoster /> : null;
+}
+
+type Suzgec = "hepsi" | "bakilmadi" | "dogru" | "hatali";
+const suzgecteMi = (s: Suzgec, g?: GeriBildirim) =>
+  s === "hepsi" || (s === "bakilmadi" ? !g : g?.karar === s);
+
+function DegerlendirmeRozeti({ g }: { g?: GeriBildirim }) {
+  if (!g) return null;
+  return g.karar === "dogru" ? <Rozet tur="tamam">Doğru</Rozet> : <Rozet tur="engel">Hatalı</Rozet>;
+}
+
+/** Kural ayrıntısının altındaki eczacı değerlendirmesi. "Doğru" sıradaki kurala geçer; "Hatalı" not ister. */
+function Degerlendirme({ g, sonrakiVar, dogru, hatali, notYaz, gerial, sonraki }: {
+  g?: GeriBildirim;
+  sonrakiVar: boolean;
+  dogru: () => void;
+  hatali: () => void;
+  notYaz: (not: string) => void;
+  gerial: () => void;
+  sonraki: () => void;
+}) {
+  return (
+    <div className="flex flex-col gap-2.5 border-t border-acik-kenar p-4 print:hidden">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="ust-etiket">Eczacı değerlendirmesi</span>
+        <DegerlendirmeRozeti g={g} />
+      </div>
+      {!g && <p className="text-[13px] text-soluk">Kural SUT'a ve uygulamaya uyuyor mu? “Doğru” derseniz sıradaki kurala geçilir.</p>}
+      <div className="flex flex-wrap gap-2">
+        <Dugme birincil={g?.karar !== "hatali"} aria-pressed={g?.karar === "dogru"} onClick={dogru}>Kural doğru</Dugme>
+        <Dugme aria-pressed={g?.karar === "hatali"} onClick={hatali} className={cn(g?.karar === "hatali" && "!border-engel !bg-engel-zemin text-engel")}>Hatalı, not yaz</Dugme>
+        {g && <Dugme onClick={gerial}>Geri al</Dugme>}
+        {g && sonrakiVar && <Dugme onClick={sonraki} className="ml-auto">Sıradaki kural →</Dugme>}
+      </div>
+      {g?.karar === "hatali" && (
+        <label className="flex flex-col gap-1.5 text-[13px] font-medium">
+          Neresi hatalı? Doğrusu ne olmalı?
+          <textarea
+            rows={3}
+            defaultValue={g.not}
+            onChange={(e) => notYaz(e.target.value)}
+            placeholder="Örn. Çocuk nöroloğu da yazabilir; branş engeli yanlış."
+            className={cn(alanSinifi, "py-2")}
+          />
+          <span className="font-normal text-soluk">Not kendiliğinden kaydedilir.</span>
+        </label>
+      )}
+    </div>
+  );
 }
