@@ -1,0 +1,16 @@
+[
+  {
+    "id": "YAS-001", "atcOnek": ["N05BA"], "yasAlt": 65, "seviye": "dikkat",
+    "mesaj": "Yaşlı hastada benzodiazepinler sedasyon, düşme ve kırık riskini artırır.",
+    "oneri": "Gerekliliği ve dozu hekimle değerlendirin.",
+    "kaynak": { "ad": "ÖRNEK", "referans": "Alan uzmanının kendi ifadesiyle yazılmalı; yaşlıda uygunsuz ilaç kriterlerine atıf" },
+    "gecerlilik": { "baslangic": "2026-01-01", "bitis": null }, "ornek": true
+  },
+  {
+    "id": "YAS-002", "atcOnek": ["N02AX02"], "yasUst": 11, "seviye": "engelleyici",
+    "mesaj": "12 yaş altında kullanımı önerilmez.",
+    "oneri": "Hekimle alternatif analjezik konusunda görüşün.",
+    "kaynak": { "ad": "ÖRNEK", "referans": "KÜB'den doğrulanmalı" },
+    "gecerlilik": { "baslangic": "2026-01-01", "bitis": null }, "ornek": true
+  }
+]

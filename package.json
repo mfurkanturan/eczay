@@ -1,0 +1,11 @@
+{
+  "name": "eczay",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w @eczay/web",
+    "build": "npm run build -w @eczay/web",
+    "test": "npm test -w @eczay/engine",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

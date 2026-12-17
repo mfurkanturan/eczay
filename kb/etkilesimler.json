@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ETK-001", "atcA": "B01AA", "atcB": "M01A", "seviye": "dikkat",
+    "mekanizma": "Oral antikoagülan + NSAİİ: kanama riski artar.",
+    "oneri": "Mümkünse NSAİİ yerine alternatif analjezik; hekimle görüşün.",
+    "kaynak": { "ad": "ÖRNEK", "referans": "Doğrulanmamış örnek kayıt — alan uzmanı onayı gerekir" },
+    "gecerlilik": { "baslangic": "2026-01-01", "bitis": null }, "ornek": true
+  },
+  {
+    "id": "ETK-002", "atcA": "C10AA01", "atcB": "J01FA09", "seviye": "engelleyici",
+    "mekanizma": "Simvastatin + klaritromisin: CYP3A4 inhibisyonu, miyopati/rabdomiyoliz riski.",
+    "oneri": "Birlikte kullanılmamalı; tedavi süresince statin ara verme veya alternatif için hekimle görüşün.",
+    "kaynak": { "ad": "ÖRNEK", "referans": "Doğrulanmamış örnek kayıt — alan uzmanı onayı gerekir" },
+    "gecerlilik": { "baslangic": "2026-01-01", "bitis": null }, "ornek": true
+  },
+  {
+    "id": "ETK-003", "atcA": "B01AA", "atcB": "B01AC06", "seviye": "dikkat",
+    "mekanizma": "Oral antikoagülan + asetilsalisilik asit: kanama riski artar.",
+    "oneri": "Kombinasyonun bilinçli olduğunu hekimle teyit edin.",
+    "kaynak": { "ad": "ÖRNEK", "referans": "Doğrulanmamış örnek kayıt — alan uzmanı onayı gerekir" },
+    "gecerlilik": { "baslangic": "2026-01-01", "bitis": null }, "ornek": true
+  },
+  {
+    "id": "ETK-004", "atcA": "C09AA", "atcB": "C03DA", "seviye": "dikkat",
+    "mekanizma": "ACE inhibitörü + potasyum tutucu diüretik: hiperkalemi riski.",
+    "oneri": "Potasyum ve böbrek fonksiyonu izlemi önerilir.",
+    "kaynak": { "ad": "ÖRNEK", "referans": "Doğrulanmamış örnek kayıt — alan uzmanı onayı gerekir" },
+    "gecerlilik": { "baslangic": "2026-01-01", "bitis": null }, "ornek": true
+  },
+  {
+    "id": "ETK-005", "atcA": "N06AB", "atcB": "N02AX02", "seviye": "dikkat",
+    "mekanizma": "SSRI + tramadol: serotonin sendromu ve nöbet riski.",
+    "oneri": "Hastayı belirtiler konusunda bilgilendirin; hekimle görüşün.",
+    "kaynak": { "ad": "ÖRNEK", "referans": "Doğrulanmamış örnek kayıt — alan uzmanı onayı gerekir" },
+    "gecerlilik": { "baslangic": "2026-01-01", "bitis": null }, "ornek": true
+  }
+]

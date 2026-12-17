@@ -1,0 +1,17 @@
+[
+  { "id": "U001", "ad": "Warfarin 5 mg tablet", "form": "tablet", "etkenler": [{ "ad": "warfarin", "atc": "B01AA03", "miktarMg": 5 }] },
+  { "id": "U002", "ad": "İbuprofen 400 mg tablet", "form": "tablet", "etkenler": [{ "ad": "ibuprofen", "atc": "M01AE01", "miktarMg": 400 }] },
+  { "id": "U003", "ad": "Asetilsalisilik asit 100 mg tablet", "form": "tablet", "etkenler": [{ "ad": "asetilsalisilik asit", "atc": "B01AC06", "miktarMg": 100 }] },
+  { "id": "U004", "ad": "Metformin 500 mg tablet", "form": "tablet", "etkenler": [{ "ad": "metformin", "atc": "A10BA02", "miktarMg": 500 }] },
+  { "id": "U005", "ad": "Metformin 1000 mg tablet", "form": "tablet", "etkenler": [{ "ad": "metformin", "atc": "A10BA02", "miktarMg": 1000 }] },
+  { "id": "U006", "ad": "Klaritromisin 500 mg tablet", "form": "tablet", "etkenler": [{ "ad": "klaritromisin", "atc": "J01FA09", "miktarMg": 500 }] },
+  { "id": "U007", "ad": "Simvastatin 40 mg tablet", "form": "tablet", "etkenler": [{ "ad": "simvastatin", "atc": "C10AA01", "miktarMg": 40 }] },
+  { "id": "U008", "ad": "Atorvastatin 20 mg tablet", "form": "tablet", "etkenler": [{ "ad": "atorvastatin", "atc": "C10AA05", "miktarMg": 20 }] },
+  { "id": "U009", "ad": "Enalapril 10 mg tablet", "form": "tablet", "etkenler": [{ "ad": "enalapril", "atc": "C09AA02", "miktarMg": 10 }] },
+  { "id": "U010", "ad": "Spironolakton 25 mg tablet", "form": "tablet", "etkenler": [{ "ad": "spironolakton", "atc": "C03DA01", "miktarMg": 25 }] },
+  { "id": "U011", "ad": "Diazepam 10 mg tablet", "form": "tablet", "etkenler": [{ "ad": "diazepam", "atc": "N05BA01", "miktarMg": 10 }] },
+  { "id": "U012", "ad": "Sertralin 50 mg tablet", "form": "tablet", "etkenler": [{ "ad": "sertralin", "atc": "N06AB06", "miktarMg": 50 }] },
+  { "id": "U013", "ad": "Tramadol 50 mg kapsül", "form": "kapsül", "etkenler": [{ "ad": "tramadol", "atc": "N02AX02", "miktarMg": 50 }] },
+  { "id": "U014", "ad": "Klopidogrel 75 mg tablet", "form": "tablet", "etkenler": [{ "ad": "klopidogrel", "atc": "B01AC04", "miktarMg": 75 }] },
+  { "id": "U015", "ad": "Amlodipin 10 mg tablet", "form": "tablet", "etkenler": [{ "ad": "amlodipin", "atc": "C08CA01", "miktarMg": 10 }] }
+]

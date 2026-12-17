@@ -1,0 +1,29 @@
+[
+  {
+    "id": "SUT-ORN-001",
+    "ad": "ÖRNEK: Statinler — uzman raporu, tanı ve doz şartı",
+    "atcOnek": ["C10AA"],
+    "raporGerekli": true,
+    "icd10Herhangi": ["E78"],
+    "hekimBransHerhangi": ["Kardiyoloji", "İç Hastalıkları", "Endokrinoloji"],
+    "raporluDozKarsilar": true,
+    "raporSuresiGunMax": 365,
+    "yasMin": 18,
+    "kaynak": { "ad": "ÖRNEK", "referans": "Gerçek SUT maddesi değildir — biçim örneği" },
+    "gecerlilik": { "baslangic": "2026-01-01", "bitis": null },
+    "ornek": true
+  },
+  {
+    "id": "SUT-ORN-002",
+    "ad": "ÖRNEK: Klopidogrel — tanı ve branş şartı",
+    "atcOnek": ["B01AC04"],
+    "raporGerekli": true,
+    "icd10Herhangi": ["I21", "I25", "I63"],
+    "hekimBransHerhangi": ["Kardiyoloji", "Nöroloji", "İç Hastalıkları"],
+    "raporluDozKarsilar": false,
+    "raporSuresiGunMax": 365,
+    "kaynak": { "ad": "ÖRNEK", "referans": "Gerçek SUT maddesi değildir — biçim örneği" },
+    "gecerlilik": { "baslangic": "2026-01-01", "bitis": null },
+    "ornek": true
+  }
+]
