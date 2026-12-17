@@ -7,7 +7,7 @@ import { bosForm, bosSatir, doluSatirlar, formdanHamVaka, type Form, type RaporT
 import { ornekler } from "../ornekler";
 import { Alinti, DurumRozeti } from "../ortak";
 import { ListeCubugu } from "./ListeCubugu";
-import { Acilir, Alan, Dugme, Girdi, Grup, Liste, Rozet, Sayfalama, Sekmeler, alanSinifi, cn, type RozetTuru } from "../ui/bilesenler";
+import { Acilir, Alan, Dugme, Girdi, Grup, Liste, Rozet, SayfaBasligi, Sayfalama, Sekmeler, alanSinifi, cn, type RozetTuru } from "../ui/bilesenler";
 
 // Bu ekranda hasta kimliği alanı YOKTUR (P1). Veri hiçbir yere gönderilmez; her şey tarayıcıda çalışır.
 
@@ -213,12 +213,14 @@ export function Kontrol() {
         ))}
       </datalist>
 
-      <main className="grid items-start gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] print:block">
+      <main className="grid items-start gap-5 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] print:block">
+        {/* Ortak düzen: başlık iki sütunun üstünde; sağ sütun soldaki ilk kartla aynı hizadan başlar. */}
+        <SayfaBasligi
+          className="lg:col-span-2 print:hidden"
+          baslik="Reçete kontrolü"
+          aciklama="Bilgileri girdikçe sonuç kendiliğinden hesaplanır. Hasta adı ve kimlik numarası istenmez."
+        />
         <div className="flex min-w-0 flex-col gap-4 print:hidden">
-          <div>
-            <h1 className="text-[22px] font-bold leading-tight">Reçete kontrolü</h1>
-            <p className="pt-1 text-soluk">Bilgileri girdikçe sonuç kendiliğinden hesaplanır. Hasta adı ve kimlik numarası istenmez.</p>
-          </div>
 
           <Grup no={1} baslik="Hasta">
             <div className="grid gap-3.5 sm:grid-cols-[10rem_5rem_1fr]">
@@ -315,8 +317,7 @@ export function Kontrol() {
         <div id="sonuc" className="flex min-w-0 scroll-mt-14 flex-col gap-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto print:max-h-none">
           {!ilacVar ? (
             <>
-              <section className="cerceve flex flex-col gap-2.5 bg-panel p-4">
-                <h2 className="text-[15px] font-semibold">Program neye bakar?</h2>
+              <Grup baslik="Program neye bakar?" govde="flex flex-col gap-2.5 p-4">
                 <ul className="flex list-disc flex-col gap-1 pl-5 text-ikincil">
                   <li>SUT rapor şartları</li>
                   <li>Birlikte verilmeyen ilaçlar</li>
@@ -324,7 +325,7 @@ export function Kontrol() {
                   <li>Alerji ve aynı etken maddenin tekrarı</li>
                 </ul>
                 <p className="text-[13px] text-soluk">Reçeteden okuyamadığı koşulları size soru olarak sorar. Sonuç, ilaç girildiğinde burada görünür.</p>
-              </section>
+              </Grup>
               <ListeCubugu />
               <Grup baslik="Örnek reçeteyle deneyin" govde="">
                 <ul>

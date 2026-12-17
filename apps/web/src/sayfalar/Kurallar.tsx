@@ -3,7 +3,7 @@ import { Fragment, useState, type ReactNode } from "react";
 import type { SutKural } from "@eczay/engine";
 import { bilgiTabani } from "../../../../kb";
 import { Alinti, DurumRozeti } from "../ortak";
-import { Acilir, Girdi, Sayfalama, Sekmeler, basHucre, cn } from "../ui/bilesenler";
+import { Acilir, Girdi, SayfaBasligi, Sayfalama, Sekmeler, basHucre, cn, sayfaSinifi } from "../ui/bilesenler";
 
 const GRUPLAR = [
   ["SUT-4.2.28", "Kolesterol ilaçları"],
@@ -206,16 +206,12 @@ export function Kurallar() {
   };
 
   return (
-    <main className="flex flex-col gap-4 px-4 py-5 sm:px-6">
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="min-w-0 flex-[1_1_24rem]">
-          <h1 className="text-[22px] font-bold leading-tight">Kurallar</h1>
-          <p className="pt-1 text-soluk">
-            Programın baktığı {SEKMELER.reduce((t, s) => t + s.satirlar.length, 0)} kural. {secili.not}
-          </p>
-        </div>
-        <Girdi aria-label="Kurallarda ara" type="search" placeholder="İlaç, etken madde ya da SUT maddesi" value={ara} onChange={(e) => { setAra(e.target.value); setSayfa(0); }} className="sm:!w-80" />
-      </div>
+    <main className={sayfaSinifi}>
+      <SayfaBasligi
+        baslik="Kurallar"
+        aciklama={<>Programın baktığı {SEKMELER.reduce((t, s) => t + s.satirlar.length, 0)} kural. {secili.not}</>}
+        eylem={<Girdi aria-label="Kurallarda ara" type="search" placeholder="İlaç, etken madde ya da SUT maddesi" value={ara} onChange={(e) => { setAra(e.target.value); setSayfa(0); }} className="sm:!w-80" />}
+      />
 
       <Sekmeler
         etiket="Kural türü"

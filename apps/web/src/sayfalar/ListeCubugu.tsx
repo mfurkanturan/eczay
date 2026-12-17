@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { bilgiTabani } from "../../../../kb";
 import { kayitliListe, listeYukle, listeyiKaldir } from "../urun-listesi";
-import { Dugme, Rozet } from "../ui/bilesenler";
+import { Dugme, Grup, Rozet } from "../ui/bilesenler";
 
 export function ListeCubugu() {
   const girdi = useRef<HTMLInputElement>(null);
@@ -23,11 +23,12 @@ export function ListeCubugu() {
   }
 
   return (
-    <section className="cerceve flex flex-col gap-2.5 bg-panel p-4 print:hidden">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-[15px] font-semibold">İlaç listesi</h2>
-        <Rozet tur={liste ? "tamam" : "kontrol"}>{liste ? `${sayi} ilaç` : `${sayi} örnek ilaç`}</Rozet>
-      </div>
+    <Grup
+      className="print:hidden"
+      baslik="İlaç listesi"
+      sag={<Rozet tur={liste ? "tamam" : "kontrol"}>{liste ? `${sayi} ilaç` : `${sayi} örnek ilaç`}</Rozet>}
+      govde="flex flex-col gap-2.5 p-4"
+    >
       <p className="text-ikincil">
         {liste ? (
           <>Yüklü dosya: <span className="break-all">{liste.dosya.slice(0, 60)}</span></>
@@ -45,6 +46,6 @@ export function ListeCubugu() {
         {liste && <Dugme onClick={() => { listeyiKaldir(); location.reload(); }}>Listeyi kaldır</Dugme>}
       </div>
       {durum && <p role="status" className="text-engel">{durum}</p>}
-    </section>
+    </Grup>
   );
 }

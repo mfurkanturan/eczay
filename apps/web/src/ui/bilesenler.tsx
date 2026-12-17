@@ -19,6 +19,23 @@ export const alanSinifi = "min-h-9 w-full rounded-md border border-kenar bg-alan
 export const Girdi = ({ className, ...p }: ComponentProps<"input">) => <input className={cn(alanSinifi, className)} {...p} />;
 export const Liste = ({ className, ...p }: ComponentProps<"select">) => <select className={cn(alanSinifi, className)} {...p} />;
 
+/**
+ * Ortak düzen: her sayfa bununla başlar. Solda başlık ve tek satır açıklama, sağda sayfa eylemleri (alta hizalı).
+ * İçerik sütunları bunun altında, aynı hizadan başlar.
+ */
+export const SayfaBasligi = ({ baslik, aciklama, eylem, className }: { baslik: ReactNode; aciklama: ReactNode; eylem?: ReactNode; className?: string }) => (
+  <div className={cn("flex flex-wrap items-end gap-x-6 gap-y-3", className)}>
+    <div className="min-w-0 flex-[1_1_26rem]">
+      <h1 className="text-[22px] font-bold leading-tight">{baslik}</h1>
+      <p className="pt-1 text-soluk">{aciklama}</p>
+    </div>
+    {eylem && <div className="flex flex-wrap gap-2">{eylem}</div>}
+  </div>
+);
+
+/** Ortak düzen: sayfa gövdesi. Kenar 24 px, başlık ile içerik arası 20 px. */
+export const sayfaSinifi = "flex flex-col gap-5 px-4 py-6 sm:px-6";
+
 /** Kart: başlık satırı (isteğe bağlı numara, rozet, sağda not) ve içerik. */
 export const Grup = ({ baslik, no, rozet, sag, children, className, govde = "p-4" }: {
   baslik: ReactNode; no?: number; rozet?: ReactNode; sag?: ReactNode; children: ReactNode; className?: string; govde?: string;
