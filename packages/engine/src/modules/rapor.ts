@@ -60,7 +60,7 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
         ekle(
           "kombine",
           "bilgi",
-          `${ilac.ad} kombine ürün: "${k.ad}" kuralı bileşenlerinden biri için yazılmış, SUT metni kombine ürünü açıkça kapsamıyor. Bu şartları ve kombinasyona özel SUT maddesini elle kontrol edin.`,
+          `${ilac.ad} kombine ürün: "${k.ad}" kuralı bileşenlerinden biri için yazılmış, SUT metni bu karışık ilacı açıkça kapsamıyor. Kuralın şartlarını ve karışık ilaca özel SUT maddesini kontrol ettin mi, uygun mu?`,
           undefined,
           "kontrol",
         );
@@ -68,31 +68,31 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
       }
 
       if (k.minGucMg !== undefined && ilac.gucMg === undefined) {
-        ekle("guc", "bilgi", `${ilac.ad}: ilacın gücü okunamadı. ${k.minGucMg} mg ve üstüyse "${k.ad}" şartlarını kontrol edin.`, undefined, "kontrol");
+        ekle("guc", "bilgi", `${ilac.ad}: ilacın kaç mg olduğunu okuyamadım. ${k.minGucMg} mg ve üstüyse "${k.ad}" şartları sağlanıyor mu?`, undefined, "kontrol");
         continue;
       }
 
       // ---- 1. İlaca özgü sınırlar ----
       if (v.yas) {
         if (k.yasMin !== undefined && v.yas.yil < k.yasMin)
-          ekle("yas", "engelleyici", `${ilac.ad}: kural ${k.yasMin} yaş ve üstünü kapsıyor (hasta ${v.yas.yil}).`);
+          ekle("yas", "engelleyici", `${ilac.ad}: bu ilaç için hasta en az ${k.yasMin} yaşında olmalı. Hasta ${v.yas.yil} yaşında.`);
         if (k.yasMax !== undefined && v.yas.yil > k.yasMax)
-          ekle("yas", "engelleyici", `${ilac.ad}: kural ${k.yasMax} yaş ve altını kapsıyor (hasta ${v.yas.yil}).`);
+          ekle("yas", "engelleyici", `${ilac.ad}: bu ilaç en fazla ${k.yasMax} yaşındaki hastaya yazılır. Hasta ${v.yas.yil} yaşında.`);
       }
 
       if (k.maxGunlukDozMg !== undefined && typeof ilac.gunlukDozMg === "number" && ilac.gunlukDozMg > k.maxGunlukDozMg)
-        ekle("max-doz", "engelleyici", `${ilac.ad}: günlük doz ${ilac.gunlukDozMg} mg; bu ilaç için en fazla ${k.maxGunlukDozMg} mg/gün.`);
+        ekle("max-doz", "engelleyici", `${ilac.ad}: günde ${ilac.gunlukDozMg} mg yazılmış. En fazla ${k.maxGunlukDozMg} mg olabilir.`);
 
       if (k.maxKutu !== undefined && ilac.kutu !== undefined && ilac.kutu > k.maxKutu)
-        ekle("kutu", "engelleyici", `${ilac.ad}: ${ilac.kutu} kutu yazılmış; en fazla ${k.maxKutu} kutu.`);
+        ekle("kutu", "engelleyici", `${ilac.ad}: ${ilac.kutu} kutu yazılmış. En fazla ${k.maxKutu} kutu olabilir.`);
 
       (k.labSartlari ?? []).forEach((s, i) => {
         const sart = `${s.parametre} ${s.operator} ${s.deger} ${s.birim}`;
         const deger = v.lab[s.parametre];
         if (deger === undefined)
-          ekle(`lab-${i + 1}`, "bilgi", `${ilac.ad}: "${sart}" şartını rapordan/tahlilden doğrulayın.`, undefined, "kontrol");
+          ekle(`lab-${i + 1}`, "bilgi", `${ilac.ad}: raporda ya da tahlilde şu sağlanıyor mu: ${sart}?`, undefined, "kontrol");
         else if (!labKarsilar(deger, s))
-          ekle(`lab-${i + 1}`, "engelleyici", `${ilac.ad}: ${s.parametre} değeri ${deger} ${s.birim}; şart: ${sart}.`);
+          ekle(`lab-${i + 1}`, "engelleyici", `${ilac.ad}: tahlil uymuyor. ${s.parametre} ${deger} ${s.birim}, olması gereken: ${sart}.`);
       });
 
       // ---- 2. Rapor yolu ----
@@ -102,15 +102,15 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
       if (k.raporGerekli && !r) {
         const raporsuz = k.raporsuzReceteBranslari ?? [];
         if (raporsuz.length === 0) {
-          ekle("rapor-yok", "dikkat", `${ilac.ad} rapor gerektirir; rapor bilgisi girilmedi.`, "Rapor bilgilerini girip tekrar kontrol edin.");
+          ekle("rapor-yok", "dikkat", `${ilac.ad}: bu ilaç için rapor gerekir. Rapor bilgisi girmedin.`, "Rapor varsa bilgilerini yaz.");
           continue;
         }
         if (!receteBrans) {
           ekle(
             "rapor-yok",
             "dikkat",
-            `${ilac.ad}: rapor girilmedi. Raporsuz yalnızca şu branşlar yazabilir: ${raporsuz.join(", ")}.`,
-            "Reçete eden hekimin branşını veya rapor bilgilerini girin.",
+            `${ilac.ad}: rapor girmedin. Raporsuz yalnız şu doktorlar yazabilir: ${raporsuz.join(", ")}.`,
+            "İlacı yazan doktorun dalını ya da rapor bilgisini yaz.",
           );
           continue;
         }
@@ -118,8 +118,8 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
           ekle(
             "rapor-yok",
             "engelleyici",
-            `${ilac.ad}: rapor yok ve reçete eden branş (${receteBrans}) raporsuz yazabilecekler arasında değil.`,
-            `Raporsuz yazabilecek branşlar: ${raporsuz.join(", ")}`,
+            `${ilac.ad}: rapor yok. ${receteBrans} doktoru bu ilacı raporsuz yazamaz.`,
+            `Raporsuz yazabilenler: ${raporsuz.join(", ")}`,
           );
           continue;
         }
@@ -129,33 +129,33 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
       // ---- 3. Rapor içeriği ----
       if (k.raporGerekli && r) {
         if (k.raporTuru === "heyet") {
-          if (!r.turu) ekle("tur-yok", "bilgi", `${ilac.ad}: sağlık kurulu (heyet) raporu gerekir; rapor türü girilmedi.`);
+          if (!r.turu) ekle("tur-yok", "bilgi", `${ilac.ad}: heyet raporu gerekir. Rapor türünü seçmedin.`);
           else if (r.turu !== "heyet")
-            ekle("tur", "engelleyici", `${ilac.ad}: sağlık kurulu (heyet) raporu gerekir; girilen rapor uzman hekim raporu.`);
+            ekle("tur", "engelleyici", `${ilac.ad}: heyet raporu gerekir. Bu rapor tek doktor raporu.`);
         }
 
         if (k.icd10Herhangi?.length && r.icd10.length === 0) {
-          ekle("icd-yok", "bilgi", `${ilac.ad}: rapor tanısı (ICD-10) girilmedi, kontrol edilemedi.`);
+          ekle("icd-yok", "bilgi", `${ilac.ad}: rapordaki hastalık kodunu yazmadın, bakamadım.`);
         } else if (k.icd10Herhangi?.length) {
           const uyar = r.icd10.some((c) => k.icd10Herhangi!.some((p) => c.startsWith(p)));
           if (!uyar)
             ekle(
               "icd",
               "engelleyici",
-              `Rapordaki tanı (${r.icd10.join(", ")}) ${ilac.ad} için gereken tanılarla uyuşmuyor.`,
-              `Gereken tanı kodları: ${k.icd10Herhangi.join(", ")}`,
+              `Rapordaki hastalık kodu (${r.icd10.join(", ")}) ${ilac.ad} için uygun değil.`,
+              `Uygun kodlar: ${k.icd10Herhangi.join(", ")}`,
             );
         }
 
         if (k.hekimBransHerhangi?.length) {
           if (!r.hekimBrans) {
-            ekle("brans-yok", "bilgi", `${ilac.ad}: rapor hekim branşı girilmedi, kontrol edilemedi.`);
+            ekle("brans-yok", "bilgi", `${ilac.ad}: raporu hangi doktorun yazdığını girmedin, bakamadım.`);
           } else if (!bransIcinde(r.hekimBrans, k.hekimBransHerhangi)) {
             ekle(
               "brans",
               "engelleyici",
-              `Rapor branşı (${r.hekimBrans}) ${ilac.ad} için yetkili branşlar arasında değil.`,
-              `Rapor düzenleyebilecek branşlar: ${k.hekimBransHerhangi.join(", ")}. Yan dal uzmanları ana dalın yetkisini taşır (SUT 4.1.1(7)).`,
+              `${r.hekimBrans} doktoru ${ilac.ad} için rapor yazamaz.`,
+              `Raporu şu doktorlar yazabilir: ${k.hekimBransHerhangi.join(", ")}. Yan dal uzmanı da ana dalı gibi sayılır (SUT 4.1.1(7)).`,
             );
           }
         }
@@ -165,37 +165,37 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
             ekle(
               "sure",
               "engelleyici",
-              `Rapor ${trTarih(r.baslangic)} – ${trTarih(r.bitis)} arasında geçerli; reçete tarihi (${trTarih(tarih)}) bu aralıkta değil.`,
+              `Raporun tarihi uymuyor. Rapor ${trTarih(r.baslangic)} – ${trTarih(r.bitis)} arası geçerli, reçete ${trTarih(tarih)} tarihli.`,
             );
           if (k.raporSuresiGunMax !== undefined && gunFarki(r.baslangic, r.bitis) > k.raporSuresiGunMax)
-            ekle("sure-max", "engelleyici", `Rapor süresi ${gunFarki(r.baslangic, r.bitis)} gün; bu ilaç için en fazla ${k.raporSuresiGunMax} gün.`);
+            ekle("sure-max", "engelleyici", `Rapor ${gunFarki(r.baslangic, r.bitis)} günlük yazılmış. Bu ilaçta en fazla ${k.raporSuresiGunMax} gün olabilir.`);
         } else {
-          ekle("sure-yok", "bilgi", `${ilac.ad}: rapor tarihleri girilmedi, süre kontrol edilemedi.`);
+          ekle("sure-yok", "bilgi", `${ilac.ad}: raporun tarihlerini yazmadın, süresine bakamadım.`);
         }
 
         if (k.raporluDozKarsilar) {
           const rd = r.raporluDozlar.find((d) => ilac.atc.includes(d.atc));
           if (ilac.gunlukDozMg === "bilinmiyor" || !rd) {
-            ekle("doz-yok", "bilgi", `${ilac.ad}: reçete veya rapor dozu eksik, doz kontrol edilemedi.`);
+            ekle("doz-yok", "bilgi", `${ilac.ad}: doz bilgisi eksik, doza bakamadım.`);
           } else if (ilac.gunlukDozMg > rd.gunlukDozMg) {
             ekle(
               "doz",
               "engelleyici",
-              `${ilac.ad}: reçete dozu ${ilac.gunlukDozMg} mg/gün, rapordaki doz ${rd.gunlukDozMg} mg/gün.`,
-              "Rapor dozu güncellenmeli veya reçete dozu rapora uygun olmalı.",
+              `${ilac.ad}: reçetede günde ${ilac.gunlukDozMg} mg, raporda ${rd.gunlukDozMg} mg yazıyor.`,
+              "Ya rapor yenilenmeli ya da reçete rapordaki doza inmeli.",
             );
           }
         }
 
         if (k.raporluReceteBranslari?.length) {
           if (!receteBrans)
-            ekle("recete-brans-yok", "bilgi", `${ilac.ad}: reçete eden hekim branşı girilmedi, yetki kontrol edilemedi.`);
+            ekle("recete-brans-yok", "bilgi", `${ilac.ad}: ilacı hangi doktorun yazdığını girmedin, bakamadım.`);
           else if (!bransIcinde(receteBrans, k.raporluReceteBranslari))
             ekle(
               "recete-brans",
               "engelleyici",
-              `${ilac.ad}: reçete eden branş (${receteBrans}) bu rapora dayanarak yazmaya yetkili değil.`,
-              `Yetkili branşlar: ${k.raporluReceteBranslari.join(", ")}. Yan dal uzmanları ana dalın yetkisini taşır (SUT 4.1.1(7)).`,
+              `${ilac.ad}: ${receteBrans} doktoru bu raporla bu ilacı yazamaz.`,
+              `Yazabilenler: ${k.raporluReceteBranslari.join(", ")}. Yan dal uzmanı da ana dalı gibi sayılır (SUT 4.1.1(7)).`,
             );
         }
       }

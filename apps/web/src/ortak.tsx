@@ -1,7 +1,7 @@
 // Birden fazla sayfanın kullandığı küçük parçalar.
 import type { KuralDurumu } from "@eczay/engine";
 
-const DURUM_ETIKET: Record<KuralDurumu, string> = { ornek: "ÖRNEK KURAL", taslak: "TASLAK — ONAYSIZ", onayli: "ONAYLI" };
+const DURUM_ETIKET: Record<KuralDurumu, string> = { ornek: "DENEME KURALI", taslak: "ECZACI BAKMADI", onayli: "ECZACI ONAYLADI" };
 
 /** Kural durumu etiketi. Bulgularda onaylı kural etiket göstermez; kural listesinde gösterir. */
 export function DurumRozeti({ durum, onayliDaGoster }: { durum?: KuralDurumu; onayliDaGoster?: boolean }) {

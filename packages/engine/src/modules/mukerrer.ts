@@ -28,10 +28,10 @@ export function mukerrerKontrol(v: Vaka): Bulgu[] {
       modul: "mukerrer",
       kuralId: `MUK/${etkenler[0]}`,
       ilgiliIlaclar: adlar,
-      mesaj: `Aynı etken madde (${etkenler.join(", ")}) ${adlar.length} satırda: ${adlar.join(", ")}.`,
-      gerekce: "Aynı etken maddenin birden fazla üründen verilmesi doz aşımına yol açabilir.",
+      mesaj: `Aynı ilaç maddesi ${adlar.length} kez yazılmış (${etkenler.join(", ")}): ${adlar.join(", ")}.`,
+      gerekce: "Aynı madde iki kutudan alınırsa fazla gelebilir.",
       kaynak: { ad: "Sistem kuralı", referans: "Mükerrer etken madde", gecerlilik: "—" },
-      oneri: "Satırlardan birinin gerekli olup olmadığını kontrol edin.",
+      oneri: "İkisi de gerekli mi, bak.",
     };
   });
 }

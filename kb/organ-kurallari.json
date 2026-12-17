@@ -26,8 +26,8 @@
     "durum": "bobrek",
     "egfrAlt": 30,
     "seviye": "engelleyici",
-    "mesaj": "eGFR 30 mL/dk/1,73 m² altında metformin kontrendikedir (laktik asidoz riski).",
-    "oneri": "Metformin içeren ilacı vermeden hekime danışın; alternatif tedavi gerekir.",
+    "mesaj": "Böbrek süzme değeri (eGFR) 30 mL/dk/1,73 m² altındaysa metformin kullanılmamalı (kontrendike). Kanda asit birikmesi (laktik asidoz) riski var.",
+    "oneri": "Metformin içeren ilacı vermeden doktora danış. Başka bir tedavi gerekir.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Metformin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
@@ -64,8 +64,8 @@
     "durum": "bobrek",
     "egfrAlt": 45,
     "seviye": "dikkat",
-    "mesaj": "eGFR 30-45 aralığında metformine yeni başlanması önerilmez; kullanmakta olanlarda yarar/risk yeniden değerlendirilmelidir.",
-    "oneri": "Tedavinin yeni mi süregelen mi olduğunu ve dozu hekimle doğrulayın.",
+    "mesaj": "Böbrek süzme değeri (eGFR) 30-45 arasındaysa metformine yeni başlanması önerilmez. Zaten kullananlarda fayda ve risk yeniden değerlendirilmeli.",
+    "oneri": "Tedavi yeni mi, devam eden mi ve dozu ne, doktora sorup doğrula.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Metformin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
@@ -101,8 +101,8 @@
     ],
     "durum": "karaciger",
     "seviye": "dikkat",
-    "mesaj": "Karaciğer yetmezliğinde laktik asidoz riski arttığından metforminden kaçınılması önerilir.",
-    "oneri": "Karaciğer hastalığının ağırlığını öğrenin ve hekime danışın.",
+    "mesaj": "Karaciğer yetmezliğinde kanda asit birikmesi (laktik asidoz) riski arttığı için metforminden kaçınılması önerilir.",
+    "oneri": "Karaciğer hastalığının ne kadar ağır olduğunu öğren ve doktora danış.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Metformin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
@@ -120,8 +120,8 @@
     "durum": "bobrek",
     "egfrAlt": 45,
     "seviye": "engelleyici",
-    "mesaj": "eGFR 45 altında nitrofurantoin kontrendikedir; yalnızca seçilmiş hastada (eGFR 30-44, dirençli etkenli alt üriner enfeksiyon) 3-7 günlük kısa kür düşünülebilir.",
-    "oneri": "Hekimle alternatif antibiyotiği veya kısa kür gerekçesini netleştirin.",
+    "mesaj": "Böbrek süzme değeri (eGFR) 45 altındaysa nitrofurantoin kullanılmamalı (kontrendike). Sadece seçilmiş hastada (eGFR 30-44, dirençli mikroplu alt idrar yolu enfeksiyonu) 3-7 günlük kısa tedavi düşünülebilir.",
+    "oneri": "Doktorla başka antibiyotiği ya da kısa tedavinin sebebini netleştir.",
     "kaynak": {
       "ad": "MHRA Drug Safety Update: nitrofurantoin ve eGFR",
       "referans": "https://www.gov.uk/drug-safety-update/nitrofurantoin-now-contraindicated-in-most-patients-with-an-estimated-glomerular-filtration-rate-egfr-of-less-than-45-ml-min-1-73m2"
@@ -139,8 +139,8 @@
     "durum": "bobrek",
     "egfrAlt": 30,
     "seviye": "engelleyici",
-    "mesaj": "Ağır böbrek yetmezliğinde (kreatinin klerensi 30 mL/dk altı) dabigatran AB ürün bilgisine göre kontrendikedir.",
-    "oneri": "Kreatinin klerensini (Cockcroft-Gault) hesaplatın; hekimle başka antikoagülanı görüşün.",
+    "mesaj": "Ağır böbrek yetmezliğinde (kreatinin klerensi, yani böbrek süzme hızı, 30 mL/dk altı) dabigatran, AB ürün bilgisine göre kullanılmamalı (kontrendike).",
+    "oneri": "Böbrek süzme hızını (kreatinin klerensi, Cockcroft-Gault) hesaplat. Doktorla başka bir kan sulandırıcıyı konuş.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Pradaxa (dabigatran)",
       "referans": "https://www.medicines.org.uk/emc/product/4703/smpc"
@@ -158,8 +158,8 @@
     "durum": "bobrek",
     "egfrAlt": 15,
     "seviye": "dikkat",
-    "mesaj": "Kreatinin klerensi 15 mL/dk altında veya diyalizde rivaroksaban önerilmez.",
-    "oneri": "Kreatinin klerensini doğrulayıp hekime danışın.",
+    "mesaj": "Böbrek süzme hızı (kreatinin klerensi) 15 mL/dk altındaysa veya hasta diyalizdeyse rivaroksaban önerilmez.",
+    "oneri": "Böbrek süzme hızını (kreatinin klerensi) doğrula ve doktora danış.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Xarelto (rivaroksaban)",
       "referans": "https://www.medicines.org.uk/emc/product/2793/smpc"
@@ -177,8 +177,8 @@
     "durum": "bobrek",
     "egfrAlt": 15,
     "seviye": "dikkat",
-    "mesaj": "Kreatinin klerensi 15 mL/dk altında veya diyalizde apiksaban önerilmez (klinik deneyim yok).",
-    "oneri": "Kreatinin klerensini doğrulayıp hekime danışın.",
+    "mesaj": "Böbrek süzme hızı (kreatinin klerensi) 15 mL/dk altındaysa veya hasta diyalizdeyse apiksaban önerilmez (klinik deneyim yok).",
+    "oneri": "Böbrek süzme hızını (kreatinin klerensi) doğrula ve doktora danış.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Eliquis (apiksaban)",
       "referans": "https://www.medicines.org.uk/emc/product/4756/smpc"
@@ -196,8 +196,8 @@
     "durum": "bobrek",
     "egfrAlt": 15,
     "seviye": "dikkat",
-    "mesaj": "Kreatinin klerensi 15 mL/dk altında veya diyalizde edoksaban önerilmez.",
-    "oneri": "Kreatinin klerensini doğrulayıp hekime danışın.",
+    "mesaj": "Böbrek süzme hızı (kreatinin klerensi) 15 mL/dk altındaysa veya hasta diyalizdeyse edoksaban önerilmez.",
+    "oneri": "Böbrek süzme hızını (kreatinin klerensi) doğrula ve doktora danış.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Lixiana (edoksaban)",
       "referans": "https://www.medicines.org.uk/emc/product/6905/smpc"
@@ -215,8 +215,8 @@
     "durum": "bobrek",
     "egfrAlt": 30,
     "seviye": "dikkat",
-    "mesaj": "Kreatinin klerensi 30 mL/dk altında enoksaparinin atılımı uzar; doz azaltımı gerekir.",
-    "oneri": "Reçetedeki dozun böbrek fonksiyonuna göre ayarlandığını doğrulayın.",
+    "mesaj": "Böbrek süzme hızı (kreatinin klerensi) 30 mL/dk altındaysa enoksaparin vücuttan daha geç atılır. Doz azaltmak gerekir.",
+    "oneri": "Reçetedeki dozun böbreklerin çalışmasına göre ayarlandığını doğrula.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Enoksaparin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=45a66675-b159-42b8-9f18-ff80f28e1503"
@@ -241,8 +241,8 @@
     "durum": "bobrek",
     "egfrAlt": 30,
     "seviye": "engelleyici",
-    "mesaj": "Ağır böbrek yetmezliğinde (klerens 30 mL/dk altı) sistemik NSAİİ kullanılmamalıdır (kaynak: naproksen ürün bilgisi).",
-    "oneri": "NSAİİ dışı bir analjezik için hekimle görüşün.",
+    "mesaj": "Ağır böbrek yetmezliğinde (böbrek süzme hızı, klerens, 30 mL/dk altı) tüm vücuda etki eden ağrı kesici iltihap ilaçları (sistemik NSAİİ) kullanılmamalı (kaynak: naproksen ürün bilgisi).",
+    "oneri": "Bu gruptan (NSAİİ) olmayan bir ağrı kesici için doktorla konuş.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Naproksen 500 mg",
       "referans": "https://www.medicines.org.uk/emc/product/543/smpc"
@@ -263,8 +263,8 @@
     "durum": "bobrek",
     "egfrAlt": 45,
     "seviye": "dikkat",
-    "mesaj": "eGFR 45 altında sitagliptin dozu azaltılmalıdır (30-45 arası günde 50 mg, 30 altı günde 25 mg).",
-    "oneri": "Günlük toplam sitagliptin dozunu kontrol edin.",
+    "mesaj": "Böbrek süzme değeri (eGFR) 45 altındaysa sitagliptin dozu azaltılmalı (30-45 arası günde 50 mg, 30 altı günde 25 mg).",
+    "oneri": "Günlük toplam sitagliptin dozunu kontrol et.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Sitagliptin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6809489b-cd3e-468a-b59c-3d8f88fe1b92"
@@ -285,8 +285,8 @@
     "durum": "bobrek",
     "egfrAlt": 25,
     "seviye": "dikkat",
-    "mesaj": "eGFR 25 altında dapagliflozine yeni başlanması önerilmez; eGFR 45 altında kan şekeri kontrolüne katkısı da beklenmez.",
-    "oneri": "Kullanım amacını ve tedavinin yeni mi süregelen mi olduğunu hekimle doğrulayın.",
+    "mesaj": "Böbrek süzme değeri (eGFR) 25 altındaysa dapagliflozine yeni başlanması önerilmez. eGFR 45 altında kan şekerini düşürmeye katkısı da beklenmez.",
+    "oneri": "İlacın ne için verildiğini ve tedavinin yeni mi, devam eden mi olduğunu doktora sorup doğrula.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Dapagliflozin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8253a85e-7aa5-4dac-abaa-57f0dadcdd70"
@@ -307,8 +307,8 @@
     "durum": "bobrek",
     "egfrAlt": 35,
     "seviye": "dikkat",
-    "mesaj": "Kreatinin klerensi 35 mL/dk altında alendronat önerilmez.",
-    "oneri": "Böbrek fonksiyonunu doğrulayıp alternatif osteoporoz tedavisini hekimle görüşün.",
+    "mesaj": "Böbrek süzme hızı (kreatinin klerensi) 35 mL/dk altındaysa alendronat önerilmez.",
+    "oneri": "Böbreklerin çalışmasını doğrula. Başka bir kemik erimesi (osteoporoz) tedavisi için doktorla konuş.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Alendronat",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=69f9c6f8-a8df-4ddf-8fb1-2768eb099ada"
@@ -328,8 +328,8 @@
     "durum": "bobrek",
     "egfrAlt": 30,
     "seviye": "engelleyici",
-    "mesaj": "Ağır böbrek yetmezliğinde (eGFR 30 altı, diyaliz dahil) fenofibrat kontrendikedir.",
-    "oneri": "İlacı vermeden hekime danışın.",
+    "mesaj": "Ağır böbrek yetmezliğinde (eGFR 30 altı, diyaliz dahil) fenofibrat kullanılmamalı (kontrendike).",
+    "oneri": "İlacı vermeden doktora danış.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Fenofibrat",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=085109a6-f006-44f0-a170-980d8899a365"
@@ -347,8 +347,8 @@
     "durum": "bobrek",
     "egfrAlt": 30,
     "seviye": "dikkat",
-    "mesaj": "GFR 30 mL/dk altında duloksetinden kaçınılmalıdır.",
-    "oneri": "Hekimle alternatif tedaviyi görüşün.",
+    "mesaj": "Böbrek süzme değeri (GFR) 30 mL/dk altındaysa duloksetinden kaçınılmalı.",
+    "oneri": "Başka bir tedavi için doktorla konuş.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Duloksetin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00628e5e-4c5b-2573-e063-6294a90a0e3b"
@@ -367,8 +367,8 @@
     "durum": "bobrek",
     "egfrAlt": 60,
     "seviye": "dikkat",
-    "mesaj": "Kreatinin klerensi 60 mL/dk altında pregabalin dozu klerense göre azaltılmalıdır.",
-    "oneri": "Günlük toplam dozu böbrek fonksiyonuna göre hekimle doğrulayın.",
+    "mesaj": "Böbrek süzme hızı (kreatinin klerensi) 60 mL/dk altındaysa pregabalin dozu bu değere göre azaltılmalı.",
+    "oneri": "Günlük toplam dozun böbreklerin çalışmasına uygun olduğunu doktora sorup doğrula.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Pregabalin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=11034861-eef2-4996-8082-afc3c1769171"
@@ -387,8 +387,8 @@
     "durum": "bobrek",
     "egfrAlt": 30,
     "seviye": "dikkat",
-    "mesaj": "Ağır böbrek yetmezliğinde (klerens 30 altı, hemodiyalizde olmayan) rosuvastatin 5 mg ile başlanmalı ve günde 10 mg aşılmamalıdır.",
-    "oneri": "Reçetedeki rosuvastatin dozunu kontrol edin.",
+    "mesaj": "Ağır böbrek yetmezliğinde (klerens 30 altı, hemodiyalize girmeyen) rosuvastatine 5 mg ile başlanmalı ve günde 10 mg geçilmemeli.",
+    "oneri": "Reçetedeki rosuvastatin dozunu kontrol et.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Rosuvastatin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c919fc0-a3d7-4afb-968b-4ef0e447001c"
@@ -406,8 +406,8 @@
     "durum": "bobrek",
     "egfrAlt": 30,
     "seviye": "dikkat",
-    "mesaj": "Kreatinin klerensi 30 mL/dk altında lityum önerilmez; 30-89 arasında düşük dozla ve sık düzey takibiyle kullanılır.",
-    "oneri": "Serum lityum düzeyi takibini sorgulayın, hekime danışın.",
+    "mesaj": "Böbrek süzme hızı (kreatinin klerensi) 30 mL/dk altındaysa lityum önerilmez. 30-89 arasında düşük dozla ve kandaki düzeyi sık takip edilerek kullanılır.",
+    "oneri": "Kandaki lityum düzeyinin takip edilip edilmediğini sor ve doktora danış.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Lityum karbonat",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0daf09f8-d884-439d-aa5e-00d445edc38f"
@@ -424,8 +424,8 @@
     ],
     "durum": "karaciger",
     "seviye": "engelleyici",
-    "mesaj": "Karaciğer hastalığında veya belirgin karaciğer fonksiyon bozukluğunda valproat kontrendikedir.",
-    "oneri": "İlacı vermeden hekime danışın.",
+    "mesaj": "Karaciğer hastalığında veya karaciğerin belirgin şekilde iyi çalışmadığı durumda valproat kullanılmamalı (kontrendike).",
+    "oneri": "İlacı vermeden doktora danış.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Valproat sodyum",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d5fc1c1-d3c0-497e-971b-6c4dba9a3fad"
@@ -449,8 +449,8 @@
     ],
     "durum": "karaciger",
     "seviye": "dikkat",
-    "mesaj": "Aktif karaciğer hastalığında veya açıklanamayan, normalin üst sınırının 3 katını aşan transaminaz yüksekliğinde statin kontrendikedir (kaynak: atorvastatin).",
-    "oneri": "Hastalığın aktif olup olmadığını ve güncel karaciğer testlerini sorgulayın.",
+    "mesaj": "Aktif karaciğer hastalığında veya karaciğer testleri (transaminaz) sebebi bilinmeden normalin üst sınırının 3 katını aşmışsa statin kullanılmamalı (kontrendike) (kaynak: atorvastatin).",
+    "oneri": "Hastalığın aktif olup olmadığını ve son karaciğer testlerini sor.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Atorvastatin 40 mg",
       "referans": "https://www.medicines.org.uk/emc/product/4344/smpc"
@@ -469,8 +469,8 @@
     ],
     "durum": "karaciger",
     "seviye": "dikkat",
-    "mesaj": "Koagülopati ve klinik olarak anlamlı kanama riski taşıyan karaciğer hastalığında bu antikoagülanlar kontrendikedir (rivaroksabanda Child-Pugh B ve C siroz dahil).",
-    "oneri": "Child-Pugh sınıfını ve pıhtılaşma durumunu hekimle netleştirin.",
+    "mesaj": "Pıhtılaşma bozukluğu (koagülopati) ve önemli kanama riski olan karaciğer hastalığında bu kan sulandırıcılar kullanılmamalı (kontrendike) (rivaroksabanda Child-Pugh B ve C siroz dahil).",
+    "oneri": "Karaciğer hastalığının derecesini (Child-Pugh sınıfı) ve pıhtılaşma durumunu doktorla netleştir.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Xarelto (rivaroksaban); apiksaban ve edoksaban KÜB'leri aynı koşulu içerir",
       "referans": "https://www.medicines.org.uk/emc/product/2793/smpc"
@@ -487,8 +487,8 @@
     ],
     "durum": "karaciger",
     "seviye": "dikkat",
-    "mesaj": "Sağkalımı etkilemesi beklenen karaciğer yetmezliği veya hastalığında dabigatran kontrendikedir.",
-    "oneri": "Karaciğer hastalığının ağırlığını hekimle netleştirin.",
+    "mesaj": "Yaşam süresini etkilemesi beklenen karaciğer yetmezliği veya hastalığında dabigatran kullanılmamalı (kontrendike).",
+    "oneri": "Karaciğer hastalığının ne kadar ağır olduğunu doktorla netleştir.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Pradaxa (dabigatran)",
       "referans": "https://www.medicines.org.uk/emc/product/4703/smpc"
@@ -505,8 +505,8 @@
     ],
     "durum": "karaciger",
     "seviye": "dikkat",
-    "mesaj": "Kronik karaciğer hastalığı veya sirozda duloksetinden kaçınılmalıdır.",
-    "oneri": "Hekimle alternatif tedaviyi görüşün.",
+    "mesaj": "Uzun süreli (kronik) karaciğer hastalığında veya sirozda duloksetinden kaçınılmalı.",
+    "oneri": "Başka bir tedavi için doktorla konuş.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Duloksetin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00628e5e-4c5b-2573-e063-6294a90a0e3b"
@@ -525,8 +525,8 @@
     ],
     "durum": "karaciger",
     "seviye": "engelleyici",
-    "mesaj": "Aktif karaciğer hastalığında (açıklanamayan kalıcı enzim yüksekliği dahil) fenofibrat kontrendikedir.",
-    "oneri": "İlacı vermeden hekime danışın.",
+    "mesaj": "Aktif karaciğer hastalığında (sebebi bilinmeyen ve sürekli yüksek karaciğer enzimleri dahil) fenofibrat kullanılmamalı (kontrendike).",
+    "oneri": "İlacı vermeden doktora danış.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Fenofibrat",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=085109a6-f006-44f0-a170-980d8899a365"
@@ -550,8 +550,8 @@
     ],
     "durum": "karaciger",
     "seviye": "dikkat",
-    "mesaj": "Karaciğer yetmezliğinde NSAİİ kullanılmamalıdır (kaynak: naproksen ürün bilgisi).",
-    "oneri": "Yetmezliğin ağırlığını sorgulayın; alternatif analjezik için hekime danışın.",
+    "mesaj": "Karaciğer yetmezliğinde ağrı kesici iltihap ilaçları (NSAİİ) kullanılmamalı (kaynak: naproksen ürün bilgisi).",
+    "oneri": "Yetmezliğin ne kadar ağır olduğunu sor. Başka bir ağrı kesici için doktora danış.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Naproksen 500 mg",
       "referans": "https://www.medicines.org.uk/emc/product/543/smpc"
@@ -568,8 +568,8 @@
     ],
     "durum": "gebelik",
     "seviye": "engelleyici",
-    "mesaj": "Valproat doğumsal anomali (özellikle nöral tüp defekti) ve nörogelişimsel bozukluk riski taşır; doğurganlık çağındaki kadında gebelik önleme programı olmadan kullanılmamalıdır.",
-    "oneri": "Gebelik durumunu ve önleme programını doğrulayın; ilaç kendiliğinden kesilmemeli, acilen hekime yönlendirin.",
+    "mesaj": "Valproat bebekte doğuştan sakatlık (özellikle omurga ve beyin açıklığı, nöral tüp defekti) ve beyin gelişimi bozukluğu riski taşır. Çocuk doğurabilecek yaştaki kadında gebelik önleme programı olmadan kullanılmamalı.",
+    "oneri": "Gebelik durumunu ve önleme programını doğrula. İlaç kendiliğinden kesilmemeli, hastayı acil olarak doktora yönlendir.",
     "kaynak": {
       "ad": "MHRA Drug Safety Update: valproat gebelik önleme programı",
       "referans": "https://www.gov.uk/drug-safety-update/valproate-medicines-epilim-depakote-contraindicated-in-women-and-girls-of-childbearing-potential-unless-conditions-of-pregnancy-prevention-programme-are-met"
@@ -586,8 +586,8 @@
     ],
     "durum": "gebelik",
     "seviye": "engelleyici",
-    "mesaj": "İzotretinoin ağır doğumsal anomaliye yol açar; gebelikte kesinlikle kontrendikedir.",
-    "oneri": "İlacı vermeyin, hastayı hemen hekime yönlendirin.",
+    "mesaj": "İzotretinoin bebekte ağır doğuştan sakatlık yapar. Gebelikte kesinlikle kullanılmamalı (kontrendike).",
+    "oneri": "İlacı verme, hastayı hemen doktora yönlendir.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): İzotretinoin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9f1c8971-c6dc-4708-848b-5cee50b6c32a"
@@ -604,8 +604,8 @@
     ],
     "durum": "gebelik",
     "seviye": "engelleyici",
-    "mesaj": "Varfarin fetusa zarar verir ve gebelikte kontrendikedir; tek istisna yüksek tromboz riskli mekanik kalp kapağıdır.",
-    "oneri": "Mekanik kapak olup olmadığını öğrenin; kesmeden önce acilen hekime danışın.",
+    "mesaj": "Varfarin anne karnındaki bebeğe zarar verir ve gebelikte kullanılmamalı (kontrendike). Tek istisna, pıhtı riski yüksek mekanik kalp kapağıdır.",
+    "oneri": "Mekanik kalp kapağı olup olmadığını öğren. İlacı kesmeden önce acil olarak doktora danış.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Varfarin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3f1c3083-91d1-488c-ad07-b198fda21da6"
@@ -629,8 +629,8 @@
       3
     ],
     "seviye": "engelleyici",
-    "mesaj": "Gebeliğin 2. ve 3. trimesterinde ACE inhibitörü/ARB fetusta böbrek hasarı, oligohidramnios ve ölüme yol açabilir.",
-    "oneri": "İlacı vermeden hekime yönlendirin; gebelikte uygun bir antihipertansife geçilmeli.",
+    "mesaj": "Gebeliğin 2. ve 3. üç ayında (trimester) ACE inhibitörü/ARB tansiyon ilaçları anne karnındaki bebekte böbrek hasarına, bebeğin suyunun azalmasına (oligohidramnios) ve ölüme yol açabilir.",
+    "oneri": "İlacı vermeden doktora yönlendir. Gebeliğe uygun bir tansiyon ilacına geçilmeli.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Lisinopril kutulu uyarı (losartanda aynı uyarı var)",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03a497fe-fb09-4b2c-8ee0-2019600192b8"
@@ -653,8 +653,8 @@
       1
     ],
     "seviye": "dikkat",
-    "mesaj": "ACE inhibitörü/ARB gebelikte, kesinlikle gerekli olmadıkça kullanılmamalıdır; 1. trimesterde de anomali riski dışlanamamıştır.",
-    "oneri": "Gebeliği hekime bildirin; alternatif antihipertansif istenmeli.",
+    "mesaj": "ACE inhibitörü/ARB tansiyon ilaçları gebelikte, kesinlikle gerekmedikçe kullanılmamalı. İlk üç ayda (1. trimester) da sakatlık riski yok sayılamıyor.",
+    "oneri": "Gebeliği doktora bildir. Başka bir tansiyon ilacı istenmeli.",
     "kaynak": {
       "ad": "MHRA Drug Safety Update: ACE inhibitörü ve ARB gebelikte",
       "referans": "https://www.gov.uk/drug-safety-update/ace-inhibitors-and-angiotensin-ii-receptor-antagonists-not-for-use-in-pregnancy"
@@ -681,8 +681,8 @@
       3
     ],
     "seviye": "engelleyici",
-    "mesaj": "3. trimesterde (28. haftadan sonra) sistemik NSAİİ kontrendikedir: duktus arteriozusun erken kapanması, fetal böbrek bozukluğu, doğumun baskılanması.",
-    "oneri": "İlacı vermeyin; hekimle uygun analjeziği görüşün.",
+    "mesaj": "3. üç ayda (28. haftadan sonra) tüm vücuda etki eden ağrı kesici iltihap ilaçları (sistemik NSAİİ) kullanılmamalı (kontrendike). Bebeğin kalbindeki bir damar (duktus arteriozus) erken kapanabilir, bebeğin böbrekleri bozulabilir, doğum sancıları baskılanabilir.",
+    "oneri": "İlacı verme. Uygun ağrı kesiciyi doktorla konuş.",
     "kaynak": {
       "ad": "MHRA Drug Safety Update: gebeliğin 20. haftasından sonra NSAİİ",
       "referans": "https://www.gov.uk/drug-safety-update/non-steroidal-anti-inflammatory-drugs-nsaids-potential-risks-following-prolonged-use-after-20-weeks-of-pregnancy"
@@ -709,8 +709,8 @@
       2
     ],
     "seviye": "dikkat",
-    "mesaj": "Gebeliğin 20. haftasından itibaren NSAİİ kullanımı oligohidramnios ve fetal böbrek bozukluğu ile ilişkilidir.",
-    "oneri": "Gebelik haftasını sorun; gerekiyorsa en düşük doz ve en kısa süre, hekim kontrolünde.",
+    "mesaj": "Gebeliğin 20. haftasından itibaren ağrı kesici iltihap ilacı (NSAİİ) kullanımı, bebeğin suyunun azalması (oligohidramnios) ve bebekte böbrek bozukluğu ile ilişkilidir.",
+    "oneri": "Kaç haftalık gebe olduğunu sor. Gerekiyorsa en düşük doz ve en kısa süre, doktor kontrolünde.",
     "kaynak": {
       "ad": "MHRA Drug Safety Update: gebeliğin 20. haftasından sonra NSAİİ",
       "referans": "https://www.gov.uk/drug-safety-update/non-steroidal-anti-inflammatory-drugs-nsaids-potential-risks-following-prolonged-use-after-20-weeks-of-pregnancy"
@@ -734,8 +734,8 @@
     ],
     "durum": "gebelik",
     "seviye": "engelleyici",
-    "mesaj": "Statinler Birleşik Krallık ürün bilgisine göre gebelikte kontrendikedir (FDA etiketi 2. görüş olarak daha esnektir).",
-    "oneri": "Gebelik süresince tedaviye ara verilmesi için hekime yönlendirin.",
+    "mesaj": "Statinler (kolesterol ilaçları) Birleşik Krallık ürün bilgisine göre gebelikte kullanılmamalı (kontrendike). İkinci görüş olan FDA etiketi daha esnektir.",
+    "oneri": "Gebelik boyunca tedaviye ara verilmesi için doktora yönlendir.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Atorvastatin 40 mg",
       "referans": "https://www.medicines.org.uk/emc/product/4344/smpc"
@@ -753,8 +753,8 @@
     ],
     "durum": "gebelik",
     "seviye": "engelleyici",
-    "mesaj": "Metotreksat fetal ölüm ve anomaliye yol açar; kanser dışı hastalıklarda gebelikte kontrendikedir.",
-    "oneri": "İlacı vermeden hekime yönlendirin.",
+    "mesaj": "Metotreksat anne karnındaki bebeğin ölümüne ve sakatlığa yol açar. Kanser dışı hastalıklarda gebelikte kullanılmamalı (kontrendike).",
+    "oneri": "İlacı vermeden doktora yönlendir.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Metotreksat",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e"
@@ -771,8 +771,8 @@
     ],
     "durum": "gebelik",
     "seviye": "engelleyici",
-    "mesaj": "Topiramat doğumsal anomali ve nörogelişimsel risk taşır; gebelikte ve gebelik önleme programı olmayan doğurganlık çağındaki kadında kontrendikedir.",
-    "oneri": "İlaç kendiliğinden kesilmemeli; hastayı acilen hekime yönlendirin.",
+    "mesaj": "Topiramat bebekte doğuştan sakatlık ve beyin gelişimi (nörogelişimsel) riski taşır. Gebelikte ve gebelik önleme programı olmayan, çocuk doğurabilecek yaştaki kadında kullanılmamalı (kontrendike).",
+    "oneri": "İlaç kendiliğinden kesilmemeli. Hastayı acil olarak doktora yönlendir.",
     "kaynak": {
       "ad": "MHRA Drug Safety Update: topiramat güvenlik önlemleri",
       "referans": "https://www.gov.uk/drug-safety-update/topiramate-topamax-introduction-of-new-safety-measures-including-a-pregnancy-prevention-programme"
@@ -789,8 +789,8 @@
     ],
     "durum": "gebelik",
     "seviye": "engelleyici",
-    "mesaj": "Mikofenolat yüksek düşük ve anomali riski taşır; nakil reddini önleyecek başka uygun tedavi bulunmadıkça gebelikte kullanılmamalıdır.",
-    "oneri": "Gebelik testi ve korunma durumunu doğrulayın, hekime yönlendirin.",
+    "mesaj": "Mikofenolat yüksek düşük (bebek kaybı) ve sakatlık riski taşır. Organ nakli reddini önleyecek başka uygun bir tedavi bulunmadıkça gebelikte kullanılmamalı.",
+    "oneri": "Gebelik testini ve korunma durumunu doğrula, doktora yönlendir.",
     "kaynak": {
       "ad": "MHRA Drug Safety Update: mikofenolat gebelik önleme",
       "referans": "https://www.gov.uk/drug-safety-update/mycophenolate-mofetil-mycophenolic-acid-new-pregnancy-prevention-advice-for-women-and-men"
@@ -811,8 +811,8 @@
       3
     ],
     "seviye": "dikkat",
-    "mesaj": "Tetrasiklinler gebeliğin ikinci yarısında kalıcı diş renklenmesine ve iskelet gelişiminde gecikmeye yol açabilir.",
-    "oneri": "Hekimle alternatif antibiyotik görüşün.",
+    "mesaj": "Tetrasiklin grubu antibiyotikler gebeliğin ikinci yarısında bebekte kalıcı diş renk değişikliğine ve kemik gelişiminde gecikmeye yol açabilir.",
+    "oneri": "Başka antibiyotik için doktorla konuş.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Doksisiklin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a18d4c7-9484-4d3e-b61b-e81fe63fefec"
@@ -832,8 +832,8 @@
       3
     ],
     "seviye": "dikkat",
-    "mesaj": "Nitrofurantoin doğuma yakın dönemde (38-42. hafta) ve doğum sırasında yenidoğanda hemolitik anemi riski nedeniyle kontrendikedir.",
-    "oneri": "Gebelik haftasını sorun; 38. hafta ve sonrasıysa vermeyin, hekime danışın.",
+    "mesaj": "Nitrofurantoin doğuma yakın dönemde (38-42. hafta) ve doğum sırasında kullanılmamalı (kontrendike). Yeni doğan bebekte kan hücrelerinin parçalanması (hemolitik anemi) riski var.",
+    "oneri": "Kaç haftalık gebe olduğunu sor. 38. hafta ve sonrasıysa verme, doktora danış.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Nitrofurantoin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4e06b31e-cc49-4526-beb6-e77021823aa9"
@@ -851,8 +851,8 @@
     ],
     "durum": "gebelik",
     "seviye": "engelleyici",
-    "mesaj": "Rivaroksaban ve edoksaban gebelikte kontrendikedir (plasentadan geçiş, kanama riski).",
-    "oneri": "Hekime yönlendirin; antikoagülasyon kesintiye uğramadan alternatife geçilmeli.",
+    "mesaj": "Rivaroksaban ve edoksaban gebelikte kullanılmamalı (kontrendike). İlaç bebeğe geçer (plasentadan), kanama riski var.",
+    "oneri": "Doktora yönlendir. Kan sulandırıcı tedavi ara vermeden başka ilaca geçilmeli.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Xarelto (rivaroksaban); edoksaban (Lixiana) KÜB'ü de aynıdır",
       "referans": "https://www.medicines.org.uk/emc/product/2793/smpc"
@@ -870,8 +870,8 @@
     ],
     "durum": "gebelik",
     "seviye": "dikkat",
-    "mesaj": "Gebelikte dabigatran açıkça gerekli olmadıkça kullanılmamalı, apiksabandan kaçınılması tercih edilmelidir.",
-    "oneri": "Hekime danışın; antikoagülasyonu kendiliğinden kesmeyin.",
+    "mesaj": "Gebelikte dabigatran açıkça gerekli olmadıkça kullanılmamalı. Apiksabandan da kaçınmak tercih edilmeli.",
+    "oneri": "Doktora danış. Kan sulandırıcıyı kendiliğinden kesme.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Eliquis (apiksaban); dabigatran için Pradaxa KÜB",
       "referans": "https://www.medicines.org.uk/emc/product/4756/smpc"
@@ -895,8 +895,8 @@
       3
     ],
     "seviye": "dikkat",
-    "mesaj": "Dapagliflozin özellikle 2. ve 3. trimesterde fetal böbrek gelişimi açısından risk taşır.",
-    "oneri": "Gebelikte uygun antidiyabetik tedavi için hekime yönlendirin.",
+    "mesaj": "Dapagliflozin özellikle 2. ve 3. üç ayda (trimester) anne karnındaki bebeğin böbrek gelişimi için risk taşır.",
+    "oneri": "Gebeliğe uygun bir şeker ilacı tedavisi için doktora yönlendir.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Dapagliflozin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8253a85e-7aa5-4dac-abaa-57f0dadcdd70"
@@ -914,7 +914,7 @@
     "durum": "emzirme",
     "seviye": "engelleyici",
     "mesaj": "İzotretinoin kullanırken emzirme önerilmez.",
-    "oneri": "Hekime yönlendirin.",
+    "oneri": "Doktora yönlendir.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): İzotretinoin",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9f1c8971-c6dc-4708-848b-5cee50b6c32a"
@@ -932,8 +932,8 @@
     ],
     "durum": "emzirme",
     "seviye": "engelleyici",
-    "mesaj": "Metotreksat kullanırken ve son dozdan sonra 1 hafta emzirilmemelidir.",
-    "oneri": "Hekime yönlendirin.",
+    "mesaj": "Metotreksat kullanırken ve son dozdan sonra 1 hafta emzirilmemeli.",
+    "oneri": "Doktora yönlendir.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Metotreksat",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e"
@@ -953,8 +953,8 @@
     ],
     "durum": "emzirme",
     "seviye": "engelleyici",
-    "mesaj": "Tramadol kullanırken emzirme önerilmez: bebekte aşırı uyku hali ve solunum baskılanması olabilir.",
-    "oneri": "Hekimle opioid olmayan alternatif görüşün.",
+    "mesaj": "Tramadol kullanırken emzirme önerilmez. Bebekte aşırı uyku hali ve solunum yavaşlaması olabilir.",
+    "oneri": "Opioid olmayan başka bir seçeneği doktorla konuş.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Tramadol",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=16053b28-c759-4914-93e6-2de0afe72445"
@@ -976,8 +976,8 @@
     ],
     "durum": "emzirme",
     "seviye": "engelleyici",
-    "mesaj": "Kodein kullanırken emzirme önerilmez: bazı annelerde morfine hızlı dönüşüm bebekte ölümcül solunum baskılanmasına yol açabilir.",
-    "oneri": "Kodein içermeyen bir seçenek için hekime danışın.",
+    "mesaj": "Kodein kullanırken emzirme önerilmez. Bazı annelerde kodein hızla morfine dönüşür ve bebekte ölümcül solunum yavaşlamasına yol açabilir.",
+    "oneri": "Kodein içermeyen bir seçenek için doktora danış.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Kodein sülfat",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5819bdf7-300e-45b8-8f3a-447b53656293"
@@ -994,8 +994,8 @@
     ],
     "durum": "emzirme",
     "seviye": "engelleyici",
-    "mesaj": "Amiodaron süte geçer (bebekte hipotiroidi, bradikardi bildirilmiştir); emzirme önerilmez.",
-    "oneri": "Hekime yönlendirin.",
+    "mesaj": "Amiodaron anne sütüne geçer (bebekte tiroidin az çalışması, yani hipotiroidi, ve kalp yavaşlaması, yani bradikardi bildirilmiştir). Emzirme önerilmez.",
+    "oneri": "Doktora yönlendir.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Amiodaron",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51a88e8e-da02-4b97-9e7e-442fbffd908d"
@@ -1012,8 +1012,8 @@
     ],
     "durum": "emzirme",
     "seviye": "dikkat",
-    "mesaj": "Lityum süte yüksek oranda geçer; emzirme önerilmez, emzirilecekse bebek toksisite için yakından izlenmelidir.",
-    "oneri": "Hekim ve çocuk doktoru takibini doğrulayın.",
+    "mesaj": "Lityum anne sütüne yüksek oranda geçer. Emzirme önerilmez. Emzirilecekse bebek zehirlenme (toksisite) için yakından takip edilmeli.",
+    "oneri": "Doktor ve çocuk doktoru takibi olduğunu doğrula.",
     "kaynak": {
       "ad": "FDA ürün bilgisi (DailyMed): Lityum karbonat",
       "referans": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0daf09f8-d884-439d-aa5e-00d445edc38f"
@@ -1037,8 +1037,8 @@
     ],
     "durum": "emzirme",
     "seviye": "dikkat",
-    "mesaj": "Statin kullanırken emzirme önerilmez (ürün bilgisine göre kontrendike).",
-    "oneri": "Emzirme süresince tedaviye ara verilmesini hekimle görüşün.",
+    "mesaj": "Statin (kolesterol ilacı) kullanırken emzirme önerilmez (ürün bilgisine göre kontrendike, yani kullanılmamalı).",
+    "oneri": "Emzirme boyunca tedaviye ara verilmesini doktorla konuş.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Atorvastatin 40 mg",
       "referans": "https://www.medicines.org.uk/emc/product/4344/smpc"
@@ -1056,8 +1056,8 @@
     ],
     "durum": "emzirme",
     "seviye": "engelleyici",
-    "mesaj": "Rivaroksaban ve edoksaban emzirmede kontrendikedir.",
-    "oneri": "Emzirme veya tedavi kararı için hekime yönlendirin.",
+    "mesaj": "Rivaroksaban ve edoksaban emzirirken kullanılmamalı (kontrendike).",
+    "oneri": "Emzirme mi tedavi mi kararı için doktora yönlendir.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Xarelto (rivaroksaban); edoksaban (Lixiana) KÜB'ü de aynıdır",
       "referans": "https://www.medicines.org.uk/emc/product/2793/smpc"
@@ -1074,8 +1074,8 @@
     ],
     "durum": "emzirme",
     "seviye": "dikkat",
-    "mesaj": "Dabigatran tedavisi sırasında emzirme bırakılmalıdır.",
-    "oneri": "Hekime danışın.",
+    "mesaj": "Dabigatran tedavisi sırasında emzirme bırakılmalı.",
+    "oneri": "Doktora danış.",
     "kaynak": {
       "ad": "Birleşik Krallık KÜB (emc): Pradaxa (dabigatran)",
       "referans": "https://www.medicines.org.uk/emc/product/4703/smpc"

@@ -36,7 +36,7 @@ export function organKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
         modul: "organ",
         kuralId: k.id,
         ilgiliIlaclar: [ilac.ad],
-        mesaj: `${ilac.ad} (${AD[durum]}${durum === "bobrek" ? `, eGFR ${egfr}` : ""}): ${k.mesaj}${belirsiz ? " Trimester girilmedi." : ""}`,
+        mesaj: `${ilac.ad} (${AD[durum]}${durum === "bobrek" ? `, eGFR ${egfr}` : ""}): ${k.mesaj}${belirsiz ? " Gebeliğin kaçıncı döneminde olduğunu seçmedin." : ""}`,
         gerekce: k.mesaj,
         kaynak: kaynakYaz(k.kaynak, k.gecerlilik),
         ...(k.oneri ? { oneri: k.oneri } : {}),
@@ -56,10 +56,10 @@ export function organKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
       modul: "organ",
       kuralId: "ORG/egfr-yok",
       ilgiliIlaclar: egfrsiz.map((e) => e.ad),
-      mesaj: `${egfrsiz.map((e) => e.ad).join(", ")}: böbrek fonksiyonuna bağlı kural var; eGFR girilmediği için kontrol edilmedi.`,
-      gerekce: "Sorun yok anlamına gelmez.",
+      mesaj: `${egfrsiz.map((e) => e.ad).join(", ")}: bu ilaçta böbreğe bakmak gerek. Böbrek tahlili (eGFR) yazmadığın için bakamadım.`,
+      gerekce: "Sorun yok demek değil.",
       kaynak: kaynakYaz(ilk.k.kaynak, ilk.k.gecerlilik),
-      oneri: "Biliniyorsa eGFR değerini girin.",
+      oneri: "Biliyorsan eGFR sayısını yaz.",
     });
   return out;
 }

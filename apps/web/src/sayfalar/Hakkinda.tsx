@@ -1,18 +1,18 @@
 import { Grup, basHucre, hucre } from "../ui/bilesenler";
 
 const BILGILER = [
-  ["Neyi kontrol eder?", "SUT rapor şartları (rapor türü, branş, süre, doz), ilaç etkileşimi, ilaç alerjisi, yaşa uygunluk, böbrek, karaciğer, gebelik ve emzirme uygunsuzluğu ve aynı etken maddenin iki kez yazılması."],
-  ["Nasıl karar verir?", "Kararı yazılı kurallar verir, yapay zekâ değil. Her uyarının kaynağı ve gerekçesi sonuç ekranındaki ayrıntı bölümünde görünür."],
-  ["Hasta verisi", "Ad, kimlik numarası veya adres sorulmaz. Girilen her şey tarayıcıda kalır; sunucuya veri gönderilmez."],
-  ["Kurulum", "Kurulum yoktur: bilgisayar, tablet veya telefonun tarayıcısında çalışır."],
-  ["Demo sınırları", "Kuralların tümü taslak ya da örnektir; alan uzmanı onayı beklemektedir. Araç hiçbir zaman “sorun yok” demez ve mesleki değerlendirmenin yerine geçmez."],
+  ["Ne işe yarar?", "İlacı vermeden önce reçetede bir sorun var mı diye bakar: rapor uyuyor mu, iki ilaç birlikte içilir mi, hastaya alerji, yaş, böbrek, karaciğer ya da gebelik yüzünden dokunur mu, aynı ilaç iki kez yazılmış mı."],
+  ["Kim karar veriyor?", "Sen. Program yalnız yazılı kurallara bakar, tahmin yürütmez. Her uyarının altında nereden bildiği yazar."],
+  ["Hasta bilgisi", "İsim, kimlik numarası, adres sorulmaz. Yazdıkların bu cihazda kalır, hiçbir yere gönderilmez."],
+  ["Kurmak gerekir mi?", "Hayır. Telefonda ya da bilgisayarda internet tarayıcısından açılır."],
+  ["Dikkat", "Bu bir deneme. Kurallara henüz bir eczacı bakmadı. Program hiçbir zaman “sorun yok” demez."],
 ] as const;
 
 export function Hakkinda() {
   return (
     <main className="p-3">
-      <Grup baslik="Program hakkında" className="max-w-3xl">
-        <p className="mb-2">Eczacının reçeteyi karşılamadan önce rapor uygunluğunu ve olası riskleri görmesi için hazırlanmış karar destek aracı.</p>
+      <Grup baslik="Bu nedir?" className="max-w-3xl">
+        <p className="mb-2">Eczacıya yardım eden bir kontrol listesi.</p>
         <div className="cerceve">
           <table className="w-full border-collapse">
             <tbody>
@@ -25,7 +25,7 @@ export function Hakkinda() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3"><a href="#kontrol" className="tiklanir inline-flex min-h-8 items-center !border-vurgu !bg-vurgu px-4 text-white">Kontrole başla</a></p>
+        <p className="mt-3"><a href="#kontrol" className="tiklanir inline-flex min-h-8 items-center !border-vurgu !bg-vurgu px-4 text-white">Reçeteye bak</a></p>
       </Grup>
     </main>
   );

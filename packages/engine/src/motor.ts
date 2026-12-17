@@ -21,8 +21,8 @@ function sistemKontrol(v: Vaka): Bulgu[] {
         modul: "sistem",
         kuralId: "SIS/taninmadi",
         ilgiliIlaclar: [ilac.ad],
-        mesaj: `"${ilac.ad}" tanınmadı; bu ilaç için hiçbir kontrol yapılamadı.`,
-        gerekce: "İlaç bilgi tabanında bulunamadı. Sorun yok anlamına gelmez.",
+        mesaj: `"${ilac.ad}" ilacını tanıyamadım. Ona hiç bakamadım.`,
+        gerekce: "İlaç listemde yok. Sorun yok demek değil.",
         kaynak,
       });
     if (ilac.durum === "belirsiz")
@@ -31,9 +31,9 @@ function sistemKontrol(v: Vaka): Bulgu[] {
         modul: "sistem",
         kuralId: "SIS/belirsiz",
         ilgiliIlaclar: [ilac.ad],
-        mesaj: `"${ilac.ad}" bir ürünle kesin eşleşmedi; listeden seçim yapılana kadar kontrol edilmedi.`,
+        mesaj: `"${ilac.ad}" hangi ilaç, emin olamadım. Listeden seçene kadar bakmıyorum.`,
         gerekce:
-          "Birden çok ürüne benziyor veya yazılan güç ürünle uyuşmuyor. Eşleme güveni eşiğin altındayken otomatik seçim yapılmaz.",
+          "Birkaç ilaca benziyor ya da yazdığın mg uymuyor. Tahminle seçmem.",
         kaynak,
       });
     if (ilac.bilinmeyenBilesen) {
@@ -43,8 +43,8 @@ function sistemKontrol(v: Vaka): Bulgu[] {
         modul: "sistem",
         kuralId: "SIS/bilesen",
         ilgiliIlaclar: [ilac.ad],
-        mesaj: `"${ilac.ad}" kombine ürün; şu bileşenler için kontrol yapılamadı: ${[...new Set(adlar)].join(", ")}.`,
-        gerekce: "Bileşenin tekli ATC kodu bilinmiyor. Sorun yok anlamına gelmez.",
+        mesaj: `"${ilac.ad}" karışık bir ilaç; içindeki şunlara bakamadım: ${[...new Set(adlar)].join(", ")}.`,
+        gerekce: "Bu maddeyi tanımıyorum. Sorun yok demek değil.",
         kaynak,
       });
     }
@@ -55,8 +55,8 @@ function sistemKontrol(v: Vaka): Bulgu[] {
       modul: "sistem",
       kuralId: "SIS/yas-yok",
       ilgiliIlaclar: [],
-      mesaj: "Yaş girilmedi veya geçersiz; yaşa bağlı kontroller yapılmadı.",
-      gerekce: "Yaş kontrolleri yaş bilgisi olmadan çalışmaz.",
+      mesaj: "Yaşı yazmadın (ya da yanlış). Yaşla ilgili şeylere bakamadım.",
+      gerekce: "Yaşı bilmeden buna bakamam.",
       kaynak,
     });
   return out;
@@ -75,10 +75,10 @@ export function degerlendir(v: Vaka, bt: BilgiTabani): Bulgu[] {
         modul: "sistem",
         kuralId: "SIS/tarih-yok",
         ilgiliIlaclar: [],
-        mesaj: "Reçete tarihi girilmedi veya geçersiz; hiçbir kural değerlendirilmedi.",
-        gerekce: "Kuralların geçerliliği reçete tarihine bağlıdır.",
+        mesaj: "Reçete tarihi yok ya da yanlış. Hiçbir şeye bakamadım.",
+        gerekce: "Hangi kuralın geçerli olduğu tarihe bağlı.",
         kaynak: { ad: "Sistem kuralı", referans: "Güvenli varsayılan (P7)", gecerlilik: "—" },
-        oneri: "Reçete tarihini girin.",
+        oneri: "Reçete tarihini yaz.",
       },
     ];
   }

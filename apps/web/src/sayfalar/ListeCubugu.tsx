@@ -11,12 +11,12 @@ export function ListeCubugu() {
 
   async function sec(dosya: File | undefined) {
     if (!dosya) return;
-    setDurum("Okunuyor…");
+    setDurum("Okuyorum…");
     try {
       await listeYukle(dosya);
       location.reload();
     } catch (e) {
-      setDurum(e instanceof Error ? e.message : "Dosya okunamadı.");
+      setDurum(e instanceof Error ? e.message : "Bu dosyayı okuyamadım.");
       if (girdi.current) girdi.current.value = "";
     }
   }
@@ -25,18 +25,18 @@ export function ListeCubugu() {
     <div className="cerceve mx-3 mt-3 flex flex-wrap items-center gap-2 bg-panel px-4 py-2 print:hidden">
       <p className="mr-auto min-w-0">
         {liste ? (
-          <>İlaç listesi: <strong>{bilgiTabani.urunler.length.toLocaleString("tr-TR")} ürün</strong> <span className="text-soluk">({liste.dosya.slice(0, 40)})</span></>
+          <><strong>{bilgiTabani.urunler.length.toLocaleString("tr-TR")} ilaç</strong> tanıyorum <span className="text-soluk">({liste.dosya.slice(0, 40)})</span></>
         ) : (
           <>
-            Şu an yalnız <strong>{bilgiTabani.urunler.length} örnek ilaç</strong> tanınıyor. Tam liste için{" "}
-            <a className="text-vurgu underline" href="https://www.titck.gov.tr/dinamikmodul/43" target="_blank" rel="noreferrer">TİTCK sayfasından</a>{" "}
-            güncel Excel dosyasını indirip yükleyin; dosya cihazınızdan çıkmaz.
+            Şimdi yalnız <strong>{bilgiTabani.urunler.length} örnek ilaç</strong> tanıyorum. Hepsini tanımam için{" "}
+            <a className="text-vurgu underline" href="https://www.titck.gov.tr/dinamikmodul/43" target="_blank" rel="noreferrer">şu sayfadan</a>{" "}
+            en yeni Excel dosyasını indir, sonra düğmeye bas. Dosya bu cihazda kalır.
           </>
         )}
       </p>
       <input ref={girdi} type="file" accept=".xlsx" className="sr-only" tabIndex={-1} aria-label="TİTCK ilaç listesi dosyası" onChange={(e) => void sec(e.target.files?.[0])} />
-      <Dugme onClick={() => girdi.current?.click()}>{liste ? "Listeyi değiştir" : "İlaç listesi yükle"}</Dugme>
-      {liste && <Dugme onClick={() => { listeyiKaldir(); location.reload(); }}>Kaldır</Dugme>}
+      <Dugme onClick={() => girdi.current?.click()}>{liste ? "Başka dosya seç" : "İlaç dosyasını seç"}</Dugme>
+      {liste && <Dugme onClick={() => { listeyiKaldir(); location.reload(); }}>Listeyi sil</Dugme>}
       {durum && <p role="status" className="w-full text-engel">{durum}</p>}
     </div>
   );

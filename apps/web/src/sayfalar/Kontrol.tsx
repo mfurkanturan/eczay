@@ -15,12 +15,19 @@ type Seviye = Bulgu["seviye"];
 const bugun = () => new Date().toISOString().slice(0, 10);
 
 const SEVIYE: Record<Seviye, { etiket: string; rozet: string; serit: string }> = {
-  engelleyici: { etiket: "Engel", rozet: "bg-engel text-white", serit: "border-l-engel" },
+  engelleyici: { etiket: "Verme", rozet: "bg-engel text-white", serit: "border-l-engel" },
   dikkat: { etiket: "Dikkat", rozet: "bg-dikkat-zemin text-dikkat", serit: "border-l-dikkat" },
   bilgi: { etiket: "Bilgi", rozet: "bg-bilgi-zemin text-bilgi", serit: "border-l-bilgi" },
 };
 
-const RAPOR_TURLERI = [["uzman", "Uzman hekim raporu"], ["heyet", "Sağlık kurulu (heyet) raporu"]] as const;
+type Cevap = "evet" | "hayir" | "yok";
+const CEVAPLAR: ReadonlyArray<readonly [Cevap, string, string]> = [
+  ["evet", "Evet", "!border-tamam !bg-tamam text-white"],
+  ["hayir", "Hayır", "!border-engel !bg-engel text-white"],
+  ["yok", "Bu hastada yok", "!border-marka !bg-marka text-white"],
+];
+
+const RAPOR_TURLERI = [["uzman", "Tek doktor raporu"], ["heyet", "Heyet raporu (birkaç doktor)"]] as const;
 
 const LAB_BIRIM: Record<string, string> = {
   LDL: "mg/dL", HbA1c: "%", eGFR: "mL/dk/1,73m²", kreatinin: "mg/dL", ALT: "U/L", AST: "U/L",
@@ -47,16 +54,17 @@ interface Karar {
 }
 
 /** Tek bakışta okunan sonuç. "Sorun yok" asla denmez (P7). */
-function kararVer(sayac: Record<Seviye, number>, bekleyen: number, eslesmeyen: number): Karar {
-  if (sayac.engelleyici > 0)
-    return { tur: "engel", baslik: `${sayac.engelleyici} engel var`, alt: "Reçete bu hâliyle karşılanmamalı; aşağıdaki maddelere bakın." };
+function kararVer(sayac: Record<Seviye, number>, bekleyen: number, eslesmeyen: number, hayir: number): Karar {
+  const sorun = sayac.engelleyici + hayir;
+  if (sorun > 0)
+    return { tur: "engel", baslik: `Bu hâliyle verme: ${sorun} sorun var`, alt: hayir ? "“Hayır” dediğin şartlar ve kırmızı maddeler çözülmeli." : "Aşağıdaki kırmızı maddelere bak." };
   if (eslesmeyen > 0)
-    return { tur: "dikkat", baslik: `${eslesmeyen} ilaç kontrol edilemedi`, alt: "İlacı seçin ya da adını düzeltin; bu satırlar denetlenmedi." };
-  if (sayac.dikkat > 0)
-    return { tur: "dikkat", baslik: "Kontrol gerekli", alt: `${sayac.dikkat} dikkat uyarısı var.` };
+    return { tur: "dikkat", baslik: `${eslesmeyen} ilacı tanıyamadım`, alt: "İlacı listeden seç ya da adını düzelt. O ilaca hiç bakılmadı." };
   if (bekleyen > 0)
-    return { tur: "dikkat", baslik: "Elle kontrol bekliyor", alt: `${bekleyen} madde işaretlenmedi.` };
-  return { tur: "temiz", baslik: "Tanımlı kurallarda uyarı yok", alt: "Yalnızca bilgi tabanındaki kurallar için geçerlidir." };
+    return { tur: "dikkat", baslik: `Sıra sende: ${bekleyen} soru kaldı`, alt: "Rapora bakıp aşağıdaki soruları cevapla." };
+  if (sayac.dikkat > 0)
+    return { tur: "dikkat", baslik: "Vermeden önce bak", alt: `${sayac.dikkat} dikkat uyarısı var.` };
+  return { tur: "temiz", baslik: "Bildiğim kurallarda sorun çıkmadı", alt: "Bu “her şey tamam” demek değil; yalnız kayıtlı kurallara bakılır." };
 }
 
 const KARAR_STIL: Record<Karar["tur"], { kutu: string; simge: string }> = {
@@ -70,7 +78,7 @@ export function Kontrol() {
   const [girisSekmesi, setGirisSekmesi] = useState("elle");
   const [yapistirMetni, setYapistirMetni] = useState("");
   const [yapistirNotu, setYapistirNotu] = useState("");
-  const [isaretli, setIsaretli] = useState<Record<string, boolean>>({});
+  const [cevaplar, setCevaplar] = useState<Record<string, Cevap>>({});
   const [kopyaNotu, setKopyaNotu] = useState("");
 
   const { tarih, yas, receteBrans, satirlar, raporVar, raporTuru, icd, brans, raporBas, raporBit, lab } = form;
@@ -95,13 +103,15 @@ export function Kontrol() {
     dikkat: uyarilar.filter((b) => b.seviye === "dikkat").length,
     bilgi: uyarilar.filter((b) => b.seviye === "bilgi").length,
   };
-  const tamamlanan = kontroller.filter((b) => isaretli[kontrolAnahtari(b)]).length;
+  const tamamlanan = kontroller.filter((b) => cevaplar[kontrolAnahtari(b)]).length;
+  const hayir = kontroller.filter((b) => cevaplar[kontrolAnahtari(b)] === "hayir").length;
+  const kontrolGruplari = [...new Set(kontroller.map((b) => b.ilgiliIlaclar.join(", ")))];
   const eslesmeyen = bulgular.filter((b) => b.kuralId === "SIS/belirsiz" || b.kuralId === "SIS/taninmadi").length;
-  const karar = kararVer(sayac, kontroller.length - tamamlanan, eslesmeyen);
+  const karar = kararVer(sayac, kontroller.length - tamamlanan, eslesmeyen, hayir);
 
   const temizle = (yeni: Form = bosForm(bugun())) => {
     setForm(yeni);
-    setIsaretli({});
+    setCevaplar({});
     setYapistirMetni("");
     setYapistirNotu("");
     setKopyaNotu("");
@@ -136,8 +146,8 @@ export function Kontrol() {
       `Sonuç: ${karar.baslik}`,
       "",
       ...uyarilar.map((b) => `[${SEVIYE[b.seviye].etiket}] ${b.ilgiliIlaclar.join(" + ") || "Genel"}: ${mesajGovdesi(b)} (${b.kaynak.referans})`),
-      ...(kontroller.length ? ["", "Elle kontrol:"] : []),
-      ...kontroller.map((b) => `[${isaretli[kontrolAnahtari(b)] ? "x" : " "}] ${b.ilgiliIlaclar.join(", ")}: ${mesajGovdesi(b)}`),
+      ...(kontroller.length ? ["", "Rapor soruları:"] : []),
+      ...kontroller.map((b) => `[${CEVAPLAR.find(([c]) => c === cevaplar[kontrolAnahtari(b)])?.[1] ?? "cevaplanmadı"}] ${b.ilgiliIlaclar.join(", ")}: ${mesajGovdesi(b)}`),
       "",
       `Bilgi tabanı: ${bilgiTabani.surum}. Kurallar taslak veya örnektir; mesleki değerlendirmenin yerine geçmez.`,
     ].join("\n");
@@ -155,38 +165,15 @@ export function Kontrol() {
 
   return (
     <div>
-      {/* Araç çubuğu */}
-      <div className="flex flex-wrap items-center gap-2 px-3 pt-3 print:hidden">
-        <Dugme onClick={() => temizle()}>Yeni reçete</Dugme>
-        <Liste
-          aria-label="Örnek reçete yükle"
-          value=""
-          className="!w-auto"
-          onChange={(e) => {
-            const o = ornekler(bugun()).find((x) => x.id === e.target.value);
-            if (o) ornekYukle(o.form);
-          }}
-        >
-          <option value="">Örnek reçete aç…</option>
-          {ornekler(bugun()).map((o) => (
-            <option key={o.id} value={o.id}>{o.baslik}</option>
-          ))}
-        </Liste>
-        <span className="mx-1 hidden h-6 border-l border-acik-kenar sm:block" />
-        <Dugme onClick={kopyala} disabled={!ilacVar}>Sonucu kopyala</Dugme>
-        <Dugme onClick={() => window.print()} disabled={!ilacVar}>Yazdır</Dugme>
-        {kopyaNotu && <span role="status" className="px-2">{kopyaNotu}</span>}
-      </div>
-
-      {/* Dar ekranda sonuç aşağıda kalır: yapışkan özet */}
+      {/* Dar ekranda sonuç aşağıda kalır: üstte yapışkan özet */}
       {ilacVar && (
         <button
           type="button"
           onClick={() => document.getElementById("sonuc")?.scrollIntoView({ behavior: "smooth" })}
-          className={cn("sticky top-0 z-40 mt-2 flex w-full items-center gap-2 border-b-2 px-3 py-2 text-left font-bold lg:hidden print:hidden", KARAR_STIL[karar.tur].kutu)}
+          className={cn("sticky top-0 z-40 mt-2 flex w-full items-center gap-2 px-3 py-2 text-left font-bold lg:hidden print:hidden", KARAR_STIL[karar.tur].kutu)}
         >
           <span className="mr-auto">{karar.baslik}</span>
-          <span className="tiklanir px-2.5 py-1 text-yazi">Sonuca git</span>
+          <span className="tiklanir px-2.5 py-1 text-yazi">Sonuca git ↓</span>
         </button>
       )}
 
@@ -198,20 +185,20 @@ export function Kontrol() {
 
       <main className="grid items-start gap-3 p-3 lg:grid-cols-[minmax(0,33rem)_minmax(0,1fr)] print:block">
         <div className="min-w-0 space-y-3 print:hidden">
-          <Grup no={1} baslik="Hasta ve reçete">
+          <Grup no={1} baslik="Hasta kim?">
             <div className="grid gap-2 sm:grid-cols-[9.5rem_4.5rem_1fr]">
-              <Alan id="tarih" etiket="Reçete tarihi">
+              <Alan id="tarih" etiket="Reçetenin tarihi">
                 <Girdi id="tarih" type="date" value={tarih} onChange={(e) => degistir({ tarih: e.target.value })} />
               </Alan>
-              <Alan id="yas" etiket="Yaş">
+              <Alan id="yas" etiket="Kaç yaşında?">
                 <Girdi id="yas" type="number" min={0} max={120} inputMode="numeric" value={yas} onChange={(e) => degistir({ yas: e.target.value })} />
               </Alan>
-              <Alan id="rbrans" etiket="Yazan hekimin branşı">
+              <Alan id="rbrans" etiket="İlacı hangi doktor yazdı?">
                 <Girdi id="rbrans" list="branslar" value={receteBrans} onChange={(e) => degistir({ receteBrans: e.target.value })} />
               </Alan>
             </div>
             <div className="pt-2">
-              <Alan id="alerji" etiket="Bilinen ilaç alerjisi (virgülle)">
+              <Alan id="alerji" etiket="Dokunan (alerji yapan) ilaç var mı?">
                 <Girdi id="alerji" value={form.alerji} placeholder="ör. penisilin, aspirin" onChange={(e) => degistir({ alerji: e.target.value })} />
               </Alan>
             </div>
@@ -234,13 +221,13 @@ export function Kontrol() {
             </fieldset>
           </Grup>
 
-          <Grup no={2} baslik={`İlaçlar (${dolu.length})`}>
-            <Sekmeler etiket="İlaç giriş yöntemi" secenekler={[["elle", "İlaç listesi"], ["yapistir", "Ekrandan yapıştır"]]} secili={girisSekmesi} sec={setGirisSekmesi} />
+          <Grup no={2} baslik={`Hangi ilaçlar yazılmış? (${dolu.length})`}>
+            <Sekmeler etiket="İlaç giriş yöntemi" secenekler={[["elle", "Elle yaz"], ["yapistir", "Kopyala yapıştır"]]} secili={girisSekmesi} sec={setGirisSekmesi} />
             <div className="pt-2">
               {yapistirNotu && <p className="mb-1" role="status">{yapistirNotu}</p>}
               {girisSekmesi === "yapistir" ? (
                 <div className="space-y-2">
-                  <Alan id="yapistir" etiket="Reçete ekranından kopyalanan metin (kimlik satırları atılır)">
+                  <Alan id="yapistir" etiket="Reçete ekranından kopyaladığını buraya yapıştır (isim ve kimlik satırları silinir)">
                     <textarea
                       id="yapistir"
                       rows={5}
@@ -249,7 +236,7 @@ export function Kontrol() {
                       className={cn(alanSinifi, "p-1.5 font-mono")}
                     />
                   </Alan>
-                  <Dugme birincil onClick={yapistir} disabled={!yapistirMetni.trim()}>Ayrıştır ve ekle</Dugme>
+                  <Dugme birincil onClick={yapistir} disabled={!yapistirMetni.trim()}>İlaçları ekle</Dugme>
                 </div>
               ) : (
                 <>
@@ -257,7 +244,7 @@ export function Kontrol() {
                     className={cn("hidden gap-1 sm:grid", raporVar ? "sm:grid-cols-[1fr_4rem_3.5rem_5rem_2rem]" : "sm:grid-cols-[1fr_4rem_3.5rem_2rem]")}
                     aria-hidden
                   >
-                    <span>İlaç adı / barkod</span><span>Doz</span><span>Kutu</span>{raporVar && <span>Rapor mg</span>}<span />
+                    <span>İlacın adı ya da barkodu</span><span>Günde</span><span>Kutu</span>{raporVar && <span>Raporda mg</span>}<span />
                   </div>
                   <ul className="space-y-2 sm:space-y-1">
                     {satirlar.map((s, i) => (
@@ -271,45 +258,45 @@ export function Kontrol() {
                       />
                     ))}
                   </ul>
-                  <Dugme className="mt-2" onClick={() => degistir({ satirlar: [...satirlar, bosSatir()] })}>Satır ekle</Dugme>
+                  <Dugme className="mt-2" onClick={() => degistir({ satirlar: [...satirlar, bosSatir()] })}>+ Bir ilaç daha</Dugme>
                 </>
               )}
             </div>
           </Grup>
 
-          <Grup no={3} baslik="Rapor">
+          <Grup no={3} baslik="Raporu var mı?">
             <label className="flex min-h-7 items-center gap-2">
               <input type="checkbox" className="size-4" checked={raporVar} onChange={(e) => degistir({ raporVar: e.target.checked })} />
-              Rapor var
+              Evet, raporu var
             </label>
             {raporVar && (
               <div className="mt-1 grid gap-2 sm:grid-cols-2">
-                <Alan id="rtur" etiket="Rapor türü">
+                <Alan id="rtur" etiket="Nasıl bir rapor?">
                   <Liste id="rtur" value={raporTuru ?? ""} onChange={(e) => degistir({ raporTuru: (e.target.value || undefined) as RaporTuru | undefined })}>
-                    <option value="">Seçin…</option>
+                    <option value="">Seç…</option>
                     {RAPOR_TURLERI.map(([v, ad]) => (
                       <option key={v} value={v}>{ad}</option>
                     ))}
                   </Liste>
                 </Alan>
-                <Alan id="rdbrans" etiket="Raporu düzenleyen branş">
+                <Alan id="rdbrans" etiket="Raporu hangi doktor yazdı?">
                   <Girdi id="rdbrans" list="branslar" value={brans} onChange={(e) => degistir({ brans: e.target.value })} />
                 </Alan>
-                <Alan id="icd" etiket="Tanı (ICD-10)" className="sm:col-span-2">
+                <Alan id="icd" etiket="Rapordaki hastalık kodu (ör. E11)" className="sm:col-span-2">
                   <Girdi id="icd" value={icd} onChange={(e) => degistir({ icd: e.target.value })} />
                 </Alan>
-                <Alan id="rbas" etiket="Başlangıç">
+                <Alan id="rbas" etiket="Rapor ne zaman başladı?">
                   <Girdi id="rbas" type="date" value={raporBas} onChange={(e) => degistir({ raporBas: e.target.value })} />
                 </Alan>
-                <Alan id="rbit" etiket="Bitiş">
+                <Alan id="rbit" etiket="Ne zaman bitiyor?">
                   <Girdi id="rbit" type="date" value={raporBit} onChange={(e) => degistir({ raporBit: e.target.value })} />
                 </Alan>
               </div>
             )}
           </Grup>
 
-          <Grup no={4} baslik="Tahlil (isteğe bağlı)">
-            <Acilir baslik="Değer gir">
+          <Grup no={4} baslik="Tahlil sonucu (biliyorsan)">
+            <Acilir baslik="Tahlil sayısı yaz">
               <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-3">
                 {LAB_PARAMETRELERI.map((p) => (
                   <Alan key={p} id={`lab-${p}`} etiket={`${p} (${LAB_BIRIM[p] ?? ""})`}>
@@ -321,11 +308,11 @@ export function Kontrol() {
           </Grup>
         </div>
 
-        <div id="sonuc" className="min-w-0 scroll-mt-12 space-y-3 lg:sticky lg:top-3 lg:max-h-[calc(100vh-1.5rem)] lg:overflow-y-auto">
+        <div id="sonuc" className="min-w-0 scroll-mt-12 space-y-3 lg:sticky lg:top-3 lg:max-h-[calc(100vh-1.5rem)] lg:overflow-y-auto print:max-h-none">
           {!ilacVar ? (
             <section className="cerceve bg-panel p-5">
-              <h2 className="text-xl font-semibold">Reçeteyi girin, sonuç burada çıksın</h2>
-              <p className="pt-1 text-soluk">Ya da hazır bir reçeteyle deneyin:</p>
+              <h2 className="text-xl font-semibold">Sonuç burada çıkacak</h2>
+              <p className="pt-1 text-soluk">Soldaki kutulara reçeteyi yaz. İlk kez mi? Hazır bir reçeteye bas, gör:</p>
               <ul className="grid gap-2 pt-3 sm:grid-cols-2">
                 {ornekler(bugun()).map((o) => (
                   <li key={o.id}>
@@ -338,6 +325,7 @@ export function Kontrol() {
               </ul>
             </section>
           ) : (
+            <div className="space-y-3">
             <section aria-label="Kontrol sonucu" className="space-y-3">
               <div role="status" className={cn("flex items-center gap-4 rounded-xl px-5 py-4", KARAR_STIL[karar.tur].kutu)}>
                 <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full border-[3px] border-current text-3xl font-bold">
@@ -350,12 +338,13 @@ export function Kontrol() {
               </div>
               <p className="hidden print:block">Reçete tarihi: {tarih.split("-").reverse().join(".")} · İlaçlar: {ilacAdlari}</p>
               <p className="flex flex-wrap gap-2 text-sm font-medium">
-                {(Object.keys(SEVIYE) as Seviye[]).map((k) => (
-                  <span key={k} className={cn("rounded-full px-3 py-0.5", sayac[k] ? SEVIYE[k].rozet : "bg-panel text-soluk")}>{SEVIYE[k].etiket} {sayac[k]}</span>
+                {(Object.keys(SEVIYE) as Seviye[]).filter((k) => sayac[k]).map((k) => (
+                  <span key={k} className={cn("rounded-full px-3 py-0.5", SEVIYE[k].rozet)}>{SEVIYE[k].etiket} {sayac[k]}</span>
                 ))}
-                {kontroller.length > 0 && <span className="rounded-full bg-panel px-3 py-0.5">Elle kontrol {tamamlanan}/{kontroller.length}</span>}
+                {kontroller.length > 0 && <span className="rounded-full bg-panel px-3 py-0.5">Cevaplanan soru {tamamlanan}/{kontroller.length}</span>}
               </p>
 
+              {uyarilar.length > 0 && <h2 className="pt-1 text-base font-semibold">Bilgisayarın bulduğu</h2>}
               <ul className="space-y-2" aria-live="polite">
                 {uyarilar.map((b, i) => (
                   <li key={`${b.kuralId}-${b.ilgiliIlaclar.join("+")}-${i}`} className={cn("cerceve border-l-[6px] bg-panel p-4", SEVIYE[b.seviye].serit)}>
@@ -365,10 +354,10 @@ export function Kontrol() {
                       <DurumRozeti durum={b.kuralDurumu} />
                     </p>
                     <p className="pt-1">{mesajGovdesi(b)}</p>
-                    {b.oneri && <p className="pt-1 text-soluk"><b className="text-yazi">Yapılacak:</b> {b.oneri}</p>}
+                    {b.oneri && <p className="pt-1 text-soluk"><b className="text-yazi">Ne yapmalı:</b> {b.oneri}</p>}
                     <p className="hidden text-xs print:block">Kaynak: {b.kaynak.referans}</p>
                     <div className="pt-2 print:hidden">
-                      <Acilir baslik="Gerekçe ve kaynak">
+                      <Acilir baslik="Neden? Nereden biliyorsun?">
                         <p>{b.gerekce}</p>
                         <p className="break-words text-sm text-soluk">{b.kaynak.ad} — {b.kaynak.referans} · Geçerlilik: {b.kaynak.gecerlilik} · {b.kuralId}</p>
                         {b.kaynak.metin && <Alinti metin={b.kaynak.metin} />}
@@ -378,26 +367,49 @@ export function Kontrol() {
                 ))}
               </ul>
             </section>
+              <div className="flex flex-wrap gap-2 print:hidden">
+                <Dugme onClick={kopyala}>Sonucu kopyala</Dugme>
+                <Dugme onClick={() => window.print()}>Kâğıda bas</Dugme>
+                <Dugme birincil onClick={() => { temizle(); window.scrollTo(0, 0); }}>Yeni reçete</Dugme>
+                {kopyaNotu && <span role="status" className="w-full">{kopyaNotu}</span>}
+              </div>
+            </div>
           )}
 
           {kontroller.length > 0 && (
-            <Grup baslik={`Elle kontrol edilecekler (${tamamlanan}/${kontroller.length})`}>
-              <p className="mb-1">Program bu şartları doğrulayamaz. Raporu inceleyip işaretleyin.</p>
-              <ul className="cerceve">
-                {kontroller.map((b) => {
-                  const anahtar = kontrolAnahtari(b);
-                  return (
-                    <li key={anahtar} className="border-b border-acik-kenar last:border-b-0">
-                      <label className="flex min-h-8 cursor-pointer items-start gap-2 px-2 py-1">
-                        <input type="checkbox" className="mt-0.5 size-4 shrink-0" checked={!!isaretli[anahtar]} onChange={(e) => setIsaretli((m) => ({ ...m, [anahtar]: e.target.checked }))} />
-                        <span className={cn(isaretli[anahtar] && "text-soluk line-through")}>
-                          <b>{b.ilgiliIlaclar.join(", ")}:</b> {mesajGovdesi(b)} <DurumRozeti durum={b.kuralDurumu} />
-                        </span>
-                      </label>
-                    </li>
-                  );
-                })}
-              </ul>
+            <Grup baslik={`Şimdi sen bak (${tamamlanan}/${kontroller.length} cevaplandı)`}>
+              <p>Bunları bilgisayar göremez. Rapora bak ve her soruyu cevapla. Tek bir “Hayır” bile reçeteyi durdurur.</p>
+              <p className="pt-1 text-sm text-soluk">Sorular taslaktır; henüz bir eczacı onaylamadı.</p>
+              {kontrolGruplari.map((ilac) => (
+                <div key={ilac} className="pt-3">
+                  <h3 className="font-semibold">{ilac}</h3>
+                  <ol className="space-y-2 pt-1">
+                    {kontroller.filter((b) => b.ilgiliIlaclar.join(", ") === ilac).map((b) => {
+                      const anahtar = kontrolAnahtari(b);
+                      const cevap = cevaplar[anahtar];
+                      return (
+                        <li key={anahtar} className={cn("cerceve p-3", cevap === "hayir" && "!border-engel bg-engel-zemin")}>
+                          <p>{mesajGovdesi(b)}</p>
+                          <div role="group" aria-label="Cevabın" className="flex flex-wrap gap-2 pt-2 print:hidden">
+                            {CEVAPLAR.map(([deger, ad, secili]) => (
+                              <button
+                                key={deger}
+                                type="button"
+                                aria-pressed={cevap === deger}
+                                onClick={() => setCevaplar((c) => ({ ...c, [anahtar]: deger }))}
+                                className={cn("tiklanir min-h-10 px-4", cevap === deger && secili)}
+                              >
+                                {ad}
+                              </button>
+                            ))}
+                          </div>
+                          <p className="hidden print:block">Cevap: {CEVAPLAR.find(([c]) => c === cevap)?.[1] ?? "cevaplanmadı"}</p>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              ))}
             </Grup>
           )}
         </div>
@@ -429,13 +441,13 @@ function IlacSatiri({ no, satir, raporVar, onChange, onSil }: {
         value=""
         onChange={(e) => onChange({ urunId: e.target.value })}
       >
-        <option value="">Kesin eşleşmedi — hangisi? seçin…</option>
+        <option value="">Hangisi? Buradan seç…</option>
         {adaylar.slice(0, 5).map((a) => (
           <option key={a.urun.id} value={a.urun.id}>{a.urun.ad}</option>
         ))}
       </select>
     );
-  else durum = <span className="text-engel">✗ tanınmadı</span>;
+  else durum = <span className="text-engel">✗ bu ilacı tanımıyorum</span>;
 
   return (
     <li
@@ -468,7 +480,7 @@ function IlacSatiri({ no, satir, raporVar, onChange, onSil }: {
           className="col-span-2 sm:col-span-1"
         />
       )}
-      <Dugme onClick={onSil} aria-label={`${no}. satırı sil`} className="px-2 col-start-3 row-start-2 sm:col-start-auto sm:row-start-auto">X</Dugme>
+      <Dugme onClick={onSil} aria-label={`${no}. ilacı sil`} className="px-2 col-start-3 row-start-2 sm:col-start-auto sm:row-start-auto">X</Dugme>
     </li>
   );
 }

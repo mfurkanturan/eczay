@@ -49,8 +49,8 @@ export function alerjiKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
     const grup = GRUPLAR.find((g) => g.adlar.includes(terim));
     const dogrudan = grup ? grup.atc : etkenKodlari(terim, bt);
     if (dogrudan.length === 0) {
-      ekle(`taninmadi-${terim}`, "dikkat", [], `"${yazilan}" alerjisi tanınmadı; bu alerji için kontrol yapılamadı.`,
-        "Etken madde adını ya da grubu (penisilin, sefalosporin, NSAİİ) yazın, ya da elle kontrol edin.");
+      ekle(`taninmadi-${terim}`, "dikkat", [], `"${yazilan}" alerjisini tanıyamadım. Buna bakamadım.`,
+        "İlacın içindeki maddenin adını ya da grubunu yaz (penisilin gibi), ya da kendin kontrol et.");
       continue;
     }
     // Tek bir etken yazıldıysa aynı gruptaki diğer ilaçlar da sorulmalıdır.
@@ -61,11 +61,11 @@ export function alerjiKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
     for (const ilac of v.ilaclar) {
       const kodlar = tumAtc(ilac);
       if (kodlar.some((a) => atcUyar(a, dogrudan)))
-        ekle(terim, "engelleyici", [ilac.ad], `${ilac.ad}: hastada "${yazilan}" alerjisi bildirilmiş.`,
-          "Hekimle görüşmeden vermeyin.");
+        ekle(terim, "engelleyici", [ilac.ad], `${ilac.ad}: hastada "${yazilan}" alerjisi var.`,
+          "Doktorla konuşmadan verme.");
       else if (kodlar.some((a) => atcUyar(a, yakin)))
-        ekle(`capraz-${terim}`, "dikkat", [ilac.ad], `${ilac.ad}: "${yazilan}" alerjisiyle çapraz duyarlılık olabilir.`,
-          "Hastaya önceki tepkiyi sorun, gerekirse hekime danışın.");
+        ekle(`capraz-${terim}`, "dikkat", [ilac.ad], `${ilac.ad}: "${yazilan}" alerjisi olan hastaya bu da dokunabilir.`,
+          "Hastaya daha önce ne olduğunu sor. Emin değilsen doktora danış.");
     }
   }
   return out;

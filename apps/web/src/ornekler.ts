@@ -27,26 +27,26 @@ export function ornekler(bugun: string): Ornek[] {
   return [
     {
       id: "brans",
-      baslik: "Rapor branşı uymuyor",
-      aciklama: "Diyabet ilacı, dermatoloji raporu ile yazılmış.",
+      baslik: "Raporu yanlış doktor yazmış",
+      aciklama: "Şeker ilacının raporunu cilt doktoru yazmış.",
       form: vaka({ yas: "58", receteBrans: "Aile Hekimliği", satirlar: [ilac("Sitagliptin 100 mg tablet")], ...rapor("uzman", "Dermatoloji") }),
     },
     {
       id: "etkilesim",
-      baslik: "Tehlikeli ilaç çifti",
-      aciklama: "Kolesterol ilacı ile antibiyotik birlikte yazılmış.",
+      baslik: "Birlikte içilmeyecek iki ilaç",
+      aciklama: "Kolesterol ilacı ile antibiyotik aynı reçetede.",
       form: vaka({ yas: "55", satirlar: [ilac("Simvastatin 40 mg tablet"), ilac("Klaritromisin 500 mg tablet", "2x1")], ...rapor("uzman", "Kardiyoloji") }),
     },
     {
       id: "raporsuz",
-      baslik: "Raporsuz yazılamaz",
-      aciklama: "Aile hekimi, raporsuz klopidogrel yazmış.",
+      baslik: "Raporu olmayan reçete",
+      aciklama: "Aile doktoru, raporsuz kan sulandırıcı yazmış.",
       form: vaka({ yas: "62", receteBrans: "Aile Hekimliği", satirlar: [ilac("Klopidogrel 75 mg tablet")] }),
     },
     {
       id: "uygun",
-      baslik: "Uygun reçete, elle kontrol",
-      aciklama: "Branşlar uygun; raporda bakılacak maddeler var.",
+      baslik: "Güzel görünen reçete",
+      aciklama: "Doktorlar doğru; rapora bakıp birkaç soru cevaplayacaksın.",
       form: vaka({ yas: "72", receteBrans: "Aile Hekimliği", satirlar: [ilac("Rivaroksaban 20 mg tablet")], lab: { eGFR: "80" }, ...rapor("heyet", "Kardiyoloji") }),
     },
   ];

@@ -8,9 +8,9 @@ import { cn } from "./ui/bilesenler";
 
 // Sayfalar adres çubuğundaki # ile seçilir: statik sitede sunucu yönlendirmesi gerekmez.
 const SAYFALAR = [
-  { id: "kontrol", ad: "Reçete Kontrol" },
+  { id: "kontrol", ad: "Reçeteye bak" },
   { id: "kurallar", ad: "Kurallar" },
-  { id: "hakkinda", ad: "Hakkında" },
+  { id: "hakkinda", ad: "Bu nedir?" },
 ] as const;
 type SayfaId = (typeof SAYFALAR)[number]["id"];
 
@@ -37,7 +37,7 @@ export function App() {
               <span aria-hidden className="grid size-10 place-items-center rounded-lg bg-eczane text-2xl font-bold">E</span>
               <span className="leading-tight">
                 <span className="block text-xl font-bold tracking-tight">eczay</span>
-                <span className="block text-xs text-white/75">Reçete kontrolü · demo</span>
+                <span className="block text-xs text-white/75">Reçete kontrolü · deneme sürümü</span>
               </span>
             </h1>
             <nav aria-label="Sayfalar" className="ml-auto flex flex-wrap gap-2 py-2">
@@ -69,7 +69,7 @@ export function App() {
         </div>
 
         <footer className="mx-auto w-full max-w-[1360px] px-3 py-3 text-xs text-soluk" title={bilgiTabaniUyari}>
-          Karar destek aracıdır; demo sürümü gerçek reçete kararında kullanılmaz. Bilgi tabanı: {bilgiTabani.surum}. Veri cihazdan çıkmaz.
+          Bu bir deneme. Gerçek reçetede buna güvenme, son karar eczacının. Yazdıkların bu cihazdan çıkmaz. Kural sürümü: {bilgiTabani.surum}.
         </footer>
     </div>
   );

@@ -10,9 +10,9 @@
     "raporSuresiGunMax": 731,
     "yasMin": 18,
     "elleKontrol": [
-      "Raporda LDL başlangıç kriterlerinden biri belirtilmiş mi? (>190; >160 + 2 ek risk faktörü; >130 + 3 ek risk faktörü; >100 veya >70 + diyabet/AKS/geçirilmiş Mİ/inme/KAH/periferik arter hst./AAA/karotid arter hst.)",
-      "İlk rapor ise: rapor öncesi son 6 ayda, en az bir hafta arayla yapılmış iki lipid tetkikinin sonucu raporda yazılı mı?",
-      "Tedaviye 6 ay veya daha uzun ara verildiyse başlangıç kriterleri yeniden aranır."
+      "Raporda kötü kolesterol (LDL) şu sınırlardan birini geçiyor mu? 190 üstü; veya 160 üstü ve 2 risk; veya 130 üstü ve 3 risk; veya şeker, kalp krizi, inme ya da damar hastalığı varsa 100 (bazı durumlarda 70) üstü.",
+      "İlk raporsa: son 6 ayda, en az 1 hafta arayla yapılmış 2 kolesterol tahlili raporda yazıyor mu?",
+      "İlaca 6 ay ya da daha uzun ara verildiyse: kolesterol sınırı yeniden sağlanmış mı?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -47,7 +47,7 @@
     "minGucMg": 20,
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Rapor aile hekimliği uzmanınca düzenlendiyse: ilk rapor süresi (24 ay) dolmuş ve bu bir devam raporu mu?"
+      "Raporu aile hekimliği uzmanı yazdıysa: ilk 24 ay dolmuş ve bu bir devam raporu mu?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -82,7 +82,7 @@
     "minGucMg": 40,
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Rapor aile hekimliği uzmanınca düzenlendiyse: ilk rapor süresi (24 ay) dolmuş ve bu bir devam raporu mu?"
+      "Raporu aile hekimliği uzmanı yazdıysa: ilk 24 ay dolmuş ve bu bir devam raporu mu?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -117,7 +117,7 @@
     "minGucMg": 40,
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Rapor aile hekimliği uzmanınca düzenlendiyse: ilk rapor süresi (24 ay) dolmuş ve bu bir devam raporu mu?"
+      "Raporu aile hekimliği uzmanı yazdıysa: ilk 24 ay dolmuş ve bu bir devam raporu mu?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -152,7 +152,7 @@
     "minGucMg": 40,
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Rapor aile hekimliği uzmanınca düzenlendiyse: ilk rapor süresi (24 ay) dolmuş ve bu bir devam raporu mu?"
+      "Raporu aile hekimliği uzmanı yazdıysa: ilk 24 ay dolmuş ve bu bir devam raporu mu?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -187,7 +187,7 @@
     "minGucMg": 80,
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Rapor aile hekimliği uzmanınca düzenlendiyse: ilk rapor süresi (24 ay) dolmuş ve bu bir devam raporu mu?"
+      "Raporu aile hekimliği uzmanı yazdıysa: ilk 24 ay dolmuş ve bu bir devam raporu mu?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -229,9 +229,9 @@
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "Raporsuz reçete ise: stent veya AKS sonrası taburculuktan itibaren 4 haftalık dozu aşmıyor mu?",
-      "Raporda endikasyon (AKS, kalp kapak biyoprotezi, anjiyografik KAH, tıkayıcı periferik arter hastalığı veya iskemik inme) ve kullanım süresi belirtilmiş mi?",
-      "Rapor aile hekimliği uzmanınca düzenlendiyse: ilk iki rapor süresi (toplam 24 ay) dolmuş mu?"
+      "Raporsuz yazıldıysa: stent ya da kalp krizi sonrası taburcu olalı 4 hafta geçmemiş ve verilen miktar 4 haftayı aşmıyor mu?",
+      "Raporda ilacın neden verildiği (kalp krizi, kapak, damar hastalığı ya da inme) ve ne kadar süre kullanılacağı yazıyor mu?",
+      "Raporu aile hekimliği uzmanı yazdıysa: ilk iki rapor süresi (toplam 24 ay) dolmuş mu?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -277,10 +277,10 @@
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "İlk 24 ayda: en az üç uzmanın yer aldığı sağlık kurulu raporu mu? (NVAF'da en az biri kardiyoloji veya nöroloji)",
-      "Raporda endikasyon belirtilmiş mi? (nonvalvüler AF + risk faktörü veya DVT/PE)",
-      "Varfarin şartı: en az 2 ay varfarin sonrası son 5 INR ölçümünün en az üçünde 2–3 aralığının tutturulamadığı (veya maddedeki istisnalar) raporda yazılı mı?",
-      "Başka bir YOAK ile birlikte yazılmamış olmalı (birlikte kullanımda bedel ödenmez)."
+      "İlk 24 ay içindeyse: rapor en az 3 uzmanlı sağlık kurulu raporu mu? (Ritim bozukluğunda biri kalp ya da nöroloji uzmanı olmalı.)",
+      "Raporda neden verildiği yazıyor mu? (Kapak kaynaklı olmayan ritim bozukluğu ve risk, ya da bacak/akciğer pıhtısı.)",
+      "Raporda, en az 2 ay varfarin kullanıldığı ve son 5 kan testinin (INR) en az 3'ünde 2–3 aralığının tutmadığı (ya da maddedeki istisnalar) yazıyor mu?",
+      "Reçetede bu türden başka bir kan sulandırıcı yok, değil mi?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -317,9 +317,9 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Metformin ve/veya sülfonilürelerin maksimum tolere edilebilir dozunda yeterli glisemik kontrol sağlanamadığı belirtilmiş mi?",
-      "GLP-1 analoğu ile birlikte yazılmamış olmalı (birlikte kullanımda bedel ödenmez).",
-      "Tek başına saksagliptin 2,5 mg veya alogliptin 12,5 mg ise: yalnız kronik böbrek yetmezliği hastasında mı?"
+      "Raporda, metformin ve/veya sülfonilüre en yüksek dozda kullanıldığı halde şekerin yeterince düşmediği yazıyor mu?",
+      "Reçetede birlikte GLP-1 ilacı yok, değil mi?",
+      "Tek başına saksagliptin 2,5 mg ya da alogliptin 12,5 mg yazıldıysa: hastada kronik böbrek yetmezliği var mı?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -350,8 +350,8 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Diyabet endikasyonu: metformin ve/veya sülfonilürelerin maksimum tolere edilebilir dozunda yeterli kontrol sağlanamadığı belirtilmiş ve rapor endokrinoloji veya iç hastalıkları uzmanınca düzenlenmiş mi?",
-      "Kalp yetmezliği veya kronik böbrek hastalığı endikasyonu ise (SUT 4.2.74): kardiyoloji (KY) veya nefroloji (KBH) uzmanı içeren sağlık kurulu raporu ve eGFR şartı (empagliflozin ≥20, dapagliflozin ≥25 mL/dk/1,73m²) sağlanıyor mu?"
+      "Şeker için yazıldıysa: metformin ve/veya sülfonilürenin yetmediği yazıyor ve raporu endokrin ya da iç hastalıkları uzmanı mı yazmış?",
+      "Kalp ya da böbrek hastalığı için yazıldıysa: içinde kalp (kalp yetmezliği) ya da böbrek uzmanı olan kurul raporu var ve eGFR yeterli mi? (empagliflozin en az 20, dapagliflozin en az 25)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -398,9 +398,9 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Tanı astım ise: kardiyoloji yalnız KOAH maddesinde yetkili; reçete veya rapor kardiyolojiden olmamalı.",
-      "Aynı reçetede LABA içeren yalnız bir müstahzar ve İKS içeren yalnız bir müstahzar olmalı.",
-      "Nebül formu ise: raporsuz en fazla 1 kutu tüm hekimlerce yazılabilir (arformoterol hariç)."
+      "Tanı astımsa: reçeteyi ve raporu kalp doktoru dışında biri mi yazmış?",
+      "Reçetede LABA'lı yalnız 1 ilaç ve kortizonlu (İKS) yalnız 1 ilaç mı var?",
+      "Nebül ise ve raporsuzsa: en fazla 1 kutu mu? (arformoterol hariç)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -444,8 +444,8 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Aynı reçetede LAMA içeren yalnız bir, LABA içeren yalnız bir müstahzar olmalı.",
-      "LABA/LAMA/İKS üçlü kombinasyon tedavisi oluşuyorsa: 3 ay İKS+LABA veya LABA+LAMA, atak ve dispne şartları uzman raporunda yazılı mı?"
+      "Reçetede LAMA'lı yalnız 1 ilaç ve LABA'lı yalnız 1 ilaç mı var?",
+      "Üçlü tedavi oluşuyorsa: raporda, 3 ay ikili tedaviye rağmen atak ve nefes darlığı şartları yazıyor mu?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -485,10 +485,10 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "KOAH ise: uzman hekim raporu şart; en az 3 ay İKS+LABA veya LABA+LAMA sonrası yetersiz yanıt, sık atak ve dispne (mMRC ≥2 veya CAT ≥10) raporda yazılı mı?",
-      "Astım ise: erişkin, LABA + orta/yüksek doz İKS ile kontrolsüz ve önceki yıl en az bir alevlenme mi?",
-      "Flutikazon furoat 200 mcg içeren form ise (astım): yalnız göğüs hastalıkları veya alerji.",
-      "Başka LABA, LAMA veya İKS içeren müstahzarla birlikte yazılmamış olmalı."
+      "KOAH ise: uzman raporunda 3 ay ikili tedaviye rağmen sık atak ve nefes darlığı (mMRC 2 ya da CAT 10 üstü) yazıyor mu?",
+      "Astımsa: hasta yetişkin, orta/yüksek dozlu ikili tedaviyle kontrol altına alınamamış ve geçen yıl en az 1 atak geçirmiş mi?",
+      "Flutikazon furoat 200 mcg'lik olan yazıldıysa: göğüs ya da alerji uzmanı mı yazmış?",
+      "Reçetede bu ilaçtakilerden içeren başka bir nefes ilacı yok, değil mi?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -558,8 +558,8 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Çocuk nörolojisi gibi yan dal ise yetkili mi kontrol edin.",
-      "Topiramat migren profilaksisi için ise: 4.2.19(2) şartları (nöroloji raporu, 6 ay diğer profilaktikler) sağlanıyor mu?"
+      "Yazan hekim yan dal uzmanıysa (örneğin çocuk nörolojisi): bu ilacı yazmaya yetkili mi?",
+      "Topiramat migreni önlemek için yazıldıysa: nöroloji raporu var ve 6 ay başka koruyucu ilaç denenmiş mi?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -594,8 +594,8 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Psikiyatri reçetesi/raporu ise: endikasyon bipolar bozukluk mu?",
-      "Nöroloji veya beyin cerrahisi ise: antiepileptik (epilepsi) kullanımı mı?"
+      "Psikiyatri yazdıysa: hastalık bipolar bozukluk mu?",
+      "Nöroloji ya da beyin cerrahisi yazdıysa: ilaç sara (epilepsi) için mi?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -645,11 +645,11 @@
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "Endikasyona göre branş uyuyor mu? (epilepsi: yalnız nöroloji; nöropatik ağrı ve fibromiyaljide branş listeleri farklı)",
-      "Rapor ikinci veya üçüncü basamakta düzenlenmiş mi?",
-      "Pregabalin ile gabapentin birlikte yazılmamış olmalı.",
-      "Nöropatik ağrı veya fibromiyalji ise rapor süresi en fazla 6 ay (epilepsi: 1 yıl).",
-      "Yaygın anksiyete bozukluğu endikasyonunda ödenmez."
+      "Hastalığa göre doktorun branşı uygun mu? (Sara için yalnız nöroloji; sinir ağrısı ve fibromiyaljide listeler farklı.)",
+      "Rapor devlet ya da eğitim hastanesi düzeyinde (2. veya 3. basamak) mi yazılmış?",
+      "Reçetede birlikte pregabalin yok, değil mi?",
+      "Sinir ağrısı ya da fibromiyalji ise rapor en fazla 6 aylık, sara ise en fazla 1 yıllık mı?",
+      "Kaygı bozukluğu dışında bir hastalık için mi yazılmış? (Kaygı bozukluğunda SGK ödemez.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -697,10 +697,10 @@
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "Epilepsi ise: yalnız nöroloji (1 yıl süreli rapor).",
-      "Nöropatik ağrı ise rapor süresi en fazla 6 ay.",
-      "Rapor ikinci veya üçüncü basamakta düzenlenmiş mi?",
-      "Pregabalin ile gabapentin birlikte yazılmamış olmalı."
+      "Sara için yazıldıysa: nöroloji uzmanı ve 1 yıllık rapor mu?",
+      "Sinir ağrısı için yazıldıysa: rapor en fazla 6 aylık mı?",
+      "Rapor devlet ya da eğitim hastanesi düzeyinde (2. veya 3. basamak) mi yazılmış?",
+      "Reçetede birlikte pregabalin yok, değil mi?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -737,11 +737,11 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "KMY ölçümü rapordan en çok 2 yıl önce mi; tarih ve sonucu reçete veya raporda yazılı mı? (75 yaş üstü veya osteoporotik patolojik kalça kırığında aranmaz)",
-      "T skoru eşiği: patolojik kırık varsa ≤ -1; kırıksız 65 yaş ve üstü ≤ -2,5; 65 yaş altı ≤ -3; sekonder osteoporozda ≤ -1.",
-      "Birden fazla osteoporoz ilacı birlikte yazılmamış olmalı (yalnız biri ödenir).",
-      "Reçeteyi yazan uzman hekim mi? (rapora dayanarak yalnız uzman hekimler)",
-      "Endikasyon osteoporoz mu? (Paget, onkoloji vb. için şartlar farklı)"
+      "Kemik ölçümü (KMY) rapordan en çok 2 yıl önce yapılmış ve tarihi ile sonucu yazılı mı? (75 yaş üstü ya da kalça kırığı olanda aranmaz.)",
+      "Kemik ölçüm sonucu (T skoru) yeterince düşük mü? Kırık varsa -1; kırık yoksa 65 yaş ve üstünde -2,5, 65 altında -3; başka hastalığa bağlıysa -1 ya da daha düşük.",
+      "Reçetede başka bir kemik erimesi ilacı yok, değil mi?",
+      "Reçeteyi uzman doktor mu yazmış?",
+      "İlaç kemik erimesi için mi? (Başka hastalıklarda şartlar farklı.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -775,12 +775,12 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "KMY ölçümü rapordan en çok 2 yıl önce mi; tarih ve sonucu reçete veya raporda yazılı mı? (75 yaş üstü veya osteoporotik patolojik kalça kırığında aranmaz)",
-      "T skoru eşiği: patolojik kırık varsa ≤ -1; kırıksız 65 yaş ve üstü ≤ -2,5; 65 yaş altı ≤ -3; sekonder osteoporozda ≤ -1.",
-      "Birden fazla osteoporoz ilacı birlikte yazılmamış olmalı (yalnız biri ödenir).",
-      "Ürün 60 mg osteoporoz formu mu? (120 mg onkoloji formu başka maddededir)",
-      "Bifosfonat tolere edilemiyor, yanıtsız veya böbrek yetmezliği nedeniyle kullanılamıyor mu? (onkoloji hastaları: tıbbi onkoloji içeren kurul raporu)",
-      "Reçeteyi yazan uzman hekim mi?"
+      "Kemik ölçümü (KMY) rapordan en çok 2 yıl önce yapılmış ve tarihi ile sonucu yazılı mı? (75 yaş üstü ya da kalça kırığı olanda aranmaz.)",
+      "Kemik ölçüm sonucu (T skoru) yeterince düşük mü? Kırık varsa -1; kırık yoksa 65 yaş ve üstünde -2,5, 65 altında -3; başka hastalığa bağlıysa -1 ya da daha düşük.",
+      "Reçetede başka bir kemik erimesi ilacı yok, değil mi?",
+      "Kemik erimesi için olan 60 mg'lık ürün mü? (120 mg kanser içindir.)",
+      "Hasta bifosfonat kullanamıyor ya da fayda görmemiş mi?",
+      "Reçeteyi uzman doktor mu yazmış?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -828,7 +828,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Alogliptin+pioglitazon ise DPP-4 şartları da aranır (ayrı kural)."
+      "Alogliptin ile pioglitazonlu ilaçsa: DPP-4 şartları da sağlanıyor mu?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -865,10 +865,10 @@
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "Tedavi başlangıcında VKİ 35 kg/m² üzerinde mi; akut pankreatit öyküsü yok mu?",
-      "Raporsuz ise: yalnız başlangıç dozu (2x5 mcg, 1 kutu) ve başlama kriterleri reçetede yazılı mı?",
-      "İlk devam raporu 6 ay, sonrakiler 1 yıl süreli olmalı.",
-      "DPP-4 antagonisti ile birlikte yazılmamış olmalı."
+      "İlk kez başlanıyorsa: beden kitle indeksi 35'in üstünde ve daha önce pankreas iltihabı geçirmemiş mi?",
+      "Raporsuzsa: yalnız başlangıç dozu (2x5 mcg, 1 kutu) ve başlama şartları reçetede yazılı mı?",
+      "İlk devam raporu 6 aylık, sonrakiler 1 yıllık mı?",
+      "Reçetede birlikte DPP-4 ilacı yok, değil mi?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -895,12 +895,12 @@
     "raporTuru": "uzman",
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Endikasyon KBY anemisi veya (epoetin alfa-beta) myelodisplastik sendrom mu?",
-      "KBY: raporu nefroloji, iç hastalıkları, çocuk veya diyaliz sertifikalı uzman mı düzenlemiş?",
-      "KBY reçetesi: prediyaliz/periton diyalizinde nefroloji; hemodiyalizde nefroloji, iç hastalıkları, çocuk veya diyaliz sertifikalı hekim mi?",
-      "MDS: hematoloji raporu ve hematoloji veya iç hastalıkları reçetesi mi?",
-      "Tetkik tarihi ve sonucu reçete veya raporda; KBY başlangıcında Hb < 10 g/dL, Hb > 12 ise kesilir.",
-      "Raporda doz ve süre yazılı mı? Bir defada en fazla 1 aylık ilaç."
+      "İlaç böbrek yetmezliğine bağlı kansızlık (ya da epoetin alfa/beta ise kemik iliği hastalığı, MDS) için mi?",
+      "Böbrek hastasıysa: raporu böbrek, iç hastalıkları, çocuk ya da diyaliz sertifikalı uzman mı yazmış?",
+      "Böbrek hastasıysa reçeteyi yetkili doktor mu yazmış? (Diyaliz öncesi ve karın diyalizinde böbrek uzmanı; hemodiyalizde böbrek, iç, çocuk ya da diyaliz sertifikalı.)",
+      "Kemik iliği hastalığıysa (MDS): kan hastalıkları raporu var ve reçeteyi kan ya da iç hastalıkları uzmanı mı yazmış?",
+      "Tahlil tarihi ve sonucu yazılı mı? (Başlamak için Hb 10'un altında olmalı; 12'yi geçtiyse kesilir.)",
+      "Raporda doz ve süre yazılı ve bir defada en fazla 1 aylık ilaç mı?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -934,8 +934,8 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "En az 6 ay statine rağmen LDL > 100 mg/dL belgelenmiş mi; veya AST/ALT ya da CK yüksekliği nedeniyle statin kullanılamadığı belgelenmiş mi?",
-      "Kombinasyondaki statin dozu yüksek doz sınırındaysa 4.2.28.A-1(4) branş şartı da sağlanıyor mu?"
+      "En az 6 ay statine rağmen LDL 100'ün üstünde kalmış ya da karaciğer/kas testi yükseldiği için statin kullanılamamış mı?",
+      "İçindeki statin yüksek dozsa: yüksek doz statin için gereken branş şartı da sağlanıyor mu?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -966,7 +966,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Endikasyon glokom mu? (S01E grubundaki her ürün glokom ilacı olmayabilir)"
+      "İlaç göz tansiyonu (glokom) için mi?"
     ],
     "kaynak": {
       "ad": "SUT",

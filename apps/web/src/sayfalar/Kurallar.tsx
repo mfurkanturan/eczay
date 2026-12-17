@@ -41,12 +41,12 @@ const sure = (gun?: number) =>
 /** Kuralın şartları düz cümlelerle. */
 function Sartlar({ k }: { k: SutKural }) {
   const satirlar: Array<[string, string | undefined]> = [
-    ["Rapor", k.raporTuru === "heyet" ? "Sağlık kurulu raporu" : k.raporTuru === "uzman" ? "Uzman hekim raporu" : k.raporGerekli ? "Gerekli" : undefined],
-    ["Raporu düzenleyen", k.hekimBransHerhangi?.join(", ")],
-    ["Raporla yazabilen", k.raporluReceteBranslari?.length ? k.raporluReceteBranslari.join(", ") : "Tüm hekimler"],
-    ["Raporsuz yazabilen", k.raporsuzReceteBranslari?.join(", ")],
-    ["Rapor süresi", sure(k.raporSuresiGunMax)],
-    ["Yaş", k.yasMin ? `${k.yasMin} ve üstü` : undefined],
+    ["Nasıl rapor?", k.raporTuru === "heyet" ? "Heyet raporu (birkaç doktor)" : k.raporTuru === "uzman" ? "Tek doktor raporu" : k.raporGerekli ? "Gerekli" : undefined],
+    ["Raporu kim yazar?", k.hekimBransHerhangi?.join(", ")],
+    ["Raporla kim yazar?", k.raporluReceteBranslari?.length ? k.raporluReceteBranslari.join(", ") : "Her doktor"],
+    ["Raporsuz kim yazar?", k.raporsuzReceteBranslari?.join(", ")],
+    ["Rapor ne kadar geçerli?", sure(k.raporSuresiGunMax)],
+    ["Kaç yaş?", k.yasMin ? `${k.yasMin} ve üstü` : undefined],
   ];
   return (
     <table className="cerceve w-full border-separate border-spacing-0 overflow-hidden [&_tr:last-child>*]:border-b-0">
@@ -55,7 +55,7 @@ function Sartlar({ k }: { k: SutKural }) {
           <Sira key={ad} ad={ad}>{v}</Sira>
         ))}
         {!!k.elleKontrol?.length && (
-          <Sira ad="Eczacı elle bakacak">
+          <Sira ad="Sana sorulacak">
             <ul className={cn(k.elleKontrol.length > 1 && "list-disc space-y-1 pl-4")}>
               {k.elleKontrol.map((m) => <li key={m}>{m}</li>)}
             </ul>
@@ -79,7 +79,7 @@ function SutAyrinti({ k }: { k: SutKural }) {
   return (
     <>
       <Sartlar k={k} />
-      <Acilir baslik="Kaynak, SUT metni ve uzman notu">
+      <Acilir baslik="Bunu nereden biliyoruz?">
         <p className="text-soluk">{k.kaynak.ad} — {k.kaynak.referans} · {k.id}</p>
         {k.not && <p>{k.not}</p>}
         {k.kaynak.metin && <Alinti metin={k.kaynak.metin} />}
@@ -121,18 +121,18 @@ const kaynakSatiri = (k: { id: string; kaynak: { ad: string; referans: string } 
   <p className="break-words text-sm text-soluk">{k.kaynak.ad} — {k.kaynak.referans} · {k.id}</p>
 );
 const ornekNotu = (hepsi: ReadonlyArray<{ ornek?: boolean }>) =>
-  hepsi.some((k) => k.ornek) ? "Taslak: alan uzmanı onayı bekliyor. Bir kısmı doğrulanmamış örnek kayıt." : "Hepsi taslak: alan uzmanı onayı bekliyor.";
+  hepsi.some((k) => k.ornek) ? "Bunlara henüz bir eczacı bakmadı. Bazıları yalnız deneme kuralı." : "Bunlara henüz bir eczacı bakmadı.";
 
 const SEKMELER = [
   {
     id: "sut",
-    ad: "SUT rapor",
-    not: sutKurallari.every((k) => k.durum === "taslak") ? "Hepsi taslak: alan uzmanı onayı bekliyor." : null,
+    ad: "Rapor kuralı",
+    not: sutKurallari.every((k) => k.durum === "taslak") ? "Bunlara henüz bir eczacı bakmadı." : null,
     satirlar: sutSatirlari(),
   },
   {
     id: "etkilesim",
-    ad: "Etkileşim",
+    ad: "Birlikte içilmez",
     not: ornekNotu(etkilesimler),
     satirlar: etkilesimler.map((k): Satir => {
       const [ad, ozet] = bol(k.mekanizma, ": ");
@@ -154,8 +154,8 @@ const SEKMELER = [
   },
   {
     id: "organ",
-    ad: "Organ ve gebelik",
-    not: "Hepsi taslak: alan uzmanı onayı bekliyor.",
+    ad: "Böbrek, gebelik…",
+    not: "Bunlara henüz bir eczacı bakmadı.",
     satirlar: (Object.keys(DURUM_AD) as Array<keyof typeof DURUM_AD>).flatMap((durum) =>
       organKurallari.filter((k) => k.durum === durum).map((k): Satir => ({
         anahtar: k.id,
@@ -180,12 +180,12 @@ export function Kurallar() {
   return (
     <main className="mx-auto max-w-3xl p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Sekmeler etiket="Kural türü" secenekler={SEKMELER.map((s) => [s.id, `${s.ad} (${s.satirlar.length})`] as const)} secili={sekme} sec={setSekme} />
-        <Girdi aria-label="Kurallarda ara" type="search" placeholder="Ara…" value={ara} onChange={(e) => setAra(e.target.value)} className="sm:ml-auto sm:!w-52" />
+        <Sekmeler etiket="Ne tür kural?" secenekler={SEKMELER.map((s) => [s.id, `${s.ad} (${s.satirlar.length})`] as const)} secili={sekme} sec={setSekme} />
+        <Girdi aria-label="Kurallarda ara" type="search" placeholder="İlaç ya da konu ara…" value={ara} onChange={(e) => setAra(e.target.value)} className="sm:ml-auto sm:!w-52" />
       </div>
 
       {secili.not && <p className="py-3 text-soluk">{secili.not}</p>}
-      {gorunen.length === 0 && <p className="text-soluk">Aramaya uyan kural yok.</p>}
+      {gorunen.length === 0 && <p className="text-soluk">Böyle bir kural bulamadım.</p>}
 
       {gruplar.map((grup) => (
         <section key={grup} className="mb-5">
