@@ -19,7 +19,8 @@ function bransIcinde(brans: string, liste: string[]): boolean {
 const ES_ADLAR = [
   ["Anesteziyoloji ve Reanimasyon", "Anestezi ve Reanimasyon"],
   ["Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji", "Enfeksiyon Hastalıkları"],
-  ["Kulak Burun Boğaz Hastalıkları", "Kulak Burun Boğaz"],
+  ["Kulak Burun Boğaz Hastalıkları", "Kulak Burun Boğaz", "KBB"],
+  ["Plastik, Rekonstrüktif ve Estetik Cerrahi", "Plastik Cerrahi", "Plastik ve Rekonstrüktif Cerrahi"],
   ["İmmünoloji ve Alerji Hastalıkları", "İmmünoloji ve Alerji"],
   ["Çocuk Metabolizma Hastalıkları", "Çocuk Metabolizma"],
 ].map((satir) => satir.map(metniNormallestir));
@@ -49,7 +50,6 @@ const COCUK_KARSILIKLARI: [string, string[]][] = [
   ["Çocuk Enfeksiyon Hastalıkları", ["Enfeksiyon Hastalıkları"]],
   ["Çocuk Alerjisi", ["Alerji", "İmmünoloji ve Alerji"]],
   ["Çocuk İmmünolojisi ve Alerji Hastalıkları", ["Alerji", "İmmünoloji ve Alerji"]],
-  ["Çocuk Ürolojisi", ["Üroloji", "Çocuk Cerrahisi"]],
 ];
 
 const IC_YAN_DALLARI = ["Endokrinoloji", "Nefroloji", "Gastroenteroloji", "Hematoloji", "Romatoloji", "Tıbbi Onkoloji", "Geriatri", "İmmünoloji ve Alerji", "İmmünoloji ve Alerji Hastalıkları"];
@@ -59,7 +59,9 @@ const DIGER_YAN_DALLAR: [string, string[]][] = [
   ["Jinekolojik Onkoloji", ["Kadın Hastalıkları ve Doğum"]],
   ["Cerrahi Onkoloji", ["Genel Cerrahi"]],
   ["Gastroenteroloji Cerrahisi", ["Genel Cerrahi"]],
-  ["El Cerrahisi", ["Genel Cerrahi", "Ortopedi ve Travmatoloji", "Plastik Cerrahi"]],
+  ["El Cerrahisi", ["Genel Cerrahi", "Ortopedi ve Travmatoloji", "Plastik, Rekonstrüktif ve Estetik Cerrahi"]],
+  // Çocuk Ürolojisi, Çocuk Sağlığı'nın değil Üroloji ve Çocuk Cerrahisi'nin yan dalıdır.
+  ["Çocuk Ürolojisi", ["Üroloji", "Çocuk Cerrahisi"]],
   ["Çocuk Endokrinolojisi ve Metabolizma Hastalıkları", ["Çocuk Endokrinolojisi", "Çocuk Metabolizma Hastalıkları", COCUK]],
 ];
 /** Adı "Çocuk …" ile başlasa da ayrı ana dal olanlar. */

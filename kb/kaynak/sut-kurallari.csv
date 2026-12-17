@@ -858,7 +858,7 @@ sağlık kurulu raporuna istinaden bu hekimlerce reçete edilmesi halinde
 bedelleri Kurumca karşılanır. (Ek
 cümle:RG-25/8/2022-31934 Mükerrer)(94) Pregabalin ve
 gabapentin kombine olarak kullanılamaz.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Epilepsi ve nöropatik ağrı maddeleri birleştirildi."
-SUT-4.2.17.A-BIFOSFONAT;taslak;Osteoporoz: oral/IV bifosfonatlar;M05BA04|M05BA06|M05BA07|M05BB;;evet;uzman;İç Hastalıkları|Fiziksel Tıp ve Rehabilitasyon|Ortopedi ve Travmatoloji|Romatoloji|Tıbbi Ekoloji ve Hidroklimatoloji|Kadın Hastalıkları ve Doğum|Endokrinoloji;;;;;;;731;;;;"Kemik ölçümü (KMY) rapordan en çok 2 yıl önce yapılmış ve tarihi ile sonucu yazılı mı? (75 yaş üstü ya da kalça kırığı olanda aranmaz.)|Kemik ölçüm sonucu (T skoru) yeterince düşük mü? Kırık varsa -1; kırık yoksa 65 yaş ve üstünde -2,5, 65 altında -3; başka hastalığa bağlıysa -1 ya da daha düşük. (75 yaş ve üstü ya da raporda kalça kırığı varsa Evet.)|Reçetede başka bir kemik erimesi ilacı yok, değil mi?|Reçeteyi uzman doktor mu yazmış?|Kemik erimesi dışı bir kullanım (örneğin kanser) ise o kullanımın şartları tutuyor mu? (Kemik erimesi ise Evet.)";SUT;SUT 4.2.17.A(1)-(5);"(1) (Değişik:RG-21/4/2015-29333)33
+SUT-4.2.17.A-BIFOSFONAT;taslak;Osteoporoz: oral/IV bifosfonatlar;M05BA04|M05BA06|M05BA07|M05BA08|M05BB;;evet;uzman;İç Hastalıkları|Fiziksel Tıp ve Rehabilitasyon|Ortopedi ve Travmatoloji|Romatoloji|Tıbbi Ekoloji ve Hidroklimatoloji|Kadın Hastalıkları ve Doğum|Endokrinoloji;;;;;;;731;;;;"Kemik ölçümü (KMY) rapordan en çok 2 yıl önce yapılmış ve tarihi ile sonucu yazılı mı? (75 yaş üstü ya da kalça kırığı olanda aranmaz.)|Kemik ölçüm sonucu (T skoru) yeterince düşük mü? Kırık varsa -1; kırık yoksa 65 yaş ve üstünde -2,5, 65 altında -3; başka hastalığa bağlıysa -1 ya da daha düşük. (75 yaş ve üstü ya da raporda kalça kırığı varsa Evet.)|Reçetede başka bir kemik erimesi ilacı yok, değil mi?|Reçeteyi uzman doktor mu yazmış?|Kemik erimesi dışı bir kullanım (örneğin kanser) ise o kullanımın şartları tutuyor mu? (Kemik erimesi ise Evet.)";SUT;SUT 4.2.17.A(1)-(5);"(1) (Değişik:RG-21/4/2015-29333)33
 Osteoporoz tedavisinde bifosfonatlar (kombinasyonları dahil) ve diğer
 osteoporoz ilaçları (raloksifen, calcitonin, stronsiyum ranelat
 (kombinasyonları dahil), denosumab) aşağıda belirtilen koşullar çerçevesinde
@@ -1903,7 +1903,7 @@ SUT-4.2.8.B-PARENTERAL;taslak;Damardan beslenme ürünü — sağlık kurulu rap
 dışında, oral ve tüple beslenemeyen hastalara, bu durumun sağlık kurulu
 raporunda belirtilmesi kaydıyla uzman hekim tarafından en fazla 30 günlük dozda
 reçete edilmesi halinde parenteral beslenme ürünlerinin bedeli ödenir.";2026-10-02;;;;
-SUT-4.2.9.A-ROKSADUSTAT;taslak;Roksadustat — böbrek kansızlığında uzman raporu;B03XA05;;evet;;;;;;;;;;;;;Kansızlık böbrek yetmezliğine bağlı mı?|İlk başlamada: demir değerleri yeterli ve hemoglobin 10’un altında mı? (Devam ise Evet.)|Hemoglobin 12’yi geçmiyor ve tahlil tarihi-sonucu reçete ya da raporda yazıyor mu?|Reçeteyi raporda sayılan uzman ya da diyaliz sertifikalı bir doktor mu yazmış?|En fazla 1 aylık mı yazılmış?|Raporu nefroloji, iç hastalıkları, çocuk uzmanı ya da diyaliz sertifikalı uzman hekim mi yazmış?;SUT;SUT 4.2.9.A(1)-(4), A-1(1)-(5);"(1)
+SUT-4.2.9.A-ROKSADUSTAT;taslak;Roksadustat — böbrek kansızlığında uzman raporu;B03XA05;;evet;;;;;;;;;;;;;"Kansızlık böbrek yetmezliğine bağlı mı?|İlk başlamada: demir değerleri yeterli ve hemoglobin 10’un altında mı? (Devam ise Evet.)|Hemoglobin 12’yi geçmiyor ve tahlil tarihi-sonucu reçete ya da raporda yazıyor mu?|Reçeteyi yetkili doktor mu yazmış? (Diyaliz öncesi ve karın diyalizinde böbrek uzmanı; hemodiyalizde böbrek, iç, çocuk ya da diyaliz sertifikalı.)|En fazla 1 aylık mı yazılmış?|Raporu nefroloji, iç hastalıkları, çocuk uzmanı ya da diyaliz sertifikalı uzman hekim mi yazmış?";SUT;SUT 4.2.9.A(1)-(4), A-1(1)-(5);"(1)
 Eritropoietin ve darbepoietin preparatları kronik böbrek yetmezliği ile
 ilişkili anemi ve myelodisplastik sendrom dışındaki endikasyonlarda,
 roksadustat preparatları ise kronik böbrek yetmezliği ile ilişkili anemi
@@ -2341,7 +2341,7 @@ yukarıdaki bentlerde belirtilen ilgili uzman hekimlerin yer aldığı sağlık
 kurulu raporuna istinaden, ilgili bentlerde belirtilen uzman hekimlerce 1 aylık
 dozda reçete edilmesi halinde bedelleri Kurumca karşılanır. (Birdshot
 retinokoroidopati endikasyonu ödenmez.)";2026-10-02;;;;
-SUT-4.2.13.1-HBV;taslak;Hepatit B ağızdan antiviraller — uzman raporu;J05AF05|J05AF07|J05AF08|J05AF10|J05AF11|J05AF13;;evet;;Gastroenteroloji|Çocuk Gastroenterolojisi|Enfeksiyon Hastalıkları|Çocuk Enfeksiyon Hastalıkları;Gastroenteroloji|Çocuk Gastroenterolojisi|Enfeksiyon Hastalıkları|Çocuk Enfeksiyon Hastalıkları|Çocuk Sağlığı ve Hastalıkları|Çocuk Romatolojisi|Çocuk Nefrolojisi|Çocuk Nörolojisi|Çocuk Endokrinolojisi|Çocuk Endokrinolojisi ve Metabolizma Hastalıkları|Çocuk Metabolizma|Çocuk Hematolojisi|Çocuk Hematolojisi ve Onkolojisi|Çocuk İmmünolojisi ve Alerji Hastalıkları|İç Hastalıkları|Aile Hekimliği;;;;;;366;;;;İlk tedavide HBV DNA, biyopsi/FIB-4 ve ALT şartları raporda tutuyor mu? (Devam, siroz, nakil ya da kemoterapi koruması ise Evet.)|İlk rapor en fazla 6 aylık, sonrakiler en fazla 1 yıllık mı?|İlaç değiştirildi ya da ikinci ilaç eklendiyse gerekçesi raporda yazıyor mu? (Değişiklik yoksa Evet.)|Devam raporunda HBsAg durumu yazıyor mu? (İlk raporsa Evet.)|Çocukta ilk kez başlanıyorsa yaşı bu ilaca uygun mu (lamivudin 2+, tenofovir 12+, entekavir 16+)? (Erişkin ya da devam ise Evet.)|Kemoterapi ya da bağışıklık baskılayıcı koruması ise o tedavinin rapor tarih ve sayısı reçetede mi? (Değilse Evet.);SUT;"SUT 4.2.13(1), (3); 4.2.13.1 - 4.2.13.1.4";"Akut ve kronik viral hepatit tedavisinde kullanılan ilaçlar gastroenteroloji
+SUT-4.2.13.1-HBV;taslak;Hepatit B ağızdan antiviraller — uzman raporu;J05AF05|J05AF07|J05AF08|J05AF10|J05AF11|J05AF13;;evet;;Gastroenteroloji|Çocuk Gastroenterolojisi|Enfeksiyon Hastalıkları|Çocuk Enfeksiyon Hastalıkları;Gastroenteroloji|Çocuk Gastroenterolojisi|Enfeksiyon Hastalıkları|Çocuk Enfeksiyon Hastalıkları|Çocuk Sağlığı ve Hastalıkları|Çocuk Romatolojisi|Çocuk Nefrolojisi|Çocuk Nörolojisi|Çocuk Endokrinolojisi|Çocuk Endokrinolojisi ve Metabolizma Hastalıkları|Çocuk Metabolizma|Çocuk Hematolojisi|Çocuk Hematolojisi ve Onkolojisi|Çocuk İmmünolojisi ve Alerji Hastalıkları|İç Hastalıkları|Aile Hekimliği;;;;;;366;;;;"Hepatit B için mi yazılmış? (HIV için yazıldıysa bu ilacın hepatit B sorularına Uygulanmaz deyin; HIV şartları ayrıca sorulur.)|İlk tedavide HBV DNA, biyopsi/FIB-4 ve ALT şartları raporda tutuyor mu? (Devam, siroz, nakil ya da kemoterapi koruması ise Evet.)|İlk rapor en fazla 6 aylık, sonrakiler en fazla 1 yıllık mı?|İlaç değiştirildi ya da ikinci ilaç eklendiyse gerekçesi raporda yazıyor mu? (Değişiklik yoksa Evet.)|Devam raporunda HBsAg durumu yazıyor mu? (İlk raporsa Evet.)|Çocukta ilk kez başlanıyorsa yaşı bu ilaca uygun mu (lamivudin 2+, tenofovir 12+, entekavir 16+)? (Erişkin ya da devam ise Evet.)|Kemoterapi ya da bağışıklık baskılayıcı koruması ise o tedavinin rapor tarih ve sayısı reçetede mi? (Değilse Evet.)";SUT;"SUT 4.2.13(1), (3); 4.2.13.1 - 4.2.13.1.4";"Akut ve kronik viral hepatit tedavisinde kullanılan ilaçlar gastroenteroloji
 veya enfeksiyon hastalıkları uzman hekimlerinden biri tarafından düzenlenen
 sağlık raporuna dayanılarak bu uzman hekimler ile çocuk sağlığı ve hastalıkları
 veya iç hastalıkları uzman hekimleri tarafından reçete edilir.
@@ -2537,7 +2537,7 @@ hekimleri tarafından en fazla birer aylık dozlarda reçete edilmesi halinde
 bedelleri Kurumca karşılanır. Lenograstim etken maddeli ilacın günde 4 flakona
 kadar kullanımı yalnızca periferik kan progenitör hücrelerinin mobilizasyonu
 işleminde mümkündür.";2026-10-02;;;;
-SUT-4.2.14.C1-KURUL;taslak;Fotemustin, interlökin-2, streptozosin — onkoloji kurul raporu;L01AD05|L03AC01|L01AD04;;evet;heyet;;;;;;;;;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|İlacı onkoloji uzmanı ya da 2./3. basamak hastanede bir uzman mı yazmış?;SUT;SUT 4.2.14.C(1);"4.2.14.C
+SUT-4.2.14.C1-KURUL;taslak;Fotemustin, interlökin-2, streptozosin — onkoloji kurul raporu;L01AD05|L03AC01|L01AD04;;evet;heyet;;;;;;;;366;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|İlacı onkoloji uzmanı ya da 2./3. basamak hastanede bir uzman mı yazmış?;SUT;SUT 4.2.14.C(1);"4.2.14.C
 - Özel düzenleme yapılan ilaçlar;
 (1) (Mülga
 ibare:RG-21/3/2018-30367) (...) Fotemustin, (Mülga
@@ -2571,7 +2571,7 @@ tedavi protokolü ve teşhise esas teşkil eden radyoloji, patoloji veya sitoloj
 raporunun merkezi, tarihi ve numarası veya teşhise esas teşkil eden bilgiler,
 evre veya risk grubu, varsa daha önce uygulanan kanser tedavi planı
 bulunmalıdır.";2026-10-02;;;;
-SUT-4.2.14.C-TRASTUZUMAB;taslak;Trastuzumab — meme ve mide kanseri;L01FD01|L01XC03;;evet;heyet;;Tıbbi Onkoloji;;;;;;;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: HER-2 pozitif meme kanseri (erken ya da yayılmış) veya HER-2 pozitif yayılmış mide kanseri?|Erken meme kanserinde 9 haftadan sonrası için ekokardiyografi değerlendirmeli 3 aylık sağlık kurulu raporu var ve toplam tedavi 52 haftayı geçmiyor mu? (Erken evre değilse Evet.);SUT;SUT 4.2.14.C(3);"a)
+SUT-4.2.14.C-TRASTUZUMAB;taslak;Trastuzumab — meme ve mide kanseri;L01FD01|L01XC03;;evet;heyet;;Tıbbi Onkoloji;;;;;;366;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: HER-2 pozitif meme kanseri (erken ya da yayılmış) veya HER-2 pozitif yayılmış mide kanseri?|Erken meme kanserinde 9 haftadan sonrası için ekokardiyografi değerlendirmeli 3 aylık sağlık kurulu raporu var ve toplam tedavi 52 haftayı geçmiyor mu? (Erken evre değilse Evet.);SUT;SUT 4.2.14.C(3);"a)
 (Değişik:RG-18/2/2015-29271)32 Trastuzumab;
 1) HER-2
 immünhistokimya ile +3 veya FISH/CISH/SISH (+) olan hastalarda, metastatik meme
@@ -2602,7 +2602,7 @@ ve teşhise esas teşkil eden radyoloji, patoloji veya sitoloji raporu ile
 hastalığın evresi veya risk grubunu gösterir en fazla bir yıl süreli sağlık
 kurulu raporuna dayanılarak üroloji uzman hekimleri tarafından reçete edilmesi
 halinde bedeli ödenir.";2026-10-02;;;;
-SUT-4.2.14.C-FULVESTRANT;taslak;Fulvestrant — meme kanseri;L02BA03;;evet;heyet;;;;;;;;;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: hormon reseptörü pozitif ileri meme kanseri, hormon tedavisine rağmen nüks?|Ribosiklib/palbosiklib ile birlikteyse: rapor en fazla 6 ay ve onkoloji uzmanı mı yazmış (birlikte değilse Evet)?;SUT;SUT 4.2.14.C(3);"ç)
+SUT-4.2.14.C-FULVESTRANT;taslak;Fulvestrant — meme kanseri;L02BA03;;evet;heyet;;;;;;;;366;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: hormon reseptörü pozitif ileri meme kanseri, hormon tedavisine rağmen nüks?|Ribosiklib/palbosiklib ile birlikteyse: rapor en fazla 6 ay ve onkoloji uzmanı mı yazmış (birlikte değilse Evet)?;SUT;SUT 4.2.14.C(3);"ç)
 (Değişik:RG-28/4/2021-31468 Mükerrer)(140) Fulvestrant;
 1) Hormon reseptörü
 pozitif ve endokrin tedavi [tamoksifen veya aromataz inhibitörlerinden biri
@@ -2643,11 +2643,11 @@ SUT-4.2.14.C-IMATINIB;taslak;İmatinib — onkoloji/hematoloji kurul raporu;L01E
 onkoloji veya hematoloji uzman hekimlerinden en az birinin yer aldığı en fazla
 6 ay süreli sağlık kurulu raporu ile bu uzman hekimler tarafından reçete
 edilir.";2026-10-02;;;;
-SUT-4.2.14.C-IMIKIMOD;taslak;İmikimod krem — yüzeysel cilt kanseri;D06BB10;;evet;heyet;;;;;;;;;;;;Hasta şu duruma uyuyor mu: yüzeysel bazal hücreli cilt kanseri (bu ilaç yalnız bunun için ödenir)?|Kurulda en az bir tıbbi onkoloji ya da cildiye uzmanı var mı?|İlacı uzman doktor mu yazmış?;SUT;SUT 4.2.14.C(3);"e) İmiquimod;
+SUT-4.2.14.C-IMIKIMOD;taslak;İmikimod krem — yüzeysel cilt kanseri;D06BB10;;evet;heyet;;;;;;;;366;;;;Hasta şu duruma uyuyor mu: yüzeysel bazal hücreli cilt kanseri (bu ilaç yalnız bunun için ödenir)?|Kurulda en az bir tıbbi onkoloji ya da cildiye uzmanı var mı?|İlacı uzman doktor mu yazmış?;SUT;SUT 4.2.14.C(3);"e) İmiquimod;
 Yüzeysel bazal hücreli karsinom tedavisinde, tıbbi onkoloji veya cilt
 hastalıkları uzman hekiminin yer aldığı sağlık kurulu raporuna dayanılarak tüm
 uzman hekimlerce reçete edilir. (Yalnızca bu madde kapsamında ödenir.)";2026-10-02;;;;
-SUT-4.2.14.C-RITUKSIMAB;taslak;Rituksimab — lenfoma, KLL ve diğerleri;L01FA01|L01XC02;;evet;heyet;;;;;;;;;;;;"Lenfoma ya da KLL ise: kurulda onkoloji/hematoloji uzmanı var ve ilacı bu uzman mı yazmış (hastanede bu uzmanlar yoksa 3. basamakta ilgili branş; başka hastalıksa Evet)?|Lenfoma ya da KLL ise: kür sayısı sınırı aşılmamış mı (başka hastalıksa Evet)?|Başka bir hastalık (ör. romatizma) içinse: o hastalığın SUT şartları sağlanıyor mu (lenfoma/KLL ise Evet)?";SUT;SUT 4.2.14.C(3);"f)
+SUT-4.2.14.C-RITUKSIMAB;taslak;Rituksimab — lenfoma, KLL ve diğerleri;L01FA01|L01XC02;;evet;heyet;;;;;;;;366;;;;"Lenfoma ya da KLL ise: kurulda onkoloji/hematoloji uzmanı var ve ilacı bu uzman mı yazmış (hastanede bu uzmanlar yoksa 3. basamakta ilgili branş; başka hastalıksa Evet)?|Lenfoma ya da KLL ise: kür sayısı sınırı aşılmamış mı (başka hastalıksa Evet)?|Başka bir hastalık (ör. romatizma) içinse: o hastalığın SUT şartları sağlanıyor mu (lenfoma/KLL ise Evet)?";SUT;SUT 4.2.14.C(3);"f)
 (Değişik:RG-4/5/2013-28637)(3) Rituksimab;
 1) Tıbbi onkoloji veya
 hematoloji uzman hekimlerinin bulunduğu hastanelerde bu uzman hekimlerden en az
@@ -2702,13 +2702,13 @@ d. Tıbbi onkoloji
 veya hematoloji uzman hekimlerinden en az birinin yer aldığı sağlık kurulu
 raporuna istinaden yalnızca bu uzman hekimler tarafından reçete edilmesi
 halinde bedelleri Kurumca karşılanır.";2026-10-02;;;;
-SUT-4.2.14.C-TEMOZOLOMID;taslak;Temozolomid — kurul raporu;L01AX03;;evet;heyet;;;;;;;;;;;;Kurulda en az bir tıbbi onkoloji ya da radyasyon onkolojisi uzmanı var mı?|İlacı bu uzman ya da 2./3. basamak hastanede bir uzman mı yazmış?;SUT;SUT 4.2.14.C(3);"g) Temozolomid;
+SUT-4.2.14.C-TEMOZOLOMID;taslak;Temozolomid — kurul raporu;L01AX03;;evet;heyet;;;;;;;;366;;;;Kurulda en az bir tıbbi onkoloji ya da radyasyon onkolojisi uzmanı var mı?|İlacı bu uzman ya da 2./3. basamak hastanede bir uzman mı yazmış?;SUT;SUT 4.2.14.C(3);"g) Temozolomid;
 Radyoterapi ile birlikte ve/veya tek başına kullanımında tıbbi onkoloji veya
 radyasyon onkolojisi uzman hekimlerinden en az birinin yer aldığı tedavi
 protokolünü gösterir sağlık kurulu raporuna dayanılarak bu uzman hekimlerce
 veya bu sağlık kurulu raporuna dayanılarak ikinci ve üçüncü basamak sağlık
 kurumlarındaki tüm uzman hekimlerce reçete edilebilir.";2026-10-02;;;;
-SUT-4.2.14.C-FLOKSURIDIN;taslak;Floksuridin — karaciğere yayılmış kolon kanseri;L01BC09;;evet;heyet;;Tıbbi Onkoloji|Genel Cerrahi|Gastroenteroloji;;;;;;;;;;Hasta şu duruma uyuyor mu: kolon kanserinin karaciğere çoklu yayılımı?|Yatarak tedavide ve en fazla 6 kür mü?;SUT;SUT 4.2.14.C(3);"ğ) Floxuridin; Sadece
+SUT-4.2.14.C-FLOKSURIDIN;taslak;Floksuridin — karaciğere yayılmış kolon kanseri;L01BC09;;evet;heyet;;Tıbbi Onkoloji|Genel Cerrahi|Gastroenteroloji;;;;;;366;;;;Hasta şu duruma uyuyor mu: kolon kanserinin karaciğere çoklu yayılımı?|Yatarak tedavide ve en fazla 6 kür mü?;SUT;SUT 4.2.14.C(3);"ğ) Floxuridin; Sadece
 kolon kanserinin karaciğere çoklu metastazlarında ilacın onaylı prospektüs
 bilgileri dikkate alınarak, intraarterial yolla en fazla 6 kür olarak tıbbi
 onkoloji, genel cerrahi ve gastroenteroloji uzmanlarından en az birinin
@@ -3110,7 +3110,7 @@ Sunitinib ve everolimus etkin maddeli ilaçlar arasında sadece tolere
 edilemeyen majör yan etki (Grade 3-4 seviyesinde) olması ve bu durumun Sağlık
 Bakanlığı endikasyon dışı ilaç kullanım onayında belirtilmesi halinde ilaç
 değişimi ardışık kullanım olarak değerlendirilmez.";2026-10-02;;;;
-SUT-4.2.14.C-LAPATINIB;taslak;Lapatinib — meme kanseri;L01EH01|L01XE07;;evet;heyet;;;;;;;;;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: antrasiklin, taksan ve trastuzumab sonrası ilerleyen HER-2 pozitif yayılmış meme kanseri?|Kapesitabin ile birlikte mi kullanılıyor?;SUT;SUT 4.2.14.C(3);"j) Lapatinib;
+SUT-4.2.14.C-LAPATINIB;taslak;Lapatinib — meme kanseri;L01EH01|L01XE07;;evet;heyet;;;;;;;;366;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: antrasiklin, taksan ve trastuzumab sonrası ilerleyen HER-2 pozitif yayılmış meme kanseri?|Kapesitabin ile birlikte mi kullanılıyor?;SUT;SUT 4.2.14.C(3);"j) Lapatinib;
 Daha önce antrasiklin, taksan ve trastuzumab ile tedavi görmüş ve halen
 progresyon gösteren, c-erb B2 immünhistokimya testi sonucu 3 (+) veya FISH (+)
 olan metastatik meme kanserli hastalarının tedavisinde kapesitabin ile kombine
@@ -3194,7 +3194,7 @@ progresyona kadar kullanılabilir. Progresyon sonrası kombinasyon veya
 monoterapi olarak kullanılamaz. Sorafenib bu durumların belirtildiği en az bir
 tıbbi onkoloji uzmanının bulunduğu, 6 ay süreli sağlık kurulu raporuna
 dayanılarak tıbbi onkoloji uzman hekimleri tarafından reçetelenir.";2026-10-02;;;;
-SUT-4.2.14.C-PEMETREKSED;taslak;Pemetreksed — akciğer kanseri ve mezotelyoma;L01BA04;;evet;heyet;;;;;;;;;;;;"Akciğer kanseri ise: skuamöz olmayan (nonskuamöz) KHDAK'ta 1. basamak kemoterapi sonrası progresyonda onkoloji uzmanlı en fazla 6 aylık kurul raporu ve onkoloji/göğüs uzmanı reçetesi mi; ya da pembrolizumab + platin ile 1. basamakta (4.2.14.C(5)(b)) 3 aylık onkoloji kurul raporu ve onkoloji reçetesi mi? (Mezotelyoma ise Evet.)|Mezotelyoma ise: 3 uzmanlı kurul raporu var ve uzman doktor mu yazmış? (Akciğer kanseri ise Evet.)";SUT;SUT 4.2.14.C(3);"m) Pemetrekset;
+SUT-4.2.14.C-PEMETREKSED;taslak;Pemetreksed — akciğer kanseri ve mezotelyoma;L01BA04;;evet;heyet;;;;;;;;366;;;;"Akciğer kanseri ise: skuamöz olmayan (nonskuamöz) KHDAK'ta 1. basamak kemoterapi sonrası progresyonda onkoloji uzmanlı en fazla 6 aylık kurul raporu ve onkoloji/göğüs uzmanı reçetesi mi; ya da pembrolizumab + platin ile 1. basamakta (4.2.14.C(5)(b)) 3 aylık onkoloji kurul raporu ve onkoloji reçetesi mi? (Mezotelyoma ise Evet.)|Mezotelyoma ise: 3 uzmanlı kurul raporu var ve uzman doktor mu yazmış? (Akciğer kanseri ise Evet.)";SUT;SUT 4.2.14.C(3);"m) Pemetrekset;
 1) Lokal ileri evre
 ya da metastatik küçük hücreli dışı akciğer kanserli hastalardan nonskuamöz
 (adenokarsinom ya da büyük hücreli karsinom) histolojik alt grubunda birinci
@@ -3204,7 +3204,7 @@ onkoloji veya göğüs hastalıkları uzman hekimlerince reçete edilir.
 2) Malign plevral
 mezotelyomada; üç uzman hekim tarafından düzenlenen ve tedavi protokolünü
 gösterir sağlık kurulu raporuna dayanılarak uzman hekimlerce reçete edilir.";2026-10-02;;;;
-SUT-4.2.14.C-LENALIDOMID;taslak;Lenalidomid — miyelom, MDS, lenfoma;L04AX04;;evet;heyet;;Tıbbi Onkoloji|Hematoloji|Çocuk Hematolojisi ve Onkolojisi|Çocuk Hematolojisi;;;;;;;;;;Kurulda en az bir hematoloji ya da tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: multipl miyelom, 5q eksikliği olan MDS, mantle hücreli ya da foliküler lenfoma (basamak şartlarıyla)?|MDS ise: yalnız 2,5 / 5 / 10 mg ve günde 1 tane mi (MDS değilse Evet)?;SUT;SUT 4.2.14.C(3);"n) (Değişik:RG-18/2/2015-29271)32
+SUT-4.2.14.C-LENALIDOMID;taslak;Lenalidomid — miyelom, MDS, lenfoma;L04AX04;;evet;heyet;;Tıbbi Onkoloji|Hematoloji|Çocuk Hematolojisi ve Onkolojisi|Çocuk Hematolojisi;;;;;;366;;;;Kurulda en az bir hematoloji ya da tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: multipl miyelom, 5q eksikliği olan MDS, mantle hücreli ya da foliküler lenfoma (basamak şartlarıyla)?|MDS ise: yalnız 2,5 / 5 / 10 mg ve günde 1 tane mi (MDS değilse Evet)?;SUT;SUT 4.2.14.C(3);"n) (Değişik:RG-18/2/2015-29271)32
 Lenalidomid;
 1) (Değişik:RG-9/5/2024-32541
 Mükerrer)(106) Multipl Miyelom;
@@ -3283,7 +3283,7 @@ dakomitinib ve afatinib etkin maddeli ilaçlar arasında sadece tolere edilemeye
 majör yan etki (Grade 3-4 seviyesinde) olması ve bu durumun Sağlık Bakanlığı
 endikasyon dışı ilaç kullanım onayında belirtilmesi halinde ilaç değişimi
 ardışık kullanım olarak değerlendirilmez.";2026-10-02;;;;
-SUT-4.2.14.C-RALTITREKSED;taslak;Raltitreksed — bağırsak kanseri ve mezotelyoma;L01BA03;;evet;heyet;;;;;;;;;;;;Bağırsak kanseri ise kurulda onkoloji uzmanı, mezotelyoma ise 3 uzman var mı?|İlacı uzman doktor mu yazmış?;SUT;SUT 4.2.14.C(3);"ö) Raltitreksed;
+SUT-4.2.14.C-RALTITREKSED;taslak;Raltitreksed — bağırsak kanseri ve mezotelyoma;L01BA03;;evet;heyet;;;;;;;;366;;;;Bağırsak kanseri ise kurulda onkoloji uzmanı, mezotelyoma ise 3 uzman var mı?|İlacı uzman doktor mu yazmış?;SUT;SUT 4.2.14.C(3);"ö) Raltitreksed;
 1) Kolorektal kanser
 hastalarına tıbbi onkoloji uzman hekiminin yer aldığı sağlık kurulu raporu ile
 bu hekimlerce veya bu sağlık kurulu raporuna dayanılarak ikinci ve üçüncü
@@ -4428,7 +4428,7 @@ kullanılması halinde Kurumca bedelleri karşılanmaz. Dabrafenib, trametinib,
 vemurafenib ve kobimetinib etken maddeli ilaçların kombine kullanımı ise
 yukarıda tanımlandığı şekilde mümkün olup bunun dışında kombine kullanımları
 halinde Kurumca bedelleri karşılanmaz.";2026-10-02;;;;
-SUT-4.2.14.C-BEKSAROTEN;taslak;Beksaroten — cilt lenfoması;L01XF03|L01XX25;;evet;heyet;;;;;;;;;;;;Ağızdan ise: kurulda onkoloji, hematoloji ya da cildiye uzmanı var ve uzman doktor mu yazmış (cilde sürülense Evet)?|Cilde sürülen ise: 3 cildiye uzmanlı kurul raporu (en fazla 6 ay) var ve cildiye uzmanı mı yazmış (ağızdansa Evet)?|Hasta şu duruma uyuyor mu: kutanöz T hücreli lenfoma (madde evre şartlarıyla)?;SUT;SUT 4.2.14.C(3);"aa)
+SUT-4.2.14.C-BEKSAROTEN;taslak;Beksaroten — cilt lenfoması;L01XF03|L01XX25;;evet;heyet;;;;;;;;366;;;;Ağızdan ise: kurulda onkoloji, hematoloji ya da cildiye uzmanı var ve uzman doktor mu yazmış (cilde sürülense Evet)?|Cilde sürülen ise: 3 cildiye uzmanlı kurul raporu (en fazla 6 ay) var ve cildiye uzmanı mı yazmış (ağızdansa Evet)?|Hasta şu duruma uyuyor mu: kutanöz T hücreli lenfoma (madde evre şartlarıyla)?;SUT;SUT 4.2.14.C(3);"aa)
 (Değişik:RG-4/9/2019-30878 Mükerrer)(123) Beksaroten;
 1) Beksaroten oral;
 a) En az bir sistemik
@@ -4594,7 +4594,7 @@ kullanılır.
 durumlarda tıbbi onkoloji uzman hekiminin yer aldığı en fazla 6 ay süreli
 sağlık kurulu raporu ile tıbbi onkoloji uzman hekimleri tarafından birer aylık
 dozda reçete edilir.";2026-10-02;;;;
-SUT-4.2.14.C-TRASTUZUMAB-EMTANSIN;taslak;Trastuzumab emtansin — meme kanseri;L01FD03|L01XC14;;evet;heyet;;Tıbbi Onkoloji;;;;;;;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: HER-2 pozitif meme kanseri: ameliyat sonrası kalıntı hastalık ya da trastuzumab ve taksan sonrası ilerleme?|Erken evrede 14 kürü geçmiyor mu (yayılmışsa Evet)?;SUT;SUT 4.2.14.C(3);"ff) (Ek:RG-25/8/2016-29812)(62)
+SUT-4.2.14.C-TRASTUZUMAB-EMTANSIN;taslak;Trastuzumab emtansin — meme kanseri;L01FD03|L01XC14;;evet;heyet;;Tıbbi Onkoloji;;;;;;366;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: HER-2 pozitif meme kanseri: ameliyat sonrası kalıntı hastalık ya da trastuzumab ve taksan sonrası ilerleme?|Erken evrede 14 kürü geçmiyor mu (yayılmışsa Evet)?;SUT;SUT 4.2.14.C(3);"ff) (Ek:RG-25/8/2016-29812)(62)
 (Değişik:RG-2/10/2026-33388)(158) Trastuzumab emtansin;
 a)
 HER-2/neu testi immünohistokimyasal olarak 3+ (+++) veya FISH/SISH/CISH pozitif
@@ -4614,7 +4614,7 @@ c)
 Tıbbi onkoloji uzman hekiminin yer aldığı ve bu hususların belirtildiği sağlık
 kurulu raporuna dayanılarak tıbbi onkoloji uzman hekimlerince reçete edilmesi
 halinde bedeli Kurumca karşılanır.";2026-10-02;;;;
-SUT-4.2.14.C-PERTUZUMAB;taslak;Pertuzumab (ve trastuzumabla birleşik) — meme kanseri;L01FD02|L01XC13|L01FY01;;evet;heyet;;Tıbbi Onkoloji;;;;;;;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: HER-2 pozitif meme kanseri: ameliyat öncesi en fazla 4 kür ya da yayılmışta ilk sıra?|Daha önce pertuzumab altında ilerleme olmamış, değil mi?;SUT;SUT 4.2.14.C(3);"gg) (Ek:RG-7/10/2016-29850)(71)
+SUT-4.2.14.C-PERTUZUMAB;taslak;Pertuzumab (ve trastuzumabla birleşik) — meme kanseri;L01FD02|L01XC13|L01FY01;;evet;heyet;;Tıbbi Onkoloji;;;;;;366;;;;Kurulda en az bir tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: HER-2 pozitif meme kanseri: ameliyat öncesi en fazla 4 kür ya da yayılmışta ilk sıra?|Daha önce pertuzumab altında ilerleme olmamış, değil mi?;SUT;SUT 4.2.14.C(3);"gg) (Ek:RG-7/10/2016-29850)(71)
 (Değişik:RG-2/10/2026-33388)(158) Pertuzumab, trastuzumab ve
 pertuzumab kombinasyonu;
 a)
@@ -4643,7 +4643,7 @@ c)
 Tıbbi onkoloji uzman hekiminin yer aldığı ve bu hususların belirtildiği sağlık
 kurulu raporuna dayanılarak tıbbi onkoloji uzman hekimlerince reçete edilmesi
 halinde bedeli Kurumca karşılanır.";2026-10-02;;;;
-SUT-4.2.14.C-KARMUSTIN;taslak;Karmustin — beyin tümörü ve lenfoma;L01AD01;;evet;heyet;;Tıbbi Onkoloji|Hematoloji|Çocuk Hematolojisi ve Onkolojisi|Çocuk Hematolojisi;;;;;;;;;;Beyin tümörü ise: onkoloji uzmanlı kurul raporu var, onkoloji uzmanı yazmış ve en az 2 tedavi sonrası nüks mü (lenfoma ise Evet)?|Lenfomada kemik iliği nakli hazırlığı ise: hematoloji uzmanlı kurul raporu var ve hematoloji uzmanı mı yazmış (beyin tümörü ise Evet)?;SUT;SUT 4.2.14.C(3);"ğğ)
+SUT-4.2.14.C-KARMUSTIN;taslak;Karmustin — beyin tümörü ve lenfoma;L01AD01;;evet;heyet;;Tıbbi Onkoloji|Hematoloji|Çocuk Hematolojisi ve Onkolojisi|Çocuk Hematolojisi;;;;;;366;;;;Beyin tümörü ise: onkoloji uzmanlı kurul raporu var, onkoloji uzmanı yazmış ve en az 2 tedavi sonrası nüks mü (lenfoma ise Evet)?|Lenfomada kemik iliği nakli hazırlığı ise: hematoloji uzmanlı kurul raporu var ve hematoloji uzmanı mı yazmış (beyin tümörü ise Evet)?;SUT;SUT 4.2.14.C(3);"ğğ)
 (Ek:RG-26/11/2016-29900)(73) (Değişik:RG-12/12/2024-32750)(118)
 Karmustin;
 1) Beyin
@@ -4688,7 +4688,7 @@ hekimlerinden birinin yer aldığı 1 yıl süreli sağlık kurulu raporuna isti
 tıbbi/pediatrik onkoloji uzmanlarınca reçete edilebilir. Raporda makroskopik
 olarak tam rezeke edilmiş, metastatik olmadığı belirtilir. 48(Kırksekiz)
 infüzyon kullanımı sonunda tedavi kesilir.";2026-10-02;;;;
-SUT-4.2.14.C-ARSENIK;taslak;Arsenik trioksit — akut promiyelositik lösemi;L01XX27;;evet;heyet;;Hematoloji|Çocuk Hematolojisi ve Onkolojisi|Çocuk Hematolojisi;;;;;;;;;;Kurulda en az bir hematoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: nüks ya da dirençli APL (yetişkin), önceki tedavide ATRA ve kemoterapi var?;SUT;SUT 4.2.14.C(3);"jj)
+SUT-4.2.14.C-ARSENIK;taslak;Arsenik trioksit — akut promiyelositik lösemi;L01XX27;;evet;heyet;;Hematoloji|Çocuk Hematolojisi ve Onkolojisi|Çocuk Hematolojisi;;;;;;366;;;;Kurulda en az bir hematoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: nüks ya da dirençli APL (yetişkin), önceki tedavide ATRA ve kemoterapi var?;SUT;SUT 4.2.14.C(3);"jj)
 (Ek:RG-9/9/2017-30175)(96) Arsenik trioksit: Pro-miyelositik
 lösemi /retinoik asit reseptör alfa (PML/RAR-alfa) geni varlığı ve/veya
 t(15;17) translokasyon varlığı ile karakterize relapslı/refrakter akut
@@ -4698,7 +4698,7 @@ konsolidasyon (kurtarma tedavisi) için kullanılır. Önceki tedavi retinoid
 durumların belirtildiği hematoloji uzman hekiminin yer aldığı tedavi
 protokolünü gösteren sağlık kurulu raporuna dayanılarak, yine bu uzman
 hekimlerce reçete edilebilir.";2026-10-02;;;;
-SUT-4.2.14.C-BLINATUMOMAB;taslak;Blinatumomab — B hücreli ALL;L01FX07|L01XC19;;evet;heyet;;;;;;;;;1;;;"Kurulda en az bir hematoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: Philadelphia negatif, CD19 pozitif ALL; nüks/dirençli ya da MRD pozitif (maddedeki 5 ölçüt)?|En fazla 2 kür mü ve nakil merkezinde mi?";SUT;SUT 4.2.14.C(3);"kk)
+SUT-4.2.14.C-BLINATUMOMAB;taslak;Blinatumomab — B hücreli ALL;L01FX07|L01XC19;;evet;heyet;;;;;;;;366;1;;;"Kurulda en az bir hematoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: Philadelphia negatif, CD19 pozitif ALL; nüks/dirençli ya da MRD pozitif (maddedeki 5 ölçüt)?|En fazla 2 kür mü ve nakil merkezinde mi?";SUT;SUT 4.2.14.C(3);"kk)
 (Ek:RG-4/2/2018-30322)(102) (Değişik:RG-16/3/2023-32134 Mükerrer)(95)
 Blinatumomab; prekürsor
 B hücreli ALL tanısı konulan ve CD19 pozitifliği histopatolojik veya akım
@@ -4726,7 +4726,7 @@ merkezlerinde, en az bir erişkin hematoloji veya çocuk hematoloji veya çocuk
 hematoloji ve onkoloji uzman hekiminin yer aldığı sağlık kurulu raporuna
 dayanılarak, allojenik kök hücre nakli öncesi blast klirensinin sağlanması için
 maksimum 2 siklus kullanılması halinde bedeli ödenir.";2026-10-02;;;;
-SUT-4.2.14.C-BRENTUKSIMAB;taslak;Brentuksimab vedotin — lenfoma;L01FX05|L01XC12;;evet;heyet;;Tıbbi Onkoloji|Hematoloji|Çocuk Hematolojisi ve Onkolojisi|Çocuk Hematolojisi;;;;;;;;;;Kurulda en az bir hematoloji ya da tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: CD30 pozitif lenfoma (maddedeki durumlardan biri)?|Kür sayısı sınırı ve ara yanıt şartı sağlanıyor mu?;SUT;SUT 4.2.14.C(3);"ll)
+SUT-4.2.14.C-BRENTUKSIMAB;taslak;Brentuksimab vedotin — lenfoma;L01FX05|L01XC12;;evet;heyet;;Tıbbi Onkoloji|Hematoloji|Çocuk Hematolojisi ve Onkolojisi|Çocuk Hematolojisi;;;;;;366;;;;Kurulda en az bir hematoloji ya da tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: CD30 pozitif lenfoma (maddedeki durumlardan biri)?|Kür sayısı sınırı ve ara yanıt şartı sağlanıyor mu?;SUT;SUT 4.2.14.C(3);"ll)
 (Ek:RG-4/2/2018-30322)(102) Brentuksimab vedotin;
 1) Aşağıdaki
 endikasyonlarda;
@@ -4809,7 +4809,7 @@ dakomitinib ve afatinib etkin maddeli ilaçlar arasında sadece tolere edilemeye
 majör yan etki (Grade 3-4 seviyesinde) olması ve bu durumun Sağlık Bakanlığı
 endikasyon dışı ilaç kullanım onayında belirtilmesi halinde ilaç değişimi
 ardışık kullanım olarak değerlendirilmez.";2026-10-02;;;;
-SUT-4.2.14.C-BEVASIZUMAB;taslak;Bevasizumab — kanser ve göz hastalıkları;L01FG01|L01XC07;;evet;;;;;;;;;;;;;Kanser içinse: onkoloji uzmanlı kurul raporu var, uzman doktor yazmış ve kanser türü maddeye uyuyor mu (göz içinse Evet)?|Göz içinse: göz doktoru raporu var, göz doktoru yazmış ve 2./3. basamakta mı uygulanıyor (kanser ise Evet)?|Göz içinse: miktar 1 aylık ve yükleme dozuysa kaçıncı doz olduğu, idame tedavisiyse yanıt değerlendirmesi yazılı mı (kanser ise Evet)?;SUT;SUT 4.2.14.C(3)(nn), 4.2.33;"nn)
+SUT-4.2.14.C-BEVASIZUMAB;taslak;Bevasizumab — kanser ve göz hastalıkları;L01FG01|L01XC07;;evet;;;;;;;;;366;;;;Kanser içinse: onkoloji uzmanlı kurul raporu var, uzman doktor yazmış ve kanser türü maddeye uyuyor mu (göz içinse Evet)?|Göz içinse: göz doktoru raporu var, göz doktoru yazmış ve 2./3. basamakta mı uygulanıyor (kanser ise Evet)?|Göz içinse: miktar 1 aylık ve yükleme dozuysa kaçıncı doz olduğu, idame tedavisiyse yanıt değerlendirmesi yazılı mı (kanser ise Evet)?;SUT;SUT 4.2.14.C(3)(nn), 4.2.33;"nn)
 (Ek:RG-21/3/2018-30367)(106) Bevasizumab;
 1) Metastatik
 kolorektal kanser tedavisinde;
@@ -5657,7 +5657,7 @@ karşılanır.
 3) Hastanın tedaviden
 fayda gördüğünün yeni düzenlenecek her raporda belirtilmesi halinde tedaviye
 devam edilir. Tedaviden fayda sağlamayan hastaların tedavisi sonlandırılır.";2026-10-02;;;;
-SUT-4.2.14.C-INOTUZUMAB;taslak;İnotuzumab — B hücreli ALL;L01FB01|L01XC26;;evet;heyet;;;;;;;;;;;;Kurulda en az bir hematoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: CD22 pozitif nüks/dirençli ALL (maddedeki ölçütlerle)?|En fazla 2 kür mü ve nakil merkezinde mi?;SUT;SUT 4.2.14.C(3);"iii)
+SUT-4.2.14.C-INOTUZUMAB;taslak;İnotuzumab — B hücreli ALL;L01FB01|L01XC26;;evet;heyet;;;;;;;;366;;;;Kurulda en az bir hematoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: CD22 pozitif nüks/dirençli ALL (maddedeki ölçütlerle)?|En fazla 2 kür mü ve nakil merkezinde mi?;SUT;SUT 4.2.14.C(3);"iii)
 (Ek:RG-26/10/2021-31640)(148) İnotuzumab ozogamisin;
 1) Prekürsör B hücreli
 akut lenfoblastik lösemi (ALL) tanısı konulan ve CD22 pozitifliği
@@ -5817,7 +5817,7 @@ olarak progresyona kadar kullanılır. Bu durumların belirtildiği en az bir t�
 onkoloji uzman hekiminin bulunduğu 1 yıl süreli sağlık kurulu raporuna
 dayanılarak tıbbi onkoloji uzman hekimleri tarafından reçete edilmesi halinde
 bedeli Kurumca karşılanır.";2026-10-02;;;;
-SUT-4.2.14.C-AKALABRUTINIB;taslak;Akalabrutinib — KLL;L01EL02|L01XE51;;evet;heyet;;Tıbbi Onkoloji|Hematoloji|Çocuk Hematolojisi ve Onkolojisi|Çocuk Hematolojisi;;;;;;;;;;Kurulda en az bir hematoloji ya da tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: KLL (madde şartlarıyla), tek başına?|Aynı gruptan önceki ilaca direnç gelişmemiş, değil mi?;SUT;SUT 4.2.14.C(3);"ppp)
+SUT-4.2.14.C-AKALABRUTINIB;taslak;Akalabrutinib — KLL;L01EL02|L01XE51;;evet;heyet;;Tıbbi Onkoloji|Hematoloji|Çocuk Hematolojisi ve Onkolojisi|Çocuk Hematolojisi;;;;;;366;;;;Kurulda en az bir hematoloji ya da tıbbi onkoloji uzmanı var mı?|Hasta şu duruma uyuyor mu: KLL (madde şartlarıyla), tek başına?|Aynı gruptan önceki ilaca direnç gelişmemiş, değil mi?;SUT;SUT 4.2.14.C(3);"ppp)
 (Ek:RG-9/5/2024-32541 Mükerrer)(106) Akalabrutinib; Kronik Lenfositik
 Lösemi (KLL) hastalarında monoterapi olarak aşağıda tanımlanan durumlardan
 herhangi birinde progresyona kadar kullanılması halinde bedelleri Kurumca

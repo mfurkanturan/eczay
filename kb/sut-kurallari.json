@@ -744,6 +744,7 @@
       "M05BA04",
       "M05BA06",
       "M05BA07",
+      "M05BA08",
       "M05BB"
     ],
     "raporGerekli": true,
@@ -2658,7 +2659,7 @@
       "Kansızlık böbrek yetmezliğine bağlı mı?",
       "İlk başlamada: demir değerleri yeterli ve hemoglobin 10’un altında mı? (Devam ise Evet.)",
       "Hemoglobin 12’yi geçmiyor ve tahlil tarihi-sonucu reçete ya da raporda yazıyor mu?",
-      "Reçeteyi raporda sayılan uzman ya da diyaliz sertifikalı bir doktor mu yazmış?",
+      "Reçeteyi yetkili doktor mu yazmış? (Diyaliz öncesi ve karın diyalizinde böbrek uzmanı; hemodiyalizde böbrek, iç, çocuk ya da diyaliz sertifikalı.)",
       "En fazla 1 aylık mı yazılmış?",
       "Raporu nefroloji, iç hastalıkları, çocuk uzmanı ya da diyaliz sertifikalı uzman hekim mi yazmış?"
     ],
@@ -3357,6 +3358,7 @@
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
+      "Hepatit B için mi yazılmış? (HIV için yazıldıysa bu ilacın hepatit B sorularına Uygulanmaz deyin; HIV şartları ayrıca sorulur.)",
       "İlk tedavide HBV DNA, biyopsi/FIB-4 ve ALT şartları raporda tutuyor mu? (Devam, siroz, nakil ya da kemoterapi koruması ise Evet.)",
       "İlk rapor en fazla 6 aylık, sonrakiler en fazla 1 yıllık mı?",
       "İlaç değiştirildi ya da ikinci ilaç eklendiyse gerekçesi raporda yazıyor mu? (Değişiklik yoksa Evet.)",
@@ -3703,6 +3705,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "İlacı onkoloji uzmanı ya da 2./3. basamak hastanede bir uzman mı yazmış?"
@@ -3789,6 +3792,7 @@
     "raporluReceteBranslari": [
       "Tıbbi Onkoloji"
     ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: HER-2 pozitif meme kanseri (erken ya da yayılmış) veya HER-2 pozitif yayılmış mide kanseri?",
@@ -3840,6 +3844,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: hormon reseptörü pozitif ileri meme kanseri, hormon tedavisine rağmen nüks?",
@@ -3894,6 +3899,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Hasta şu duruma uyuyor mu: yüzeysel bazal hücreli cilt kanseri (bu ilaç yalnız bunun için ödenir)?",
       "Kurulda en az bir tıbbi onkoloji ya da cildiye uzmanı var mı?",
@@ -3919,6 +3925,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Lenfoma ya da KLL ise: kurulda onkoloji/hematoloji uzmanı var ve ilacı bu uzman mı yazmış (hastanede bu uzmanlar yoksa 3. basamakta ilgili branş; başka hastalıksa Evet)?",
       "Lenfoma ya da KLL ise: kür sayısı sınırı aşılmamış mı (başka hastalıksa Evet)?",
@@ -3943,6 +3950,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji ya da radyasyon onkolojisi uzmanı var mı?",
       "İlacı bu uzman ya da 2./3. basamak hastanede bir uzman mı yazmış?"
@@ -3971,6 +3979,7 @@
       "Genel Cerrahi",
       "Gastroenteroloji"
     ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Hasta şu duruma uyuyor mu: kolon kanserinin karaciğere çoklu yayılımı?",
       "Yatarak tedavide ve en fazla 6 kür mü?"
@@ -4183,6 +4192,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: antrasiklin, taksan ve trastuzumab sonrası ilerleyen HER-2 pozitif yayılmış meme kanseri?",
@@ -4266,6 +4276,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Akciğer kanseri ise: skuamöz olmayan (nonskuamöz) KHDAK'ta 1. basamak kemoterapi sonrası progresyonda onkoloji uzmanlı en fazla 6 aylık kurul raporu ve onkoloji/göğüs uzmanı reçetesi mi; ya da pembrolizumab + platin ile 1. basamakta (4.2.14.C(5)(b)) 3 aylık onkoloji kurul raporu ve onkoloji reçetesi mi? (Mezotelyoma ise Evet.)",
       "Mezotelyoma ise: 3 uzmanlı kurul raporu var ve uzman doktor mu yazmış? (Akciğer kanseri ise Evet.)"
@@ -4295,6 +4306,7 @@
       "Çocuk Hematolojisi ve Onkolojisi",
       "Çocuk Hematolojisi"
     ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir hematoloji ya da tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: multipl miyelom, 5q eksikliği olan MDS, mantle hücreli ya da foliküler lenfoma (basamak şartlarıyla)?",
@@ -4349,6 +4361,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Bağırsak kanseri ise kurulda onkoloji uzmanı, mezotelyoma ise 3 uzman var mı?",
       "İlacı uzman doktor mu yazmış?"
@@ -4833,6 +4846,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Ağızdan ise: kurulda onkoloji, hematoloji ya da cildiye uzmanı var ve uzman doktor mu yazmış (cilde sürülense Evet)?",
       "Cilde sürülen ise: 3 cildiye uzmanlı kurul raporu (en fazla 6 ay) var ve cildiye uzmanı mı yazmış (ağızdansa Evet)?",
@@ -4983,6 +4997,7 @@
     "raporluReceteBranslari": [
       "Tıbbi Onkoloji"
     ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: HER-2 pozitif meme kanseri: ameliyat sonrası kalıntı hastalık ya da trastuzumab ve taksan sonrası ilerleme?",
@@ -5012,6 +5027,7 @@
     "raporluReceteBranslari": [
       "Tıbbi Onkoloji"
     ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: HER-2 pozitif meme kanseri: ameliyat öncesi en fazla 4 kür ya da yayılmışta ilk sıra?",
@@ -5042,6 +5058,7 @@
       "Çocuk Hematolojisi ve Onkolojisi",
       "Çocuk Hematolojisi"
     ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Beyin tümörü ise: onkoloji uzmanlı kurul raporu var, onkoloji uzmanı yazmış ve en az 2 tedavi sonrası nüks mü (lenfoma ise Evet)?",
       "Lenfomada kemik iliği nakli hazırlığı ise: hematoloji uzmanlı kurul raporu var ve hematoloji uzmanı mı yazmış (beyin tümörü ise Evet)?"
@@ -5129,6 +5146,7 @@
       "Çocuk Hematolojisi ve Onkolojisi",
       "Çocuk Hematolojisi"
     ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir hematoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: nüks ya da dirençli APL (yetişkin), önceki tedavide ATRA ve kemoterapi var?"
@@ -5153,6 +5171,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "yasMin": 1,
     "elleKontrol": [
       "Kurulda en az bir hematoloji uzmanı var mı?",
@@ -5185,6 +5204,7 @@
       "Çocuk Hematolojisi ve Onkolojisi",
       "Çocuk Hematolojisi"
     ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir hematoloji ya da tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: CD30 pozitif lenfoma (maddedeki durumlardan biri)?",
@@ -5238,6 +5258,7 @@
       "L01XC07"
     ],
     "raporGerekli": true,
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kanser içinse: onkoloji uzmanlı kurul raporu var, uzman doktor yazmış ve kanser türü maddeye uyuyor mu (göz içinse Evet)?",
       "Göz içinse: göz doktoru raporu var, göz doktoru yazmış ve 2./3. basamakta mı uygulanıyor (kanser ise Evet)?",
@@ -6034,6 +6055,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir hematoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: CD22 pozitif nüks/dirençli ALL (maddedeki ölçütlerle)?",
@@ -6233,6 +6255,7 @@
       "Çocuk Hematolojisi ve Onkolojisi",
       "Çocuk Hematolojisi"
     ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir hematoloji ya da tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: KLL (madde şartlarıyla), tek başına?",

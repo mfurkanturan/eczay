@@ -28,7 +28,10 @@ const AD_HARIC: Record<string, string[]> = {
   // Denosumab 120 mg kanser içindir; osteoporoz kuralı 60 mg formunundur.
   "SUT-4.2.17.A-DENOSUMAB": ["xgeva", "120 mg"],
   // Onkolojide kullanılan ibandronat osteoporoz kuralına girmez.
-  "SUT-4.2.17.A-BIFOSFONAT": ["bondronat", "6 mg/6"],
+  // Zoledronik asidin kanser formu (4 mg) da öyle; osteoporoz formu 5 mg/100 ml'dir.
+  "SUT-4.2.17.A-BIFOSFONAT": ["bondronat", "6 mg/6", "zometa", "4 mg/"],
+  // Nebül formu SUT 4.2.24.A(11), B(13): tüm hekimler raporsuz 1 kutu yazar; branş kısıtı yok.
+  "SUT-4.2.24-LABA": ["nebul", "nebül"],
   // Klindamisin + tretinoin, SUT'ta sayılan kısıtlı karışımlardan değil.
   "SUT-EK4E-AKNE-KREM": ["clindatre"],
 };

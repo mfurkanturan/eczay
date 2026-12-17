@@ -2,6 +2,9 @@
 
 İkinci kontrolde emin olunamayan noktalar. Bu kurallar programda çalışıyor, ama doğrulukları belli değil.
 
+> **17.12.2026 araştırması:** Soruların çoğu SUT metninden cevaplandı: [arastirma/eczaci-sorulari-arastirma.md](arastirma/eczaci-sorulari-arastirma.md).
+> Kesin çıkan düzeltmeler kurallara işlendi (ayrıntı o belgenin başında). Eczacıya kalan asıl sorular o belgenin 3. ve 4. bölümünde.
+
 - [ ] **Formoterol, salmeterol, vilanterol ve İKS kombinasyonları (astım/KOAH)** (`SUT-4.2.24-LABA`): Nebül formlarda tüm hekimler raporsuz 1 kutu yazabiliyor (arformoterol hariç); kural diğer branşlarda branş engeli üretiyor.
 - [ ] **Glokom ilaçları** (`SUT-4.2.11-GLOKOM`): S01E asetazolamidi (S01EC01, DIAZOMID) de kapsıyor; glokom dışı kullanımda branş engeli ve 'glokom için mi?' sorusu yanlış durdurabilir. Öneri: atc S01EA|S01EB|S01EC03|S01EC04|S01ED|S01EE|S01EX.
 - [ ] **Yeni nesil antiepileptikler (topiramat, vigabatrin, levetirasetam)** (`SUT-4.2.25-AE-YENI`): Çocuk Nörolojisi motorda Nöroloji'ye değil Çocuk Sağlığı'na bağlanıyor; çocuk nöroloğu branş engeline takılabilir. SUT metni yalnız nöroloji/beyin cerrahisi diyor.
