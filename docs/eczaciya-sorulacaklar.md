@@ -62,3 +62,4 @@
 - [ ] Şeker ilacı dapagliflozin/empagliflozin: kalp ve böbrek sorularında eGFR sınırı yazılmalı mı?
 - [ ] Enfeksiyon uzmanı olmayan hastanede 72 saat onayı: hangi antibiyotiklerde göğüs uzmanı da onaylayabilir?
 
+- [ ] Lamotrijin, demans ilaçları, modafinil: çocuk psikiyatristi de rapor yazabilir mi? (Ayrı ana dal olduğu için eklenmedi.)
