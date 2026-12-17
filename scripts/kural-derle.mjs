@@ -25,7 +25,8 @@ export const SUTUNLAR = [
 
 // ---------- CSV ayrıştırma (tırnak, tırnak içi satır sonu ve "" kaçışı desteklenir) ----------
 export function csvAyristir(metin) {
-  metin = metin.replace(/^﻿/, "");
+  // BOM'u at; satır sonlarını birleştir ki Windows (CRLF) ve Linux (LF) klonu aynı JSON'u üretsin
+  metin = metin.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
   const ilkSatir = metin.split(/\r?\n/, 1)[0] ?? "";
   const ayrac = (ilkSatir.match(/;/g) ?? []).length >= (ilkSatir.match(/,/g) ?? []).length ? ";" : ",";
   const satirlar = [];
