@@ -64,7 +64,49 @@ Güven: **kesin** = madde metni açık · **olası** = yorum ya da ikincil kayna
 - **Everolimus SEGA:** listede Çocuk Hematolojisi ve Onkolojisi var.
 - **Eş adlar:** resmî adlar Kulak Burun Boğaz Hastalıkları, Anesteziyoloji ve Reanimasyon, Çocuk Metabolizma Hastalıkları. "KBB" ve "Plastik, Rekonstrüktif ve Estetik Cerrahi" eş adları eklenebilir.
 
-## 3. Olası: eczacı teyidi gerekli
+## 2.5. İkinci araştırma (17.12.2026): kalan 11 sorunun cevapları
+
+Bu turda resmî kaynaklara ulaşıldı:
+- **SUT ekleri:** mevzuat.gov.tr SUT ek arşivinden EK-4/E ve EK-4/F (04.09.2026) ve EK-4/A, EK-4/C (14.12.2026).
+- **Uzmanlık dalları:** 1219 sayılı Kanun'un EK-1 (ana dallar) ve EK-3 (yan dallar) çizelgeleri, son değişiklik 7496 s. Kanun (2024).
+
+Aşağıdaki 3. ve 4. bölümler ilk turun hâli. Güncel cevaplar bu tablodadır.
+
+**Uygulandı (17.12.2026; testleri `packages/engine/test/arastirma-duzeltmeleri.test.ts`):**
+- EK-4/F 32 kenodeoksikolik kuralı kapatıldı (geçerlilik bitişi 04.09.2026). Yalnız SUT 4.2.50 (CTX) kuralı geçerli.
+- 72 saat onay sorusu, A-72 işaretli 16 antibiyotik ve mantar ilacı kuralında resmî metne göre yazıldı.
+- Dal eşlemeleri düzeltildi:
+  - Çocuk Kalp ve Damar Cerrahisi artık Kalp ve Damar Cerrahisi'ne, Çocuk Radyolojisi Radyoloji'ye bağlı.
+  - Sosyal ve Gelişimsel Pediatri Çocuk Sağlığı'na bağlandı.
+  - Resmî adlar tanınıyor: Ruh Sağlığı ve Hastalıkları, Deri ve Zührevi Hastalıkları, Endokrinoloji ve Metabolizma Hastalıkları, Jinekolojik Onkoloji Cerrahisi. Resmî adla gelen yan dal da ana dalının yetkisini taşıyor.
+- ARB kuralına moksonidin ve rilmenidin için "raporsuzsa rapor var mı?" sorusu eklendi.
+- Trabektedine kadın doğum uzmanı için 3. basamak ve rahim kaynaklı tanı sorusu eklendi; kaynağına 4.2.14.C(4) yazıldı.
+- Rasburikaz sorusu akut lösemi ve diğer kan kanserleri diye ikiye ayrıldı.
+
+**Yapılmadı, karar bekliyor:**
+- İmmünoloji-alerji, Yoğun Bakım ve Romatoloji birden çok ana dala bağlı. Şu an sırasıyla yalnız İç Hastalıkları'na, hiçbir dala ve yalnız İç Hastalıkları'na bağlılar.
+- Çocuk psikiyatristinin "psikiyatri" yazan kurallarda kabul edilip edilmeyeceği henüz kararlaştırılmadı.
+- Asetilsistein sınırının nasıl okunacağı henüz kararlaştırılmadı.
+
+| Soru | Cevap | Kaynak | Güven | Programa etkisi (onay bekliyor) |
+|---|---|---|---|---|
+| A-72 onayı | Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve invaziv akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer endikasyonlarda yalnız iç ya da çocuk uzmanı onayı. | EK-4/E açıklama 5 | kesin | A-72 işaretli antibiyotik kurallarının sorusu bu iki durumu ayırsın. |
+| Kenodeoksikolik asit | EK-4/F 32'de safra taşı hükmü yok, yalnız branş şartı var. 4.2.50 özel hüküm olduğu için önce gelir (4.1.8(1)); ödeme yalnız CTX'te. Türkiye'de ruhsatlı ürünü yok, yalnız yurt dışı listesinde var. | SUT 4.2.50, 4.1.8(1), EK-4/F 32, EK-4/C | kesin | `SUT-EK4F-32-KENODEOKSIKOLIK` kapatılsın; yalnız 4.2.50 kuralı kalsın. |
+| Çocuk göğüs uzmanı (mepolizumab/benralizumab) | Yan dal yalnız Çocuk Sağlığı'na bağlı; ama 4.1.1(9) "göğüs hastalıkları" ifadesini çocuk yan dalına da genişletiyor. Çocuk göğüs uzmanı yazabilir. | Kanun EK-3 (10), SUT 4.1.1(9) | kesin | Program bunu zaten kabul ediyor; değişiklik yok. (İlk turdaki "engel doğru" yorumu yanlıştı.) |
+| Çocuk ve Ergen Ruh Sağlığı | Ayrı ana dal; 4.1.1(7) ve (9) harfiyen kapsamaz. EK-4/F 16 (atomoksetin) çocuk hastada "psikiyatri" deyip ergende "ayrıca erişkin psikiyatri" ekliyor; bu, SUT'un "psikiyatri" ile çocuk psikiyatrisini de kastettiğini düşündürüyor. | Kanun EK-1 (11), EK-4/F 16 | olası | Tabloda tutarsızlık var: antidepresan ve antipsikotik kurallarında bu dal var; lamotrijin, pramipeksol, demans, riluzol ve modafinil kurallarında yok. Eczacı karar versin. |
+| İmmünoloji ve Alerji Hastalıkları | Ana dalları: İç Hastalıkları, Göğüs Hastalıkları, Deri ve Zührevi Hastalıkları. | Kanun EK-3 (30) | kesin | Program yalnız İç Hastalıkları'na bağlıyor. Hekimin hangi ana daldan geldiği reçeteden bilinemez: göğüs ya da cildiye isteyen kurallarda soru sorulsun mu, üçü birden mi kabul edilsin? |
+| Yoğun Bakım | Ana dalları: Anesteziyoloji, Genel Cerrahi, Göğüs, İç, Enfeksiyon, Nöroloji, Acil Tıp (2024). Çocuk Yoğun Bakımı ayrı yan dal, Çocuk Sağlığı'na bağlı. | Kanun EK-3 (45, 21) | kesin | Aynı belirsizlik var. Şu an hiçbir ana dala bağlı değil, yani güvenli tarafta. |
+| Diğer yan dallar | Çocuk Kalp ve Damar Cerrahisi'nin ana dalı Kalp ve Damar Cerrahisi; Çocuk Radyolojisi'ninki Radyoloji. Sosyal Pediatri ve Gelişimsel Pediatri Çocuk Sağlığı'na bağlı. Romatoloji'nin ana dalı İç Hastalıkları ya da Fiziksel Tıp ve Rehabilitasyon. Resmî adlar: Jinekolojik Onkoloji Cerrahisi, Endokrinoloji ve Metabolizma Hastalıkları. | Kanun EK-3 | kesin | İlk iki dal yanlışlıkla Çocuk Sağlığı'na bağlanıyor, düzeltilsin. Pediatri dalları ve resmî adlar eklensin. |
+| EK-4/F 51 (ARB) | Aile hekimleri (uzman olmayanlar dahil) raporsuz ayda en fazla 1 kutu yazar (RG 25/3/2025); diğer hekimler raporla. Ekleme yalnız "anjiotensin reseptör blokerleri" diyor. | EK-4/F 51 | ARB için kesin; moksonidin ve rilmenidin için olası | Kural moksonidin ve rilmenidini de aile hekimine raporsuz açıyor. Bu iki ilaç için "rapor var mı?" sorusu eklensin mi? |
+| Demans ilaçları | Tek hüküm EK-4/F 7: nöroloji, geriatri ya da psikiyatri raporsuz yazar; bunların raporuyla tüm hekimler yazar. | EK-4/F 7 | kesin | Kural uyumlu. Çocuk psikiyatrisi sorusu yukarıda. |
+| Tegaserod | EK-4/F 43: gastroenteroloji ya da iç hastalıkları raporsuz yazar; bunların raporuyla tüm hekimler yazar. İlaç birçok ülkede piyasadan çekildi; Türkiye ruhsatı doğrulanamadı. | EK-4/F 43 | hüküm için kesin | Kural uyumlu; değişiklik yok. |
+| Kadın hormonları (4.2.29) | (1) endokrinoloji, kadın doğum, iç, ortopedi, FTR ya da aile hekimliği uzmanı yazar; bunların raporuyla tüm hekimler. (2) dienogest ve (3) vajinal progesteron yalnız kadın doğum. | SUT 4.2.29 | kesin | Üç kural uyumlu. Çocuk endokrinoloğu programda zaten Endokrinoloji sayılıyor. |
+| Testosteron | EK-4/F 40: üroloji, endokrinoloji ya da çocuk cerrahisi raporsuz yazar; bunların raporuyla tüm hekimler. Hipogonadizm şartı yok. | EK-4/F 40 | kesin | Kural uyumlu; değişiklik yok. |
+| Trabektedin | 6 aylık tıbbi onkolojili kurul raporu; reçeteyi tıbbi onkoloji yazar. Kadın doğum uzmanı yalnız 3. basamakta, jinekolojik kanserde ve kendisinin de bulunduğu kurul raporuyla yazar (4.2.14.C(4)). Rahim liyomiyosarkomu ICD-10'da C54/C55 (kadın genital organ kanserleri) altında. | SUT 4.2.14.C(3)(ş), C(4) | metin kesin; rahim liyomiyosarkomu yorumu olası | Kural kadın doğum uzmanını şartsız kabul ediyor. "Kadın doğum yazdıysa: 3. basamak, rahim kaynaklı ve kurulda kadın doğum var mı?" sorusu eklensin. |
+| Rasburikaz | Dilbilgisine göre "beyaz küre >100.000" yalnız akut lösemiye ait. Diğer kan kanserlerinde şart: myeloablatif çoklu kemoterapi ve tümör yükü. | SUT 4.2.4(1) | olası (resmî yorum yok) | Soru iki duruma ayrılsın; eczacı onaylasın. |
+| Asetilsistein | Resmî metin ("600 mg'ın üzerindeki dozları") ayırmıyor; ödenen ilaç listesi ürünleri gücüne göre ayırmıyor. Bu, sınırın günlük toplam doz olduğunu düşündürüyor. | EK-4/E Diğerleri 16 | bulunamadı | Günlük toplam doz 600 mg'ı aşınca uzman sorusu sorulsun. Kesin karar eczacının. |
+
+## 3. Olası: eczacı teyidi gerekli (ilk tur; güncel cevaplar 2.5'te)
 
 - **Mepolizumab/benralizumab:** çocuk göğüs uzmanı "göğüs hastalıkları" sayılmıyor gibi; mevcut engel doğru görünüyor.
 - **Trabektedin:** rahim liyomiyosarkomu "jinekolojik kanser" sayılır mı? Sayılırsa kadın doğum uzmanı 3. basamakta yazar (listede zaten var).
@@ -74,7 +116,7 @@ Güven: **kesin** = madde metni açık · **olası** = yorum ya da ikincil kayna
 - **İmmünoloji ve Alerji Hastalıkları:** iç, göğüs ya da cildiye kökenli olabilir; hangisi olduğu reçeteden bilinemez.
 - **Yoğun Bakım:** yedi ayrı ana daldan yapılabiliyor; tek ana dala bağlanamaz.
 
-## 4. Bulunamadı: eczacıya sorulmalı
+## 4. Bulunamadı: eczacıya sorulmalı (ilk tur; güncel cevaplar 2.5'te)
 
 - **Rasburikaz:** beyaz küre > 100.000 şartı yalnız akut lösemiye mi ait?
 - **Asetilsistein:** "600 mg üzeri" günlük doz mu, tek doz mu?

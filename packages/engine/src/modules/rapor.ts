@@ -23,6 +23,11 @@ const ES_ADLAR = [
   ["Plastik, Rekonstrüktif ve Estetik Cerrahi", "Plastik Cerrahi", "Plastik ve Rekonstrüktif Cerrahi"],
   ["İmmünoloji ve Alerji Hastalıkları", "İmmünoloji ve Alerji"],
   ["Çocuk Metabolizma Hastalıkları", "Çocuk Metabolizma"],
+  // 1219 s. Kanun EK-1/EK-3'teki resmî adlar.
+  ["Psikiyatri", "Ruh Sağlığı ve Hastalıkları"],
+  ["Dermatoloji", "Deri ve Zührevi Hastalıkları"],
+  ["Endokrinoloji", "Endokrinoloji ve Metabolizma Hastalıkları"],
+  ["Jinekolojik Onkoloji", "Jinekolojik Onkoloji Cerrahisi"],
 ].map((satir) => satir.map(metniNormallestir));
 
 function tekAd(brans: string): string {
@@ -62,6 +67,12 @@ const DIGER_YAN_DALLAR: [string, string[]][] = [
   ["El Cerrahisi", ["Genel Cerrahi", "Ortopedi ve Travmatoloji", "Plastik, Rekonstrüktif ve Estetik Cerrahi"]],
   // Çocuk Ürolojisi, Çocuk Sağlığı'nın değil Üroloji ve Çocuk Cerrahisi'nin yan dalıdır.
   ["Çocuk Ürolojisi", ["Üroloji", "Çocuk Cerrahisi"]],
+  // Adı "Çocuk" ile başlasa da Çocuk Sağlığı'na değil erişkin dala bağlı olanlar (1219 s. Kanun EK-3).
+  ["Çocuk Kalp ve Damar Cerrahisi", ["Kalp ve Damar Cerrahisi"]],
+  ["Çocuk Radyolojisi", ["Radyoloji"]],
+  // Adı "Çocuk" ile başlamasa da Çocuk Sağlığı'na bağlı olanlar.
+  ["Sosyal Pediatri", [COCUK]],
+  ["Gelişimsel Pediatri", [COCUK]],
   ["Çocuk Endokrinolojisi ve Metabolizma Hastalıkları", ["Çocuk Endokrinolojisi", "Çocuk Metabolizma Hastalıkları", COCUK]],
 ];
 /** Adı "Çocuk …" ile başlasa da ayrı ana dal olanlar. */
@@ -69,7 +80,8 @@ const COCUK_ANA_DAL = ["Çocuk Cerrahisi", "Çocuk ve Ergen Ruh Sağlığı ve H
 
 /** Yan dal uzmanı ana dalının yetkisini taşır (SUT 4.1.1(7)). Tersi geçerli değildir. */
 export function anaDallar(brans: string): string[] {
-  const b = metniNormallestir(brans);
+  // Resmî ya da eski adla gelen dal önce programdaki adına çevrilir.
+  const b = tekAd(brans);
   const ayni = (x: string) => metniNormallestir(x) === b;
   const diger = DIGER_YAN_DALLAR.find(([ad]) => ayni(ad))?.[1] ?? [];
   const eriskin = COCUK_KARSILIKLARI.find(([ad]) => ayni(ad))?.[1] ?? [];

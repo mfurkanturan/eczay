@@ -15,7 +15,9 @@ describe("kural tetikleme", () => {
   it.each(bt.sutKurallari.map((k) => [k.id, k] as const))("%s", (id, k) => {
     for (const atc of k.atcOnek) {
       const tabani = { ...bt, urunler: [{ ...urun("T0", atc), etkenler: [{ ad: "T0", atc, miktarMg: k.minGucMg ?? 0 }] }] };
-      const ham = { degerlendirmeTarihi: "2026-12-17", yas: 40, receteHekimBrans: "Deneme Branşı", ilaclar: [{ urunId: "T0" }] };
+      // Geçerliliği bitmiş kural, geçerli olduğu son günde sınanır.
+      const tarih = k.gecerlilik.bitis && k.gecerlilik.bitis < "2026-12-17" ? k.gecerlilik.bitis : "2026-12-17";
+      const ham = { degerlendirmeTarihi: tarih, yas: 40, receteHekimBrans: "Deneme Branşı", ilaclar: [{ urunId: "T0" }] };
       const bulunan = degerlendir(vakaOlustur(ham, tabani).vaka, tabani).map((b) => b.kuralId.split("/")[0]);
       // Yalnız raporla ilgili şartı olan kural, rapor girilmeden bir şey söylemeyebilir.
       if (k.raporGerekli || k.elleKontrol?.length || k.raporsuzReceteBranslari?.length) expect(bulunan).toContain(id);

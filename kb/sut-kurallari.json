@@ -2397,7 +2397,7 @@
     ],
     "elleKontrol": [
       "Hasta yatarak tedavi görüyor mu?",
-      "Yoğun kemoterapi alan kan kanseri hastası ve beyaz küre 100.000’den fazla mı?",
+      "Akut lösemiyse: beyaz küre 100.000’den fazla mı? Başka bir kan kanseriyse: yüksek doz (myeloablatif) çoklu kemoterapi alıyor ve tümör yükü var mı?",
       "Allopurinol ve serum rağmen böbrek bozulmuş ya da allopurinol kullanılamıyor mu?",
       "Raporda tahlil sonuçları var mı?",
       "En fazla 5 günlük mü yazılmış?"
@@ -2411,7 +2411,8 @@
       "baslangic": "2026-10-02",
       "bitis": null
     },
-    "durum": "taslak"
+    "durum": "taslak",
+    "not": "Beyaz küre şartının yalnız akut lösemiye ait olduğu metnin dil yapısına dayanan yorumdur; eczacı onayı bekliyor."
   },
   {
     "id": "SUT-4.2.5-BOTOKS",
@@ -4477,11 +4478,12 @@
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: doksorubisin ve ifosfamid sonrası ilerleyen liyomiyosarkom ya da liposarkom?",
-      "Rapor yenilendiyse: hastalığın ilerlemediği raporda yazıyor mu (ilk rapor ise Evet)?"
+      "Rapor yenilendiyse: hastalığın ilerlemediği raporda yazıyor mu (ilk rapor ise Evet)?",
+      "Kadın doğum uzmanı yazdıysa: 3. basamak hastanede mi, kanser rahimden mi (C54/C55; liposarkom değil) ve kurulda kadın doğum uzmanı da var mı? (Tıbbi onkoloji yazdıysa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
-      "referans": "SUT 4.2.14.C(3)",
+      "referans": "SUT 4.2.14.C(3), C(4)",
       "metin": "ş) (Ek:RG-25/7/2014-29071)(16)\nTrabektedin; doksorubisin ve ifosfamid içeren kemoterapi rejimleri\nsonrasında progresyon gelişmiş lokal ileri ve metastatik liyomiyosarkom ve\nliposarkomlu hastalarda; bu durumun belirtildiği en az bir tıbbi onkoloji\nuzmanının bulunduğu tedavi protokolünü de gösterir 6 ay süreli sağlık kurulu\nraporuna dayanılarak tıbbi onkoloji uzmanları tarafından reçetelenir. Rapor\nsüresinin sonunda tedavinin devamı için hastalıkta progresyon olmadığı yeni\ndüzenlenecek raporda belirtilmelidir."
     },
     "gecerlilik": {
@@ -11805,11 +11807,11 @@
     },
     "gecerlilik": {
       "baslangic": "2026-09-04",
-      "bitis": null
+      "bitis": "2026-09-04"
     },
     "durum": "taslak",
     "girenRol": "AI taslağı (SUT ekinden)",
-    "not": "Kaynak: mevzuat.gov.tr SUT (MevzuatNo 17229) ek arşivi 9.5.17229-EK.zip. ATC kodları ek metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı."
+    "not": "Kaynak: mevzuat.gov.tr SUT (MevzuatNo 17229) ek arşivi 9.5.17229-EK.zip. ATC kodları ek metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. 17.12.2026: kapatıldı. SUT 4.2.50 özel hükümdür ve önce gelir (4.1.8(1)); ödeme yalnız CTX'te. Türkiye'de ruhsatlı ürünü yok."
   },
   {
     "id": "SUT-EK4F-33-DEFEROKSAMIN",
@@ -12643,7 +12645,8 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Raporsuz yazıldıysa: ayda en fazla 1 kutu mu? (Raporluysa Evet de.)"
+      "Raporsuz yazıldıysa: ayda en fazla 1 kutu mu? (Raporluysa Evet de.)",
+      "Moksonidin ya da rilmenidin raporsuz yazıldıysa rapor var mı? (Aile hekimine raporsuz izin yalnız ARB'ler için yazılmış. ARB ise ya da raporluysa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -14103,7 +14106,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)"
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli. 3 gün ya da azsa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -14186,7 +14189,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)"
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli. 3 gün ya da azsa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -14269,7 +14272,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)"
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli. 3 gün ya da azsa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -14672,7 +14675,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)",
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli. 3 gün ya da azsa Evet de.)",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
     ],
     "kaynak": {
@@ -14756,7 +14759,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)",
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli. 3 gün ya da azsa Evet de.)",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
     ],
     "kaynak": {
@@ -14840,7 +14843,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)",
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli. 3 gün ya da azsa Evet de.)",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
     ],
     "kaynak": {
@@ -14924,7 +14927,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)",
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli. 3 gün ya da azsa Evet de.)",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
     ],
     "kaynak": {
@@ -15340,7 +15343,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)",
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli. 3 gün ya da azsa Evet de.)",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
     ],
     "kaynak": {
@@ -17143,7 +17146,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "İğne/serum hali değilse Evet de. İğneyse: ayaktaysa uzman ya da uzman raporu var, 3 günü aşıyorsa enfeksiyon onayı da var mı? (Yatan hastada yalnız 3 gün şartına bak.)"
+      "İğne/serum hali değilse Evet de. İğneyse: ayaktaysa uzman ya da uzman raporu var, 3 günü aşıyorsa enfeksiyon onayı da var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli.) (Yatan hastada yalnız 3 gün şartına bak.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -17166,7 +17169,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (3 gün ya da azsa Evet de.)"
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli. 3 gün ya da azsa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -17236,7 +17239,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "İğne/serum hali değilse Evet de. İğneyse: 3 günü aşıyorsa enfeksiyon onayı var ve ayaktaysa EK-4/G devam şartı sağlanıyor mu?"
+      "İğne/serum hali değilse Evet de. İğneyse: 3 günü aşıyorsa enfeksiyon onayı var ve ayaktaysa EK-4/G devam şartı sağlanıyor mu? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -17260,7 +17263,7 @@
     "raporGerekli": false,
     "elleKontrol": [
       "Hapsa: zatürre için mi, değilse kültür sonucu reçeteye eklenmiş mi? (İğneyse Evet de.)",
-      "İğne/serum hali değilse Evet de. İğneyse: 3 günü aşıyorsa enfeksiyon onayı var ve ayaktaysa EK-4/G devam şartı sağlanıyor mu?"
+      "İğne/serum hali değilse Evet de. İğneyse: 3 günü aşıyorsa enfeksiyon onayı var ve ayaktaysa EK-4/G devam şartı sağlanıyor mu? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -17284,7 +17287,7 @@
     "raporGerekli": false,
     "elleKontrol": [
       "Hapsa: zatürre için mi, değilse kültür sonucu reçeteye eklenmiş mi? (İğneyse Evet de.)",
-      "İğne/serum hali değilse Evet de. İğneyse: 3 günü aşıyorsa enfeksiyon onayı var ve ayaktaysa EK-4/G devam şartı sağlanıyor mu?"
+      "İğne/serum hali değilse Evet de. İğneyse: 3 günü aşıyorsa enfeksiyon onayı var ve ayaktaysa EK-4/G devam şartı sağlanıyor mu? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -17353,7 +17356,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "İğne/serum hali değilse Evet de. İğneyse: ayaktaysa uzman ya da uzman raporu var ve EK-4/G şartı sağlanıyor, 3 günü aşıyorsa enfeksiyon onayı da var mı? (Yatan hastada yalnız 3 gün şartına bak.)"
+      "İğne/serum hali değilse Evet de. İğneyse: ayaktaysa uzman ya da uzman raporu var ve EK-4/G şartı sağlanıyor, 3 günü aşıyorsa enfeksiyon onayı da var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli.) (Yatan hastada yalnız 3 gün şartına bak.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -17447,7 +17450,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "Klasik formsa uzman ya da uzman raporu (3 günü aşarsa enfeksiyon onayı), yağlı (lipozomal) formsa SUT 4.2.23 şartı sağlanıyor mu?",
+      "Klasik formsa uzman ya da uzman raporu (3 günü aşarsa enfeksiyon onayı), yağlı (lipozomal) formsa SUT 4.2.23 şartı sağlanıyor mu? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli.)",
       "Ayaktan tedaviyse: reçeteyi uzman hekim mi yazmış ya da uzman raporu var mı? (Yatan hastaysa Evet.)"
     ],
     "kaynak": {
@@ -17471,7 +17474,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "İğne/serum hali değilse Evet de. İğneyse: ayaktaysa uzman ya da uzman raporu var, 3 günü aşıyorsa enfeksiyon onayı da var mı? (Yatan hastada yalnız 3 gün şartına bak.)"
+      "İğne/serum hali değilse Evet de. İğneyse: ayaktaysa uzman ya da uzman raporu var, 3 günü aşıyorsa enfeksiyon onayı da var mı? (Enfeksiyon uzmanı olmayan hastanede: zatürre, bronşektazi, KOAH alevlenmesi ve akciğer aspergillozunda göğüs, iç ya da çocuk uzmanı onayı; diğer hastalıklarda yalnız iç ya da çocuk uzmanı onayı yeterli.) (Yatan hastada yalnız 3 gün şartına bak.)"
     ],
     "kaynak": {
       "ad": "SUT",
