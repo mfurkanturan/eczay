@@ -3,7 +3,7 @@
 Eczacı için kurala dayalı karar destek aracı: **rapor uygunluğu (SUT)**, **ilaç etkileşimi**, **yaş uygunluğu** ve **mükerrer etken madde** kontrolü.
 Mimari: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-> ⚠️ SUT kuralları gerçek SUT metninden çıkarılmış **taslaklardır** ve alan uzmanı onayından geçmemiştir. Etkileşim ve yaş kuralları yalnızca **biçim örneğidir**. Gerçek reçete kararı için kullanılamaz.
+> ⚠️ SUT kuralları gerçek SUT metninden çıkarılmış **taslaklardır** ve alan uzmanı onayından geçmemiştir. Onaylı SUT kuralı **yoktur** (10 kuralın 10'u taslak). Etkileşim ve yaş kuralları yalnızca **biçim örneğidir**. Gerçek reçete kararı için kullanılamaz.
 
 ## Çalıştırma
 
@@ -12,6 +12,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm test           # kural tablosu kontrolü + motor + altın vaka testleri
 npm run kb:derle   # kb/kaynak/sut-kurallari.csv → kb/sut-kurallari.json
+node scripts/urun-derle.mjs   # TİTCK ilaç listesi (xlsx) → kb/yerel/urunler-titck.json
 npm run typecheck
 npm run build      # apps/web/dist → statik site, sunucu gerekmez
 ```
@@ -27,16 +28,31 @@ packages/engine/     Kural motoru (saf TypeScript, arayüzden bağımsız)
   src/modules/         rapor · etkilesim · yas · mukerrer
   src/motor.ts         degerlendir(vaka, bt) → Bulgu[]
   test/                Birim testleri + altın vaka seti
-apps/web/            Eczacı arayüzü (React + Vite). Hasta kimliği alanı yoktur.
+apps/web/            Eczacı arayüzü (React + Vite + Tailwind). Hasta kimliği alanı yoktur.
+  src/sayfalar/        Reçete Kontrol, Kurallar, Hakkında
+  src/ui/bilesenler.tsx  Kendi küçük bileşenlerimiz (yerel HTML öğeleri), arayüz kütüphanesi yok
+  src/tema.css         Tasarım belirteçleri (renkler, yazı tipi)
+apps/ui-lab/         Kütüphane karşılaştırma laboratuvarı (siteye girmez): npm run dev -w @eczay/ui-lab
 kb/                  Bilgi tabanı (A1: JSON)
-  urunler.json         Ürün → etken madde → ATC
+  urunler.json         Elle yazılmış jenerik örnek ürünler (testler bunları kullanır)
+  urunler-titck.json   TİTCK ilaç listesinden üretilir, elle düzenlenmez
+  sources/             İndirilen ham kaynaklar (TİTCK xlsx)
   etkilesimler.json    İkili etkileşim kuralları
   kaynak/              SUT kural tablosu (CSV, tek doğru kaynak) + kullanım kılavuzu
   sut-kurallari.json   Rapor kuralları (CSV'den üretilir, elle düzenlenmez)
   yas-kurallari.json   Yaş kuralları
   golden-cases/        Altın vakalar (her kuralın en az bir vakası olmak zorunda)
-docs/                Mimari doküman
+scripts/             kural-derle.mjs (SUT tablosu), urun-derle.mjs (ilaç listesi)
+docs/                Mimari doküman; tasarim/ altında arayüz eleştirisi ve kütüphane karşılaştırması
 ```
+
+## Arayüz
+
+Sade, düz bir iş programı görünümü: açık zemin, ince çizgi, tek vurgu rengi; degrade, gölge ve süs yok. Bileşenler `apps/web/src/ui/bilesenler.tsx` içinde yerel HTML öğeleriyle yazılmıştır. Önceki kütüphane karşılaştırması ve sonradan verilen karar: [docs/tasarim/02-kutuphane-karsilastirma.md](docs/tasarim/02-kutuphane-karsilastirma.md).
+
+## İlaç listesi
+
+Ürün → etken madde → ATC eşlemesi TİTCK "E-Reçete İlaç Listesi"nden üretilir. Güncellemek için yeni dosyayı `kb/sources/titck-ilac-listesi.xlsx` olarak koyup `node scripts/urun-derle.mjs` çalıştırın (başka bir dosya yolu da verilebilir). Ürün gücü yalnızca addan güvenle okunabildiğinde doldurulur; emin olunamayan durumda 0 (bilinmiyor) kalır.
 
 ## Kural eklemek (alan uzmanı için)
 
@@ -74,3 +90,7 @@ Hepsi **taslaktır**; her satırın `not` sütununda alan uzmanının bakması g
 | `YAS-…` | Yaş |
 | `MUK/<ATC>` | Mükerrer etken madde |
 | `SIS/taninmadi, belirsiz, yas-yok` | Güvenli varsayılan (P7) |
+
+## İlaç listesi
+
+Site 30 örnek ilaçla açılır. Tam liste için TİTCK'nin Excel dosyası "İlaç listesi yükle" düğmesiyle seçilir; dosya cihazdan çıkmaz. Liste depoda tutulmaz.

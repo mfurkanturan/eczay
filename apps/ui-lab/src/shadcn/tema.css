@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* shadcn tarzı tasarım belirteçleri: tüm renkler buradan */
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-popover: #ffffff;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #475569;
+  --color-border: #e2e8f0;
+  --color-primary: #0f766e;
+  --color-primary-foreground: #ffffff;
+  --color-ring: #0f766e;
+}
+
+body {
+  background: #f8fafc;
+  color: var(--color-foreground);
+  font-family: system-ui, "Segoe UI", sans-serif;
+}

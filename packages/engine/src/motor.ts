@@ -1,5 +1,7 @@
 // Kural motoru: saf fonksiyon. Aynı Vaka + aynı bilgi tabanı → her zaman aynı Bulgu listesi.
 
+import { alerjiKontrol } from "./modules/alerji";
+import { genisEtkilesimKontrol } from "./modules/etkilesim-genis";
 import { etkilesimKontrol } from "./modules/etkilesim";
 import { mukerrerKontrol } from "./modules/mukerrer";
 import { raporKontrol } from "./modules/rapor";
@@ -33,6 +35,18 @@ function sistemKontrol(v: Vaka): Bulgu[] {
           "Birden çok ürüne benziyor veya yazılan güç ürünle uyuşmuyor. Eşleme güveni eşiğin altındayken otomatik seçim yapılmaz.",
         kaynak,
       });
+    if (ilac.bilinmeyenBilesen) {
+      const adlar = ilac.bilinmeyenBilesen.map((b) => (/combination/.test(b) ? "adı belirtilmeyen diğer bileşen" : b));
+      out.push({
+        seviye: "bilgi",
+        modul: "sistem",
+        kuralId: "SIS/bilesen",
+        ilgiliIlaclar: [ilac.ad],
+        mesaj: `"${ilac.ad}" kombine ürün; şu bileşenler için kontrol yapılamadı: ${[...new Set(adlar)].join(", ")}.`,
+        gerekce: "Bileşenin tekli ATC kodu bilinmiyor. Sorun yok anlamına gelmez.",
+        kaynak,
+      });
+    }
   }
   if (v.yas === null && v.ilaclar.length > 0)
     out.push({
@@ -67,10 +81,13 @@ export function degerlendir(v: Vaka, bt: BilgiTabani): Bulgu[] {
       },
     ];
   }
+  const elle = etkilesimKontrol(v, bt);
   const hepsi = [
     ...sistemKontrol(v),
+    ...alerjiKontrol(v, bt),
     ...raporKontrol(v, bt),
-    ...etkilesimKontrol(v, bt),
+    ...elle,
+    ...genisEtkilesimKontrol(v, bt, elle),
     ...yasKontrol(v, bt),
     ...mukerrerKontrol(v),
   ];

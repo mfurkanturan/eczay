@@ -8,9 +8,15 @@
   "scripts": {
     "dev": "npm run kb:derle && npm run dev -w @eczay/web",
     "build": "npm run kb:kontrol && npm run build -w @eczay/web",
-    "test": "npm run kb:kontrol && node --test scripts/kural-derle.test.mjs && npm test -w @eczay/engine",
+    "test": "npm run kb:kontrol && node --test scripts/kural-derle.test.mjs scripts/urun-derle.test.mjs && npm test -w @eczay/engine",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "kb:derle": "node scripts/kural-derle.mjs",
+    "ddinter:derle": "node scripts/ddinter-derle.mjs",
+    "urun:derle": "node scripts/urun-derle.mjs",
     "kb:kontrol": "node scripts/kural-derle.mjs --kontrol"
+  },
+  "optionalDependencies": {
+    "lightningcss-linux-x64-gnu": "1.33.0",
+    "lightningcss-win32-x64-msvc": "1.33.0"
   }
 }

@@ -1,7 +1,7 @@
 // YaşKontrol: yaşlı ve pediatrik uygunsuzluklar.
 
 import type { BilgiTabani, Bulgu, Vaka } from "../types";
-import { atcUyar, gecerliMi, kaynakYaz } from "./ortak";
+import { atcUyar, gecerliMi, kaynakYaz, tumAtc } from "./ortak";
 
 export function yasKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
   if (!v.yas) return [];
@@ -12,7 +12,7 @@ export function yasKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
     if (ilac.durum !== "eslesti") continue;
     for (const k of bt.yasKurallari) {
       if (!gecerliMi(k.gecerlilik, v.degerlendirmeTarihi)) continue;
-      if (!ilac.atc.some((a) => atcUyar(a, k.atcOnek))) continue;
+      if (!tumAtc(ilac).some((a) => atcUyar(a, k.atcOnek))) continue;
       if (k.yasAlt !== undefined && yil < k.yasAlt) continue;
       if (k.yasUst !== undefined && yil > k.yasUst) continue;
       out.push({

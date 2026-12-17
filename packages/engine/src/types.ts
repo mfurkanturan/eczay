@@ -2,7 +2,7 @@
 // Bkz. docs/ARCHITECTURE.md §5
 
 export type Seviye = "engelleyici" | "dikkat" | "bilgi";
-export type Modul = "rapor" | "etkilesim" | "yas" | "organ" | "mukerrer" | "sistem";
+export type Modul = "rapor" | "etkilesim" | "yas" | "organ" | "mukerrer" | "alerji" | "sistem";
 
 export interface Gecerlilik {
   baslangic: string; // ISO tarih (YYYY-MM-DD)
@@ -22,6 +22,8 @@ export interface Urun {
   barkod?: string;
   form: string;
   etkenler: Array<{ ad: string; atc: string; miktarMg: number }>;
+  /** Kombine üründe bileşenler; `atc` boşsa bileşen tanımlanamadı. */
+  bilesenler?: Array<{ ad: string; atc: string[] }>;
 }
 
 export interface EtkilesimKural {
@@ -73,6 +75,8 @@ export interface SutKural {
   labSartlari?: LabSarti[];
   /** Otomatik doğrulanamayan şartlar; eczacıya kontrol listesi olarak gösterilir. */
   elleKontrol?: string[];
+  /** SUT metni kombine ürünleri açıkça kapsıyorsa true. Değilse bileşen eşleşmesi yalnız elle kontrol üretir. */
+  kombineDahil?: boolean;
   kaynak: Kaynak & { metin?: string };
   gecerlilik: Gecerlilik;
   durum: KuralDurumu;
@@ -100,6 +104,8 @@ export interface BilgiTabani {
   etkilesimler: EtkilesimKural[];
   sutKurallari: SutKural[];
   yasKurallari: YasKural[];
+  /** İsteğe bağlı geniş etkileşim tablosu: ATC → ilaç sırası, sıra → etkileştiği büyük sıralar. */
+  genisEtkilesim?: { kodlar: Record<string, number[]>; major: Record<string, number[]>; orta: Record<string, number[]> };
 }
 
 // ---------- Ham girdi (adaptörlerden gelir, PII içerebilir) ----------
@@ -122,6 +128,8 @@ export interface HamVaka {
   receteHekimBrans?: string;
   lab?: Record<string, number>;
   ilaclar: HamIlac[];
+  /** Bildirilen ilaç alerjileri (etken ya da grup adı). */
+  alerjiler?: string[];
   rapor?: {
     turu?: "uzman" | "heyet";
     icd10: string[];
@@ -141,6 +149,10 @@ export interface VakaIlac {
   ad: string;
   urunId?: string;
   atc: string[];
+  /** Kombine ürünün bileşenlerine ait tekli ATC kodları. */
+  bilesenAtc?: string[];
+  /** Tekli ATC kodu bulunamayan bileşenler: bunlar için kontrol yapılamaz. */
+  bilinmeyenBilesen?: string[];
   gucMg?: number;
   gunlukDozMg: number | "bilinmiyor";
   kutu?: number;
@@ -156,6 +168,7 @@ export interface Vaka {
   receteHekimBrans?: string;
   lab: Record<string, number>;
   ilaclar: VakaIlac[];
+  alerjiler?: string[];
   rapor?: {
     turu?: "uzman" | "heyet";
     icd10: string[];

@@ -62,3 +62,15 @@ Her yeni kural için `kb/golden-cases/altin-vakalar.json` dosyasına en az bir v
 - **Yanlış engelleme, kaçırılan uyarıdan daha zararlıdır.** Bir şart birden fazla yola bağlıysa (ör. ilk 24 ay heyet, sonrası uzman raporu) otomatik alana yazmayın, `elle_kontrol` maddesine çevirin.
 - "VEYA" ile bağlanan laboratuvar kriterleri `lab_sartlari` ile yazılamaz (o alan "VE" demektir). Bunları `elle_kontrol` maddesine yazın.
 - SUT ICD kodu vermiyorsa `icd10` alanını boş bırakın; tahmin edilen kod yanlış engellemeye yol açar.
+
+## İlaç listesi (TİTCK)
+
+Liste depoda ve sitede **yayımlanmaz**. Kullanıcı güncel "E-Reçete İlaç Listesi" dosyasını
+https://www.titck.gov.tr/dinamikmodul/43 adresinden indirip uygulamadaki "İlaç listesi yükle" düğmesiyle seçer;
+dosya tarayıcıda okunur ve yalnız o tarayıcıda saklanır. Okuyucu: `kb/titck.mjs`.
+
+Geliştirme için: dosyayı `kb/sources/titck-ilac-listesi.xlsx` adıyla kaydedip `npm run urun:derle` çalıştırın;
+tam liste testleri ancak o zaman koşar (yoksa atlanır).
+
+Bilinen sınırlar: kombine üründe bileşenlerin bir kısmı tanımlanamaz ("kontrol yapılamadı" denir);
+güç okunamayan üründe doz hesabı yapılmaz.

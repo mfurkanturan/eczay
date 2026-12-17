@@ -34,6 +34,28 @@ export interface UrunEslesme {
  * Barkod tam eşleşmesi güven 1'dir. Aynı puanı alan birden çok ürün varsa
  * güven düşürülür; böylece eczacıdan seçim istenir (P7).
  */
+const tokenUyar = (t: string, x: string) => x === t || (t.length >= 4 && x.startsWith(t));
+
+/** Liste büyük (binlerce ürün): tokenlar liste başına bir kez hazırlanır. */
+const dizinler = new WeakMap<Urun[], ReturnType<typeof dizinKur>>();
+function dizinKur(urunler: Urun[]) {
+  const kayitlar = urunler.map((urun) => {
+    // Kombine ürünün listedeki adı "a and b" biçimindedir: her bileşen ayrı sayılır.
+    const etkenTokenlari = urun.etkenler.flatMap((e) => e.ad.split(/ and |,|\+/).map((b) => metniNormallestir(b).split(" ")));
+    const ad = metniNormallestir(urun.ad);
+    return { urun, ad, etkenTokenlari, tokenlar: [...ad.split(" "), ...etkenTokenlari.flat()] };
+  });
+  return {
+    kayitlar,
+    sozluk: [...new Set(kayitlar.flatMap((k) => k.tokenlar))],
+    etkenSozlugu: [...new Set(kayitlar.flatMap((k) => k.etkenTokenlari.flat()))],
+  };
+}
+
+const atcKumesi = (u: Urun) => u.etkenler.map((e) => e.atc).sort().join("+");
+/** Aynı etkenler, aynı güçler. */
+const imza = (u: Urun) => u.etkenler.map((e) => `${e.atc}:${e.miktarMg}`).join("+");
+
 export function urunBul(sorgu: string, urunler: Urun[]): UrunEslesme[] {
   const ham = sorgu.trim();
   if (!ham) return [];
@@ -41,53 +63,87 @@ export function urunBul(sorgu: string, urunler: Urun[]): UrunEslesme[] {
   const barkodlu = urunler.find((u) => u.barkod && u.barkod === ham);
   if (barkodlu) return [{ urun: barkodlu, guven: 1 }];
 
-  const urunTokenlari = urunler.map((urun) => ({
-    urun,
-    tokenlar: metniNormallestir([urun.ad, ...urun.etkenler.map((e) => e.ad)].join(" ")).split(" "),
-  }));
-  const tokenUyar = (t: string, x: string) => x === t || (t.length >= 4 && x.startsWith(t));
+  let dizin = dizinler.get(urunler);
+  if (!dizin) dizinler.set(urunler, (dizin = dizinKur(urunler)));
+  const { kayitlar, sozluk, etkenSozlugu } = dizin;
 
-  // Hiçbir üründe geçmeyen tokenlar (kutu adedi, "FTB" gibi kısaltmalar) gürültü sayılır ve atılır.
-  const sozluk = urunTokenlari.flatMap((u) => u.tokenlar);
-  const qTokenlar = metniNormallestir(ham)
-    .split(" ")
-    .filter((t) => t && sozluk.some((x) => tokenUyar(t, x)));
-  const adTokenlari = qTokenlar.filter((t) => /^[a-z]{3,}$/.test(t) && !FORM_KELIMELERI.has(t));
+  // Hiçbir üründe geçmeyen tokenlar atılır; atılan bir sözcükse güven düşer (başka bir ilaç adı olabilir).
+  const tumu = metniNormallestir(ham).split(" ").filter(Boolean);
+  const qTokenlar = tumu.filter((t) => sozluk.some((x) => tokenUyar(t, x)));
+  const adSozcugu = (t: string) => /^[a-z]{3,}$/.test(t) && !FORM_KELIMELERI.has(t);
+  const adTokenlari = qTokenlar.filter(adSozcugu);
   const sayiTokenlari = qTokenlar.filter((t) => /^\d/.test(t));
+  const yabanci = tumu.some((t) => adSozcugu(t) && !qTokenlar.includes(t));
   // Sorguda ilaç adı yoksa ("10 mg tablet") eşleme yapılmaz.
   if (adTokenlari.length === 0) return [];
+  const etkenYazilmis = adTokenlari.some((t) => etkenSozlugu.some((x) => tokenUyar(t, x)));
 
   // Sorguda açıkça yazılan güçler ("50MG", "3 mg"). Ürün gücüyle çelişirse otomatik seçilmez.
-  const istenenGucler = [...ham.matchAll(/(\d+(?:[.,]\d+)?)\s*mg\b/gi)].map((m) =>
-    Number(m[1]!.replace(",", ".")),
+  const istenenGucler = [...ham.matchAll(/(\d+(?:[.,]\d+)?)\s*(mg|g|gr)\b/gi)].map(
+    (m) => Number(m[1]!.replace(",", ".")) * (m[2]!.toLowerCase() === "mg" ? 1 : 1000),
   );
 
-  const adaylar = urunTokenlari
-    .map(({ urun, tokenlar }) => {
+  // Ürün adı aynen yazıldıysa (listeden seçildiyse) belirsizlik yoktur.
+  const anahtar = tumu.join(" ");
+  const tamAd = kayitlar.find((k) => k.ad === anahtar)?.urun;
+
+  const adaylar = kayitlar
+    .map(({ urun, tokenlar, etkenTokenlari }) => {
       const uyar = (t: string) => tokenlar.some((x) => tokenUyar(t, x));
+      const adPuani = adTokenlari.filter(uyar).length / adTokenlari.length;
+      if (adPuani === 0) return undefined;
+      const gucBilinmiyor = urun.etkenler.every((e) => !e.miktarMg);
       return {
         urun,
-        adPuani: adTokenlari.filter(uyar).length / adTokenlari.length,
+        adPuani,
         sayiEslesen: sayiTokenlari.filter(uyar).length,
         gucCelisir:
-          istenenGucler.length > 0 && !urun.etkenler.some((e) => istenenGucler.includes(e.miktarMg)),
+          istenenGucler.length > 0 &&
+          !(gucBilinmiyor
+            ? istenenGucler.every((g) => tokenlar.includes(String(g)))
+            : urun.etkenler.some((e) => istenenGucler.includes(e.miktarMg))),
+        // "sitagliptin" yazıldıysa, yanında başka etken taşıyan kombine ürünler geride kalır.
+        fazlaEtken: etkenYazilmis
+          ? etkenTokenlari.filter((e) => !adTokenlari.some((t) => e.some((x) => tokenUyar(t, x)))).length
+          : 0,
       };
     })
-    .filter((x) => x.adPuani > 0)
-    .sort((a, b) => b.adPuani - a.adPuani || b.sayiEslesen - a.sayiEslesen);
+    .filter((x) => x !== undefined)
+    .sort(
+      (a, b) =>
+        b.adPuani - a.adPuani ||
+        Number(a.gucCelisir) - Number(b.gucCelisir) ||
+        a.fazlaEtken - b.fazlaEtken ||
+        b.sayiEslesen - a.sayiEslesen,
+    );
 
   const ilk = adaylar[0];
   if (!ilk) return [];
-  const esitSayisi = adaylar.filter(
-    (x) => x.adPuani === ilk.adPuani && x.sayiEslesen === ilk.sayiEslesen,
-  ).length;
+  const esitler = adaylar.filter(
+    (x) =>
+      x.adPuani === ilk.adPuani && x.gucCelisir === ilk.gucCelisir &&
+      x.fazlaEtken === ilk.fazlaEtken && x.sayiEslesen === ilk.sayiEslesen,
+  );
+  // Eşit adaylar aynı etken ve güçteyse (yalnızca marka/kutu farkı) seçim sormaya gerek yok.
+  // Gücü okunamayan adaylar, gücü bilinenler tek seçenekte birleşiyorsa hesaba katılmaz.
+  const gucluler = esitler.filter((x) => x.urun.etkenler.every((e) => e.miktarMg));
+  const belirsiz =
+    esitler.some((x) => atcKumesi(x.urun) !== atcKumesi(ilk.urun)) ||
+    new Set(gucluler.map((x) => imza(x.urun))).size > 1;
+  const secim = belirsiz ? ilk : (gucluler[0] ?? ilk);
 
-  return adaylar.map((x) => {
-    const tekil = x === ilk && esitSayisi === 1;
-    let guven = x.adPuani * (tekil ? 1 : 0.85);
-    if (x.gucCelisir) guven *= 0.85;
-    return { urun: x.urun, guven };
-  });
+  if (tamAd) return [{ urun: tamAd, guven: 1 }, ...adaylar.filter((x) => x.urun !== tamAd).map((x) => ({ urun: x.urun, guven: 0.5 }))];
+
+  // Seçim listesinde her etken+güç bileşimi bir kez görünür (yüzlerce marka değil, gerçek seçenekler).
+  const gorulen = new Set<string>();
+  return [secim, ...adaylar]
+    .filter((x) => !gorulen.has(imza(x.urun)) && !!gorulen.add(imza(x.urun)))
+    .map((x, i) => {
+      let guven = x.adPuani * (i === 0 && !belirsiz ? 1 : 0.85);
+      if (x.gucCelisir) guven *= 0.85;
+      if (yabanci) guven *= 0.85;
+      return { urun: x.urun, guven };
+    });
 }
 
 /**

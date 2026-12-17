@@ -1,8 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import "./styles.css";
+import { listeyiKur } from "./urun-listesi";
+import "./tema.css";
 
+listeyiKur();
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />

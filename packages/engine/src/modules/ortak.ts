@@ -1,4 +1,4 @@
-import type { Gecerlilik, Kaynak } from "../types";
+import type { Gecerlilik, Kaynak, VakaIlac } from "../types";
 
 export function gecerliMi(g: Gecerlilik, tarih: string): boolean {
   return g.baslangic <= tarih && (g.bitis === null || tarih <= g.bitis);
@@ -10,6 +10,11 @@ export function kaynakYaz(k: Kaynak, g: Gecerlilik) {
 
 export function atcUyar(atc: string, onekler: string[]): boolean {
   return onekler.some((o) => atc.startsWith(o));
+}
+
+/** Ürünün kendi ATC kodu ve (kombineyse) bileşenlerinin kodları. */
+export function tumAtc(ilac: VakaIlac): string[] {
+  return [...ilac.atc, ...(ilac.bilesenAtc ?? [])];
 }
 
 /** "2026-12-01" → "01.12.2026" */

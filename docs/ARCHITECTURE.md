@@ -293,6 +293,10 @@ Koşul sözlüğü kapalı ve sınırlıdır: yeni bir koşul türü eklemek gel
 
 **Not:** ABD NLM'nin RxNav etkileşim API'si 2024'te kapatıldı; ona güvenilmemeli.
 
+**A1'de ilaç listesi:** Ürün → etken madde → ATC eşlemesi TİTCK "E-Reçete İlaç Listesi"nden `scripts/urun-derle.mjs` ile üretilir (`kb/urunler-titck.json`, elle düzenlenmez). `kb/urunler.json` içindeki jenerik örnekler önde durur ve testlerde kullanılır.
+
+**SUT kurallarının durumu:** 10 taslak kural vardır, onaylı kural yoktur.
+
 **Strateji:** A1'de kamuya açık kaynaklar (SUT, EK-4/A, TİTCK) ile alan uzmanının girdiği kurallar kullanılır. Etkileşim verisinin lisansı netleşmeden ticari dağıtım yapılmaz.
 
 ### 6.1 Ücretsiz model kararı
@@ -325,7 +329,7 @@ Koşul sözlüğü kapalı ve sınırlıdır: yeni bir koşul türü eklemek gel
 | B. Bulut API | Güncellemesi tek noktadan; kurulum yok | Kimliksiz de olsa veri dışarı çıkar; her eczacıya açıklanması gerekir; internet bağımlılığı |
 | C. Tamamen yerel, elle güncelleme | En basit kurulum | Güncel olmayan kural riski yüksek |
 
-**A1'de:** Statik web uygulaması. Motor ve bilgi tabanı (JSON) tarayıcıda çalışır. Sunucu gerekmez.
+**A1'de:** Statik web uygulaması. Arayüz sade, düz bir iş programı görünümündedir; bileşenler kendi küçük kodumuzdur (`apps/web/src/ui/bilesenler.tsx`), arayüz kütüphanesi kullanılmaz. Motor ve bilgi tabanı (JSON) tarayıcıda çalışır. Sunucu gerekmez.
 **A3'te:** Ekran okuma için aynı arayüzü sarmalayan bir masaüstü uygulaması (Tauri).
 
 ---

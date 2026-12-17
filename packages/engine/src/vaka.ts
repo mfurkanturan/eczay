@@ -20,7 +20,8 @@ export function yasHesapla(dogumTarihi: string, tarih: string): { yil: number; a
 
 function urunGucu(urun: Urun): number | undefined {
   // Tek etken maddeli üründe güç = etken miktarı. Kombinelerde doz kontrolü A2'de.
-  return urun.etkenler.length === 1 ? urun.etkenler[0]?.miktarMg : undefined;
+  // 0 = güç ürün adından okunamadı.
+  return urun.etkenler.length === 1 && !urun.bilesenler ? urun.etkenler[0]?.miktarMg || undefined : undefined;
 }
 
 export interface VakaSonucu {
@@ -73,10 +74,14 @@ export function vakaOlustur(ham: HamVaka, bt: BilgiTabani): VakaSonucu {
     if (ham.rapor && h.raporluDozMg !== undefined) {
       for (const a of atc) raporluDozlar.push({ atc: a, gunlukDozMg: h.raporluDozMg });
     }
+    const bilesenAtc = (urun.bilesenler ?? []).flatMap((b) => b.atc).filter((a) => !atc.includes(a));
+    const bilinmeyen = (urun.bilesenler ?? []).filter((b) => b.atc.length === 0).map((b) => b.ad);
     return {
       ad: urun.ad,
       urunId: urun.id,
       atc,
+      ...(bilesenAtc.length ? { bilesenAtc: [...new Set(bilesenAtc)] } : {}),
+      ...(bilinmeyen.length ? { bilinmeyenBilesen: bilinmeyen } : {}),
       gucMg,
       gunlukDozMg: dozAyristir(h.dozMetni, gucMg),
       kutu: h.kutu,
@@ -111,6 +116,7 @@ export function vakaOlustur(ham: HamVaka, bt: BilgiTabani): VakaSonucu {
     ...(ham.receteHekimBrans?.trim() ? { receteHekimBrans: ham.receteHekimBrans.trim() } : {}),
     lab,
     ilaclar,
+    ...(ham.alerjiler?.length ? { alerjiler: ham.alerjiler.map((a) => a.trim()).filter(Boolean) } : {}),
     ...(ham.rapor
       ? {
           rapor: {

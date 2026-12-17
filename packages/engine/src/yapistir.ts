@@ -35,7 +35,8 @@ export function yapistirAyristir(metin: string, urunler: Urun[]): YapistirSonucu
 
     const doz = s.match(DOZ)?.[1];
     const sorgu = (doz ? s.replace(doz, " ") : s).replace(/\s+/g, " ").trim();
-    const ilacaBenziyor = urunBul(sorgu, urunler).length > 0;
+    // Dozsuz satırda güç/kutu sayısı da aranır: binlerce marka arasında bir kişi adı rastlantıyla eşleşebilir.
+    const ilacaBenziyor = /\d/.test(sorgu) && urunBul(sorgu, urunler).length > 0;
 
     if (!sorgu || (!doz && !ilacaBenziyor)) {
       atilanSatir++;

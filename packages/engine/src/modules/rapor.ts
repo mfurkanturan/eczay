@@ -8,7 +8,7 @@
 
 import { metniNormallestir } from "../normalize";
 import type { BilgiTabani, Bulgu, LabSarti, Seviye, Vaka } from "../types";
-import { atcUyar, gecerliMi, gunFarki, kaynakYaz, trTarih } from "./ortak";
+import { atcUyar, gecerliMi, gunFarki, kaynakYaz, trTarih, tumAtc } from "./ortak";
 
 function bransIcinde(brans: string, liste: string[]): boolean {
   const b = metniNormallestir(brans);
@@ -34,9 +34,9 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
     const kurallar = bt.sutKurallari.filter(
       (k) =>
         gecerliMi(k.gecerlilik, tarih) &&
-        ilac.atc.some((a) => atcUyar(a, k.atcOnek)) &&
-        // Güç kapsamı: gücü bilinmeyen (kombine) ürünlerde uygulanmaz; kural notunda belirtilir.
-        (k.minGucMg === undefined || (ilac.gucMg !== undefined && ilac.gucMg >= k.minGucMg)),
+        tumAtc(ilac).some((a) => atcUyar(a, k.atcOnek)) &&
+        // Güç kapsamı: gücü bilinmeyen üründe kural uygulanmaz, aşağıda elle kontrole düşer.
+        (k.minGucMg === undefined || ilac.gucMg === undefined || ilac.gucMg >= k.minGucMg),
     );
 
     for (const k of kurallar) {
@@ -53,6 +53,24 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
           ...(tur ? { tur } : {}),
           kuralDurumu: k.durum,
         });
+
+      // Yalnız bileşenden eşleşen ve metni kombineleri açıkça kapsamayan kural: karar verilmez, eczacıya bırakılır.
+      // (Kombine ürünün kendi ATC kodu kuralda yazılıysa kural olduğu gibi uygulanır.)
+      if (!k.kombineDahil && !ilac.atc.some((a) => atcUyar(a, k.atcOnek))) {
+        ekle(
+          "kombine",
+          "bilgi",
+          `${ilac.ad} kombine ürün: "${k.ad}" kuralı bileşenlerinden biri için yazılmış, SUT metni kombine ürünü açıkça kapsamıyor. Bu şartları ve kombinasyona özel SUT maddesini elle kontrol edin.`,
+          undefined,
+          "kontrol",
+        );
+        continue;
+      }
+
+      if (k.minGucMg !== undefined && ilac.gucMg === undefined) {
+        ekle("guc", "bilgi", `${ilac.ad}: ilacın gücü okunamadı. ${k.minGucMg} mg ve üstüyse "${k.ad}" şartlarını kontrol edin.`, undefined, "kontrol");
+        continue;
+      }
 
       // ---- 1. İlaca özgü sınırlar ----
       if (v.yas) {

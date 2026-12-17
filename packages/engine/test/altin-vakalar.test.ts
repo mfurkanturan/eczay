@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bilgiTabani } from "../../../kb";
+import { ornekBilgiTabani as bilgiTabani } from "../../../kb";
 import vakalar from "../../../kb/golden-cases/altin-vakalar.json";
 import { degerlendir, vakaOlustur, type HamVaka } from "../src";
 
