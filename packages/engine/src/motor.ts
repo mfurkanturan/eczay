@@ -28,8 +28,9 @@ function sistemKontrol(v: Vaka): Bulgu[] {
         modul: "sistem",
         kuralId: "SIS/belirsiz",
         ilgiliIlaclar: [ilac.ad],
-        mesaj: `"${ilac.ad}" birden çok ürüne benziyor; seçim yapılana kadar kontrol edilmedi.`,
-        gerekce: "Eşleme güveni eşiğin altında; otomatik seçim yapılmaz.",
+        mesaj: `"${ilac.ad}" bir ürünle kesin eşleşmedi; listeden seçim yapılana kadar kontrol edilmedi.`,
+        gerekce:
+          "Birden çok ürüne benziyor veya yazılan güç ürünle uyuşmuyor. Eşleme güveni eşiğin altındayken otomatik seçim yapılmaz.",
         kaynak,
       });
   }
@@ -39,14 +40,33 @@ function sistemKontrol(v: Vaka): Bulgu[] {
       modul: "sistem",
       kuralId: "SIS/yas-yok",
       ilgiliIlaclar: [],
-      mesaj: "Yaş girilmedi; yaşa bağlı kontroller yapılmadı.",
+      mesaj: "Yaş girilmedi veya geçersiz; yaşa bağlı kontroller yapılmadı.",
       gerekce: "Yaş kontrolleri yaş bilgisi olmadan çalışmaz.",
       kaynak,
     });
   return out;
 }
 
+export function tarihGecerliMi(t: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(t) && !Number.isNaN(new Date(t).getTime());
+}
+
 export function degerlendir(v: Vaka, bt: BilgiTabani): Bulgu[] {
+  // Kurallar tarihe bağlı (P5). Tarih yoksa hiçbir kural değerlendirilemez; bunu açıkça söyle (P7).
+  if (!tarihGecerliMi(v.degerlendirmeTarihi)) {
+    return [
+      {
+        seviye: "dikkat",
+        modul: "sistem",
+        kuralId: "SIS/tarih-yok",
+        ilgiliIlaclar: [],
+        mesaj: "Reçete tarihi girilmedi veya geçersiz; hiçbir kural değerlendirilmedi.",
+        gerekce: "Kuralların geçerliliği reçete tarihine bağlıdır.",
+        kaynak: { ad: "Sistem kuralı", referans: "Güvenli varsayılan (P7)", gecerlilik: "—" },
+        oneri: "Reçete tarihini girin.",
+      },
+    ];
+  }
   const hepsi = [
     ...sistemKontrol(v),
     ...raporKontrol(v, bt),

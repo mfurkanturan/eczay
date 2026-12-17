@@ -2,7 +2,7 @@
 
 import { metniNormallestir } from "../normalize";
 import type { BilgiTabani, Bulgu, Seviye, Vaka } from "../types";
-import { atcUyar, gecerliMi, gunFarki, kaynakYaz } from "./ortak";
+import { atcUyar, gecerliMi, gunFarki, kaynakYaz, trTarih } from "./ortak";
 
 export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
   const out: Bulgu[] = [];
@@ -29,10 +29,8 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
           ...(k.ornek ? { ornek: true } : {}),
         });
 
-      // Yaş şartı
-      if (v.yas === null && (k.yasMin !== undefined || k.yasMax !== undefined)) {
-        ekle("yas-yok", "bilgi", `${ilac.ad}: yaş girilmedi, yaş şartı kontrol edilemedi.`);
-      } else if (v.yas) {
+      // Yaş şartı (yaş yoksa motorun SIS/yas-yok bulgusu bunu zaten bildirir)
+      if (v.yas) {
         if (k.yasMin !== undefined && v.yas.yil < k.yasMin)
           ekle("yas", "engelleyici", `${ilac.ad}: kural ${k.yasMin} yaş ve üstünü kapsıyor (hasta ${v.yas.yil}).`);
         if (k.yasMax !== undefined && v.yas.yil > k.yasMax)
@@ -48,13 +46,15 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
       }
 
       // Tanı (ICD-10)
-      if (k.icd10Herhangi?.length) {
+      if (k.icd10Herhangi?.length && r.icd10.length === 0) {
+        ekle("icd-yok", "bilgi", `${ilac.ad}: rapor tanısı (ICD-10) girilmedi, kontrol edilemedi.`);
+      } else if (k.icd10Herhangi?.length) {
         const uyar = r.icd10.some((c) => k.icd10Herhangi!.some((p) => c.startsWith(p)));
         if (!uyar)
           ekle(
             "icd",
             "engelleyici",
-            `Rapordaki tanı (${r.icd10.join(", ") || "yok"}) ${ilac.ad} için gereken tanılarla uyuşmuyor.`,
+            `Rapordaki tanı (${r.icd10.join(", ")}) ${ilac.ad} için gereken tanılarla uyuşmuyor.`,
             `Gereken tanı kodları: ${k.icd10Herhangi.join(", ")}`,
           );
       }
@@ -78,7 +78,11 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
       // Rapor süresi
       if (r.baslangic && r.bitis) {
         if (tarih < r.baslangic || tarih > r.bitis)
-          ekle("sure", "engelleyici", `Rapor ${r.baslangic} – ${r.bitis} arasında geçerli; reçete tarihi (${tarih}) bu aralıkta değil.`);
+          ekle(
+            "sure",
+            "engelleyici",
+            `Rapor ${trTarih(r.baslangic)} – ${trTarih(r.bitis)} arasında geçerli; reçete tarihi (${trTarih(tarih)}) bu aralıkta değil.`,
+          );
         if (k.raporSuresiGunMax !== undefined && gunFarki(r.baslangic, r.bitis) > k.raporSuresiGunMax)
           ekle("sure-max", "engelleyici", `Rapor süresi ${gunFarki(r.baslangic, r.bitis)} gün; bu ilaç için en fazla ${k.raporSuresiGunMax} gün.`);
       } else {

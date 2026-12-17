@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { bilgiTabani } from "../../../kb";
-import { dozAyristir, urunBul, vakaOlustur, yapistirAyristir, yasHesapla, type HamVaka } from "../src";
+import {
+  degerlendir,
+  dozAyristir,
+  urunBul,
+  vakaOlustur,
+  yapistirAyristir,
+  yasHesapla,
+  type HamVaka,
+} from "../src";
 
 describe("doz ayrıştırma", () => {
   it.each([
@@ -58,7 +66,77 @@ describe("PII filtresi", () => {
   });
 });
 
+describe("canlı test bulguları (regresyon)", () => {
+  const ham = (ek: Partial<HamVaka>): HamVaka => ({
+    degerlendirmeTarihi: "2026-12-17",
+    yas: 55,
+    ilaclar: [{ sorgu: "simvastatin", dozMetni: "1x1", raporluDozMg: 40 }],
+    ...ek,
+  });
+  const idler = (h: HamVaka) => degerlendir(vakaOlustur(h, bilgiTabani).vaka, bilgiTabani).map((b) => b.kuralId);
+
+  it("kutu adedi gibi gürültü sayılar tek adayı belirsiz yapmaz", () => {
+    const s = urunBul("IBUPROFEN 400 MG 20 FTB", bilgiTabani.urunler);
+    expect(s[0]!.urun.id).toBe("U002");
+    expect(s[0]!.guven).toBe(1);
+  });
+
+  it("yazılan güç ürünle çelişirse otomatik seçilmez", () => {
+    expect(urunBul("warfarin 3 mg", bilgiTabani.urunler)[0]!.guven).toBeLessThan(0.9);
+    expect(urunBul("SERTRALIN 50MG 28 FTB", bilgiTabani.urunler)[0]!.guven).toBe(1);
+  });
+
+  it("reçete tarihi boşsa kurallar sessizce atlanmaz", () => {
+    expect(idler(ham({ degerlendirmeTarihi: "" }))).toEqual(["SIS/tarih-yok"]);
+  });
+
+  it("negatif veya aşırı yaş geçersiz sayılır", () => {
+    expect(idler(ham({ yas: -5 }))).toContain("SIS/yas-yok");
+    expect(idler(ham({ yas: 200 }))).toContain("SIS/yas-yok");
+  });
+
+  it("boş ICD engelleyici değil, 'kontrol edilemedi' bilgisi üretir", () => {
+    const b = degerlendir(
+      vakaOlustur(ham({ rapor: { icd10: [], hekimBrans: "Kardiyoloji", baslangic: "2026-06-01", bitis: "2027-05-31" } }), bilgiTabani).vaka,
+      bilgiTabani,
+    );
+    expect(b.map((x) => x.kuralId)).toEqual(["SUT-ORN-001/icd-yok"]);
+    expect(b[0]!.seviye).toBe("bilgi");
+  });
+
+  it("yaş yoksa aynı uyarı iki kez çıkmaz", () => {
+    const { yas: _y, ...yassiz } = ham({});
+    expect(idler(yassiz as HamVaka).filter((i) => i.includes("yas-yok"))).toEqual(["SIS/yas-yok"]);
+  });
+});
+
 describe("yapıştır-ayrıştır", () => {
+  it("etiketsiz isim, hekim adı ve reçete no satırlarını atar", () => {
+    const metin = [
+      "Hasta Adı: TEST KIŞİ",
+      "TCKN: 11111111110",
+      "Tel: 0555 123 45 67",
+      "Adres: Örnek Mah. Test Sok. No:1",
+      "TEST KIŞİ",
+      "Dr. Ornek Hekim",
+      "Reçete No: 2AB3C4D",
+      "WARFARIN 5 MG 28 TB    1x1",
+      "IBUPROFEN 400 MG 20 FTB   3x1",
+      "SERTRALIN 50MG 28 FTB 1x1/2",
+      "Bilinmeyenilac 10 mg 1x1",
+    ].join("\n");
+    const sonuc = yapistirAyristir(metin, bilgiTabani.urunler);
+    expect(sonuc.ilaclar.map((i) => i.sorgu)).toEqual([
+      "WARFARIN 5 MG 28 TB",
+      "IBUPROFEN 400 MG 20 FTB",
+      "SERTRALIN 50MG 28 FTB",
+      "Bilinmeyenilac 10 mg", // dozu olduğu için tutulur, "tanınmadı" uyarısı alır
+    ]);
+    expect(sonuc.atilanSatir).toBe(7);
+    const json = JSON.stringify(sonuc);
+    for (const yasak of ["TEST", "Ornek", "2AB3C4D", "11111111110", "0555"]) expect(json).not.toContain(yasak);
+  });
+
   it("kimlik satırlarını atar, ilaç ve dozu ayırır", () => {
     const metin = [
       "Ad Soyad: TEST HASTA",
@@ -67,7 +145,7 @@ describe("yapıştır-ayrıştır", () => {
       "SIMVASTATIN 40 MG 28 TABLET   1x1",
       "Klaritromisin 500 mg 2x1",
     ].join("\n");
-    const sonuc = yapistirAyristir(metin);
+    const sonuc = yapistirAyristir(metin, bilgiTabani.urunler);
     expect(sonuc.atilanSatir).toBe(3);
     expect(sonuc.ilaclar).toEqual([
       { sorgu: "SIMVASTATIN 40 MG 28 TABLET", dozMetni: "1x1" },

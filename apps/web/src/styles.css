@@ -56,6 +56,18 @@ table.ilaclar { width: 100%; border-collapse: collapse; }
 table.ilaclar th { text-align: left; font-size: 12px; color: var(--soluk); font-weight: 600; padding: 4px; }
 table.ilaclar td { padding: 4px; vertical-align: top; }
 
+/* Dar ekran: ilaç adı tam satır, doz alanları altında */
+@media (max-width: 600px) {
+  table.ilaclar thead { display: none; }
+  table.ilaclar tr {
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 4px;
+    padding: 6px 0; border-bottom: 1px solid var(--cizgi);
+  }
+  table.ilaclar td:first-child { grid-column: 1 / -1; }
+  table.ilaclar input.kisa { width: 100%; }
+  .izgara { grid-template-columns: 1fr; }
+}
+
 .esleme { display: inline-block; margin-top: 3px; font-size: 12px; }
 .esleme.ok { color: #1a7f37; }
 .esleme.yok { color: var(--kirmizi); }

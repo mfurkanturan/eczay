@@ -82,9 +82,13 @@ export function vakaOlustur(ham: HamVaka, bt: BilgiTabani): VakaSonucu {
     };
   });
 
+  // Geçersiz yaş (negatif, 130 üstü, sayı değil) yok sayılır; motor "yaş girilmedi/geçersiz" der.
+  const yasGecerli = (y: number) => Number.isFinite(y) && y >= 0 && y <= 130;
   const yas =
     ham.yas !== undefined
-      ? { yil: ham.yas }
+      ? yasGecerli(ham.yas)
+        ? { yil: Math.floor(ham.yas) }
+        : null
       : ham.dogumTarihi
         ? yasHesapla(ham.dogumTarihi, ham.degerlendirmeTarihi)
         : null;

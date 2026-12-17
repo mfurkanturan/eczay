@@ -77,12 +77,14 @@ export function App() {
     setSatirlar((s) => s.map((x, j) => (j === i ? { ...x, ...deg } : x)));
 
   const yapistir = () => {
-    const sonuc = yapistirAyristir(yapistirMetni);
+    const sonuc = yapistirAyristir(yapistirMetni, bilgiTabani.urunler);
     const yeni = sonuc.ilaclar.map((h) => ({ ...bosSatir(), sorgu: h.sorgu ?? "", dozMetni: h.dozMetni ?? "" }));
     setSatirlar((s) => [...s.filter((x) => x.sorgu.trim() || x.urunId), ...yeni, bosSatir()]);
     setYapistirMetni("");
     setYapistirNotu(
-      `${yeni.length} ilaç eklendi` + (sonuc.atilanSatir ? `, kimlik içerebilecek ${sonuc.atilanSatir} satır atıldı.` : "."),
+      `${yeni.length} ilaç eklendi` + (sonuc.atilanSatir
+          ? `; ilaç olarak tanınmayan veya kimlik içerebilecek ${sonuc.atilanSatir} satır atıldı.`
+          : "."),
     );
   };
 
@@ -280,6 +282,7 @@ function IlacSatiri({
           <input
             className="kisa"
             type="number"
+            placeholder="raporlu mg/gün"
             value={satir.raporluDozMg}
             onChange={(e) => onChange({ raporluDozMg: e.target.value })}
           />

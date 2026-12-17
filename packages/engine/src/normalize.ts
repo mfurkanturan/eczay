@@ -53,25 +53,41 @@ export function urunBul(sorgu: string, urunler: Urun[]): UrunEslesme[] {
     .split(" ")
     .filter((t) => t && sozluk.some((x) => tokenUyar(t, x)));
   const adTokenlari = qTokenlar.filter((t) => /^[a-z]{3,}$/.test(t) && !FORM_KELIMELERI.has(t));
+  const sayiTokenlari = qTokenlar.filter((t) => /^\d/.test(t));
   // Sorguda ilaç adı yoksa ("10 mg tablet") eşleme yapılmaz.
   if (adTokenlari.length === 0) return [];
 
-  const puanli = urunTokenlari
-    .filter((u) => adTokenlari.some((t) => u.tokenlar.some((x) => tokenUyar(t, x))))
+  // Sorguda açıkça yazılan güçler ("50MG", "3 mg"). Ürün gücüyle çelişirse otomatik seçilmez.
+  const istenenGucler = [...ham.matchAll(/(\d+(?:[.,]\d+)?)\s*mg\b/gi)].map((m) =>
+    Number(m[1]!.replace(",", ".")),
+  );
+
+  const adaylar = urunTokenlari
     .map(({ urun, tokenlar }) => {
-      const eslesen = qTokenlar.filter((t) => tokenlar.some((x) => tokenUyar(t, x))).length;
-      return { urun, puan: eslesen / qTokenlar.length };
+      const uyar = (t: string) => tokenlar.some((x) => tokenUyar(t, x));
+      return {
+        urun,
+        adPuani: adTokenlari.filter(uyar).length / adTokenlari.length,
+        sayiEslesen: sayiTokenlari.filter(uyar).length,
+        gucCelisir:
+          istenenGucler.length > 0 && !urun.etkenler.some((e) => istenenGucler.includes(e.miktarMg)),
+      };
     })
-    .sort((a, b) => b.puan - a.puan);
+    .filter((x) => x.adPuani > 0)
+    .sort((a, b) => b.adPuani - a.adPuani || b.sayiEslesen - a.sayiEslesen);
 
-  const enIyi = puanli[0]?.puan;
-  if (enIyi === undefined) return [];
-  const esitSayisi = puanli.filter((x) => x.puan === enIyi).length;
+  const ilk = adaylar[0];
+  if (!ilk) return [];
+  const esitSayisi = adaylar.filter(
+    (x) => x.adPuani === ilk.adPuani && x.sayiEslesen === ilk.sayiEslesen,
+  ).length;
 
-  return puanli.map((x) => ({
-    urun: x.urun,
-    guven: x.puan === enIyi && esitSayisi === 1 ? x.puan : x.puan * 0.85,
-  }));
+  return adaylar.map((x) => {
+    const tekil = x === ilk && esitSayisi === 1;
+    let guven = x.adPuani * (tekil ? 1 : 0.85);
+    if (x.gucCelisir) guven *= 0.85;
+    return { urun: x.urun, guven };
+  });
 }
 
 /**
