@@ -168,6 +168,13 @@ Modüller birbirinden bağımsızdır ve her biri `Bulgu[]` döndürür. Motor s
 - **İki anahtar ilkesi:** Kuralı giren ile onaylayan farklı kişiler olur (klinik doğrulayıcı rolü).
 - Her kural kaydedilirken kendi örnek vakalarıyla test edilir (bkz. §12).
 
+**A1'de uygulanan biçim (2026-12):**
+- Tablo: `kb/kaynak/sut-kurallari.csv` (`;` ayraçlı, UTF-8). Dönüştürücü: `scripts/kural-derle.mjs`. Sütun kılavuzu: `kb/kaynak/README.md`.
+- Kural durumu: `ornek` → `taslak` → `onayli`. Taslak ve onaylı kurallarda SUT'tan birebir alıntı (`kaynak_metin`) zorunludur; onaylıda `onaylayan_rol` girenden farklı olmalıdır.
+- Ekranda taslak kural bulguları "TASLAK — ONAYSIZ" rozetiyle gösterilir.
+- Sistemin doğrulayamadığı şartlar (VEYA'lı laboratuvar kriterleri, heyet bileşimi, önceki tedavi geçmişi) `elle_kontrol` alanına yazılır. Eczacıya işaretlenecek kontrol listesi olarak çıkar; engelleyici üretmez.
+- **AI taslak akışı:** SUT metni (mevzuat.gov.tr) indirilir, ilgili madde bulunur, AI kural satırı önerir; alıntı metinden program ile kesilir (yeniden yazılmaz). Satır `taslak` olarak girer ve insan onayı olmadan `onayli` olamaz (P2).
+
 ### 4.8 Veri hattı ve yayın
 ```
 Dış kaynak indir → ayrıştır → ATC eşle → kural editörü kayıtlarıyla birleştir
@@ -237,7 +244,7 @@ type Bulgu = {
 | `urun_etken` | urun_id, etken_madde_id, miktar_mg |
 | `etken_madde` | id, ad, atc |
 | `etkilesim` | atc_a, atc_b, seviye, mekanizma, öneri, kaynak, geçerlilik |
-| `sut_kural` | id, atc (veya ilaç grubu), rapor_gerekli, icd_listesi, branşlar, max_doz, max_süre_gün, yaş_şartı, ek_şartlar (JSON), sut_maddesi, geçerlilik |
+| `sut_kural` | id, durum, atc (veya ilaç grubu), min_güç, rapor_gerekli, rapor_türü, rapor branşları, raporlu/raporsuz reçete branşları, icd_listesi, raporlu doz, max_doz, max_kutu, max_süre_gün, yaş_şartı, lab şartları, elle kontrol maddeleri, sut_maddesi + alıntı, geçerlilik, giren/onaylayan rol |
 | `yas_kural` | atc, yaş_alt, yaş_üst, seviye, öneri, kaynak |
 | `organ_kural` | atc, parametre (eGFR/CrCl/Child-Pugh), eşik, eylem (doz %, kontrendike), kaynak |
 | `test_vaka` | id, vaka_json, beklenen_bulgular_json, ilgili_kural_id |
@@ -443,7 +450,8 @@ Aşağıdakiler bu dokümanda **önerilmiş ama henüz onaylanmamış** kararlar
 
 1. **Dağıtım modeli:** A (yerel motor + merkezden paket) önerildi.
 2. **Ortak anahtar:** ATC kodu önerildi.
-3. **A1 kural kaynağı:** Yapılandırılmış tablo (Sheets/CSV) → YAML/JSON derleme önerildi.
+3. **A1 kural kaynağı:** Yapılandırılmış tablo (CSV) → JSON derleme uygulandı (`kb/kaynak/`); onay bekliyor.
+9. **SUT taslaklarının onayı:** 10 taslak kural (statin, yüksek doz statin, klopidogrel, YOAK, DPP-4, SGLT2) alan uzmanı onayı bekliyor. Belirsizlikler her satırın `not` sütununda.
 4. **Teknoloji:** TypeScript + React/Vite; A2'de Supabase Postgres önerildi.
 5. **Etkileşim kaynağı:** DDInter ile başlamak önerildi (lisans doğrulanana kadar yalnızca geliştirme ve pilot amaçlı).
 6. **MVP ilaç kapsamı:** En sık rapor hatası yapılan 30–50 ilaç.

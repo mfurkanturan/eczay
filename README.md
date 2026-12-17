@@ -3,14 +3,15 @@
 Eczacı için kurala dayalı karar destek aracı: **rapor uygunluğu (SUT)**, **ilaç etkileşimi**, **yaş uygunluğu** ve **mükerrer etken madde** kontrolü.
 Mimari: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-> ⚠️ `kb/` içindeki tüm kurallar **biçim örneğidir**. Gerçek SUT maddesi değildir ve klinik olarak doğrulanmamıştır.
+> ⚠️ SUT kuralları gerçek SUT metninden çıkarılmış **taslaklardır** ve alan uzmanı onayından geçmemiştir. Etkileşim ve yaş kuralları yalnızca **biçim örneğidir**. Gerçek reçete kararı için kullanılamaz.
 
 ## Çalıştırma
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # motor + altın vaka testleri
+npm test           # kural tablosu kontrolü + motor + altın vaka testleri
+npm run kb:derle   # kb/kaynak/sut-kurallari.csv → kb/sut-kurallari.json
 npm run typecheck
 npm run build      # apps/web/dist → statik site, sunucu gerekmez
 ```
@@ -30,7 +31,8 @@ apps/web/            Eczacı arayüzü (React + Vite). Hasta kimliği alanı yok
 kb/                  Bilgi tabanı (A1: JSON)
   urunler.json         Ürün → etken madde → ATC
   etkilesimler.json    İkili etkileşim kuralları
-  sut-kurallari.json   Rapor kuralları
+  kaynak/              SUT kural tablosu (CSV, tek doğru kaynak) + kullanım kılavuzu
+  sut-kurallari.json   Rapor kuralları (CSV'den üretilir, elle düzenlenmez)
   yas-kurallari.json   Yaş kuralları
   golden-cases/        Altın vakalar (her kuralın en az bir vakası olmak zorunda)
 docs/                Mimari doküman
@@ -38,17 +40,35 @@ docs/                Mimari doküman
 
 ## Kural eklemek (alan uzmanı için)
 
-1. İlgili JSON dosyasına kuralı ekleyin (`ornek` alanını kaldırın, `kaynak.referans` alanına gerçek SUT maddesini / KÜB bölümünü yazın).
-2. `kb/golden-cases/altin-vakalar.json` dosyasına kuralın **geçen** ve **ihlal eden** en az birer vakasını ekleyin.
-3. `npm test`: testi olmayan kural test aşamasını geçemez.
+**SUT kuralları:** `kb/kaynak/sut-kurallari.csv` tablosunu Excel veya Google Sheets ile düzenleyin. Sütunların anlamı ve kaydetme biçimi: [kb/kaynak/README.md](kb/kaynak/README.md).
 
-İleride bu adım Google Sheets → JSON derleme scriptine ve kural editörüne taşınacak (ARCHITECTURE §4.7, §4.8).
+1. Satırı ekleyin. `kaynak_metin` sütununa SUT'tan kelimesi kelimesine alıntı koyun. Durum `taslak` olsun.
+2. `npm run kb:derle`: tablo doğrulanır, JSON üretilir.
+3. `kb/golden-cases/altin-vakalar.json` dosyasına kuralın **geçen** ve **ihlal eden** en az birer vakasını ekleyin.
+4. `npm test`: vakası olmayan kural testten geçmez.
+5. Başka bir rol SUT metniyle karşılaştırıp onaylayınca `durum=onayli` ve `onaylayan_rol` doldurulur.
+
+**Etkileşim ve yaş kuralları:** şimdilik doğrudan `kb/etkilesimler.json` ve `kb/yas-kurallari.json` (`ornek` alanını kaldırın, `kaynak.referans` doldurun).
+
+## Mevcut SUT taslakları
+
+| Kural | Kapsam | SUT |
+|---|---|---|
+| `SUT-4.2.28-A1-STATIN` | Statinler, yetişkin | 4.2.28.A-1 |
+| `SUT-4.2.28-A1-YD-*` | Yüksek doz statin (rosuva ≥20, atorva/simva/prava ≥40, fluva ≥80 mg) | 4.2.28.A-1(4) |
+| `SUT-4.2.15-A-KLOP` | Klopidogrel | 4.2.15.A |
+| `SUT-4.2.15-D-YOAK` | Rivaroksaban, apiksaban, edoksaban, dabigatran | 4.2.15.D-1, D-2 |
+| `SUT-4.2.38-4-DPP4` | DPP-4 inhibitörleri | 4.2.38(4) |
+| `SUT-4.2.38-6-SGLT2` | Dapagliflozin, empagliflozin | 4.2.38(6), 4.2.74 |
+
+Hepsi **taslaktır**; her satırın `not` sütununda alan uzmanının bakması gereken belirsizlikler yazılıdır.
 
 ## Bulgu kimlikleri
 
 | Önek | Modül |
 |---|---|
-| `SUT-…/rapor-yok, icd, brans, sure, sure-max, doz, yas` | Rapor kontrolü |
+| `SUT-…/rapor-yok, tur, icd, brans, recete-brans, sure, sure-max, doz, max-doz, kutu, yas, lab-N` | Rapor kontrolü |
+| `SUT-…/elle-N` | Elle kontrol listesi maddesi (sistem doğrulayamaz) |
 | `SUT-…/…-yok` | Eksik veri: "kontrol edilemedi" (bilgi) |
 | `ETK-…` | Etkileşim |
 | `YAS-…` | Yaş |

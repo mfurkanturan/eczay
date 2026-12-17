@@ -70,7 +70,7 @@ describe("canlı test bulguları (regresyon)", () => {
   const ham = (ek: Partial<HamVaka>): HamVaka => ({
     degerlendirmeTarihi: "2026-12-17",
     yas: 55,
-    ilaclar: [{ sorgu: "simvastatin", dozMetni: "1x1", raporluDozMg: 40 }],
+    ilaclar: [{ sorgu: "simvastatin 40", dozMetni: "1x1", raporluDozMg: 40 }],
     ...ek,
   });
   const idler = (h: HamVaka) => degerlendir(vakaOlustur(h, bilgiTabani).vaka, bilgiTabani).map((b) => b.kuralId);
@@ -93,15 +93,6 @@ describe("canlı test bulguları (regresyon)", () => {
   it("negatif veya aşırı yaş geçersiz sayılır", () => {
     expect(idler(ham({ yas: -5 }))).toContain("SIS/yas-yok");
     expect(idler(ham({ yas: 200 }))).toContain("SIS/yas-yok");
-  });
-
-  it("boş ICD engelleyici değil, 'kontrol edilemedi' bilgisi üretir", () => {
-    const b = degerlendir(
-      vakaOlustur(ham({ rapor: { icd10: [], hekimBrans: "Kardiyoloji", baslangic: "2026-06-01", bitis: "2027-05-31" } }), bilgiTabani).vaka,
-      bilgiTabani,
-    );
-    expect(b.map((x) => x.kuralId)).toEqual(["SUT-ORN-001/icd-yok"]);
-    expect(b[0]!.seviye).toBe("bilgi");
   });
 
   it("yaş yoksa aynı uyarı iki kez çıkmaz", () => {

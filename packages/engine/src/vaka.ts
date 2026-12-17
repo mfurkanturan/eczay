@@ -5,6 +5,9 @@
 import { dozAyristir, ESLEME_ESIGI, urunBul } from "./normalize";
 import type { BilgiTabani, HamVaka, Urun, Vaka, VakaIlac } from "./types";
 
+/** Kurallarda kullanılabilen laboratuvar parametreleri (arayüz de bu listeyi kullanır). */
+export const LAB_PARAMETRELERI = ["LDL", "HbA1c", "eGFR", "kreatinin", "ALT", "AST"];
+
 export function yasHesapla(dogumTarihi: string, tarih: string): { yil: number; ay?: number } | null {
   const d = new Date(dogumTarihi);
   const t = new Date(tarih);
@@ -93,16 +96,25 @@ export function vakaOlustur(ham: HamVaka, bt: BilgiTabani): VakaSonucu {
         ? yasHesapla(ham.dogumTarihi, ham.degerlendirmeTarihi)
         : null;
 
+  // Laboratuvar: yalnızca bilinen parametreler ve sonlu sayılar.
+  const lab: Record<string, number> = {};
+  for (const [k, deger] of Object.entries(ham.lab ?? {})) {
+    if (LAB_PARAMETRELERI.includes(k) && Number.isFinite(deger)) lab[k] = deger;
+  }
+
   // Beyaz liste: yalnızca bu alanlar Vaka'ya geçer.
   const vaka: Vaka = {
     degerlendirmeTarihi: ham.degerlendirmeTarihi,
     yas,
     ...(ham.cinsiyet ? { cinsiyet: ham.cinsiyet } : {}),
     ...(ham.kiloKg !== undefined ? { kiloKg: ham.kiloKg } : {}),
+    ...(ham.receteHekimBrans?.trim() ? { receteHekimBrans: ham.receteHekimBrans.trim() } : {}),
+    lab,
     ilaclar,
     ...(ham.rapor
       ? {
           rapor: {
+            ...(ham.rapor.turu ? { turu: ham.rapor.turu } : {}),
             icd10: ham.rapor.icd10.map((c) => c.trim().toUpperCase()).filter(Boolean),
             hekimBrans: ham.rapor.hekimBrans,
             baslangic: ham.rapor.baslangic,

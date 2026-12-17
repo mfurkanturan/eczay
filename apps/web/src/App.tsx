@@ -2,11 +2,13 @@ import { useMemo, useState, type ReactNode } from "react";
 import {
   degerlendir,
   ESLEME_ESIGI,
+  LAB_PARAMETRELERI,
   urunBul,
   vakaOlustur,
   yapistirAyristir,
   type Bulgu,
   type HamVaka,
+  type KuralDurumu,
 } from "@eczay/engine";
 import { bilgiTabani, bilgiTabaniUyari } from "../../../kb";
 
@@ -16,10 +18,11 @@ interface Satir {
   sorgu: string;
   urunId?: string;
   dozMetni: string;
+  kutu: string;
   raporluDozMg: string;
 }
 
-const bosSatir = (): Satir => ({ sorgu: "", dozMetni: "", raporluDozMg: "" });
+const bosSatir = (): Satir => ({ sorgu: "", dozMetni: "", kutu: "", raporluDozMg: "" });
 const bugun = () => new Date().toISOString().slice(0, 10);
 
 const SEVIYE_ETIKET: Record<Bulgu["seviye"], string> = {
@@ -28,34 +31,63 @@ const SEVIYE_ETIKET: Record<Bulgu["seviye"], string> = {
   bilgi: "Bilgi",
 };
 
-const BRANSLAR = ["Kardiyoloji", "İç Hastalıkları", "Endokrinoloji", "Nöroloji", "Aile Hekimliği", "Dermatoloji"];
+const DURUM_ETIKET: Record<KuralDurumu, string | null> = {
+  ornek: "ÖRNEK KURAL",
+  taslak: "TASLAK — ONAYSIZ",
+  onayli: null,
+};
+
+const LAB_BIRIM: Record<string, string> = {
+  LDL: "mg/dL", HbA1c: "%", eGFR: "mL/dk/1,73m²", kreatinin: "mg/dL", ALT: "U/L", AST: "U/L",
+};
+
+const BRANSLAR = [
+  "Aile Hekimliği", "Acil Tıp", "Beyin ve Sinir Cerrahisi", "Çocuk Sağlığı ve Hastalıkları",
+  "Dermatoloji", "Endokrinoloji", "Geriatri", "Göğüs Hastalıkları", "İç Hastalıkları",
+  "Kalp ve Damar Cerrahisi", "Kardiyoloji", "Nefroloji", "Nöroloji", "Radyoloji",
+];
+
+const sayiyaCevir = (s: string) => Number(s.replace(",", "."));
 
 export function App() {
   const [tarih, setTarih] = useState(bugun());
   const [yas, setYas] = useState("");
+  const [receteBrans, setReceteBrans] = useState("");
   const [satirlar, setSatirlar] = useState<Satir[]>([bosSatir()]);
   const [raporVar, setRaporVar] = useState(false);
+  const [raporTuru, setRaporTuru] = useState<"" | "uzman" | "heyet">("");
   const [icd, setIcd] = useState("");
   const [brans, setBrans] = useState("");
   const [raporBas, setRaporBas] = useState("");
   const [raporBit, setRaporBit] = useState("");
+  const [lab, setLab] = useState<Record<string, string>>({});
   const [yapistirMetni, setYapistirMetni] = useState("");
   const [yapistirNotu, setYapistirNotu] = useState("");
+  const [isaretli, setIsaretli] = useState<Record<string, boolean>>({});
 
   const doluSatirlar = useMemo(() => satirlar.filter((s) => s.sorgu.trim() || s.urunId), [satirlar]);
 
-  const ham: HamVaka = useMemo(
-    () => ({
+  const ham: HamVaka = useMemo(() => {
+    const labDegerleri = Object.fromEntries(
+      Object.entries(lab)
+        .filter(([, v]) => v.trim() !== "")
+        .map(([k, v]) => [k, sayiyaCevir(v)]),
+    );
+    return {
       degerlendirmeTarihi: tarih,
       ...(yas.trim() ? { yas: Number(yas) } : {}),
+      ...(receteBrans.trim() ? { receteHekimBrans: receteBrans } : {}),
+      lab: labDegerleri,
       ilaclar: doluSatirlar.map((s) => ({
         ...(s.urunId ? { urunId: s.urunId } : { sorgu: s.sorgu }),
         dozMetni: s.dozMetni,
-        ...(s.raporluDozMg.trim() ? { raporluDozMg: Number(s.raporluDozMg) } : {}),
+        ...(s.kutu.trim() ? { kutu: Number(s.kutu) } : {}),
+        ...(s.raporluDozMg.trim() ? { raporluDozMg: sayiyaCevir(s.raporluDozMg) } : {}),
       })),
       ...(raporVar
         ? {
             rapor: {
+              ...(raporTuru ? { turu: raporTuru } : {}),
               icd10: icd.split(/[,\s;]+/).filter(Boolean),
               ...(brans ? { hekimBrans: brans } : {}),
               ...(raporBas ? { baslangic: raporBas } : {}),
@@ -63,15 +95,17 @@ export function App() {
             },
           }
         : {}),
-    }),
-    [tarih, yas, doluSatirlar, raporVar, icd, brans, raporBas, raporBit],
-  );
+    };
+  }, [tarih, yas, receteBrans, lab, doluSatirlar, raporVar, raporTuru, icd, brans, raporBas, raporBit]);
 
   const bulgular = useMemo(() => {
     if (ham.ilaclar.length === 0) return [];
     const { vaka } = vakaOlustur(ham, bilgiTabani);
     return degerlendir(vaka, bilgiTabani);
   }, [ham]);
+
+  const uyarilar = bulgular.filter((b) => b.tur !== "kontrol");
+  const kontroller = bulgular.filter((b) => b.tur === "kontrol");
 
   const guncelle = (i: number, deg: Partial<Satir>) =>
     setSatirlar((s) => s.map((x, j) => (j === i ? { ...x, ...deg } : x)));
@@ -82,22 +116,25 @@ export function App() {
     setSatirlar((s) => [...s.filter((x) => x.sorgu.trim() || x.urunId), ...yeni, bosSatir()]);
     setYapistirMetni("");
     setYapistirNotu(
-      `${yeni.length} ilaç eklendi` + (sonuc.atilanSatir
+      `${yeni.length} ilaç eklendi` +
+        (sonuc.atilanSatir
           ? `; ilaç olarak tanınmayan veya kimlik içerebilecek ${sonuc.atilanSatir} satır atıldı.`
           : "."),
     );
   };
 
   const sayac = {
-    engelleyici: bulgular.filter((b) => b.seviye === "engelleyici").length,
-    dikkat: bulgular.filter((b) => b.seviye === "dikkat").length,
-    bilgi: bulgular.filter((b) => b.seviye === "bilgi").length,
+    engelleyici: uyarilar.filter((b) => b.seviye === "engelleyici").length,
+    dikkat: uyarilar.filter((b) => b.seviye === "dikkat").length,
+    bilgi: uyarilar.filter((b) => b.seviye === "bilgi").length,
   };
+  const kontrolAnahtari = (b: Bulgu) => `${b.kuralId}|${b.ilgiliIlaclar.join("+")}`;
+  const tamamlanan = kontroller.filter((b) => isaretli[kontrolAnahtari(b)]).length;
 
   return (
     <div className="sayfa">
       <div className="ornek-bant" role="alert">
-        <strong>ÖRNEK VERİ.</strong> {bilgiTabaniUyari}
+        <strong>DENEME SÜRÜMÜ.</strong> {bilgiTabaniUyari}
       </div>
 
       <header>
@@ -109,6 +146,12 @@ export function App() {
         <section className="panel giris">
           <h2>Vaka</h2>
 
+          <datalist id="branslar">
+            {BRANSLAR.map((b) => (
+              <option key={b} value={b} />
+            ))}
+          </datalist>
+
           <div className="izgara">
             <label>
               Reçete tarihi
@@ -117,6 +160,10 @@ export function App() {
             <label>
               Yaş
               <input type="number" min={0} max={120} value={yas} onChange={(e) => setYas(e.target.value)} placeholder="ör. 67" />
+            </label>
+            <label className="genis">
+              Reçeteyi yazan hekimin branşı
+              <input list="branslar" value={receteBrans} onChange={(e) => setReceteBrans(e.target.value)} placeholder="ör. Aile Hekimliği" />
             </label>
           </div>
 
@@ -131,6 +178,7 @@ export function App() {
               <tr>
                 <th>İlaç (ad veya barkod)</th>
                 <th>Doz</th>
+                <th>Kutu</th>
                 {raporVar && <th>Raporlu doz (mg/gün)</th>}
                 <th />
               </tr>
@@ -173,17 +221,20 @@ export function App() {
           {raporVar && (
             <div className="izgara">
               <label>
-                Tanı (ICD-10)
-                <input value={icd} onChange={(e) => setIcd(e.target.value)} placeholder="ör. E78.0, I10" />
+                Rapor türü
+                <select value={raporTuru} onChange={(e) => setRaporTuru(e.target.value as typeof raporTuru)}>
+                  <option value="">Seçin…</option>
+                  <option value="uzman">Uzman hekim raporu</option>
+                  <option value="heyet">Sağlık kurulu (heyet) raporu</option>
+                </select>
               </label>
               <label>
-                Hekim branşı
+                Raporu düzenleyen branş
                 <input list="branslar" value={brans} onChange={(e) => setBrans(e.target.value)} />
-                <datalist id="branslar">
-                  {BRANSLAR.map((b) => (
-                    <option key={b} value={b} />
-                  ))}
-                </datalist>
+              </label>
+              <label className="genis">
+                Tanı (ICD-10)
+                <input value={icd} onChange={(e) => setIcd(e.target.value)} placeholder="ör. E78.0, I10" />
               </label>
               <label>
                 Rapor başlangıç
@@ -195,6 +246,23 @@ export function App() {
               </label>
             </div>
           )}
+
+          <details className="yapistir">
+            <summary>Laboratuvar değerleri (opsiyonel)</summary>
+            <p className="not">Rapordaki veya tahlildeki değerler. Boş bırakılan şartlar kontrol listesine düşer.</p>
+            <div className="izgara uclu">
+              {LAB_PARAMETRELERI.map((p) => (
+                <label key={p}>
+                  {p} <span className="birim">({LAB_BIRIM[p] ?? ""})</span>
+                  <input
+                    inputMode="decimal"
+                    value={lab[p] ?? ""}
+                    onChange={(e) => setLab((l) => ({ ...l, [p]: e.target.value }))}
+                  />
+                </label>
+              ))}
+            </div>
+          </details>
         </section>
 
         <section className="panel sonuc">
@@ -207,17 +275,49 @@ export function App() {
                 <span className="rozet engelleyici">{sayac.engelleyici} engelleyici</span>
                 <span className="rozet dikkat">{sayac.dikkat} dikkat</span>
                 <span className="rozet bilgi">{sayac.bilgi} bilgi</span>
+                {kontroller.length > 0 && (
+                  <span className="rozet kontrol">
+                    {tamamlanan}/{kontroller.length} elle kontrol
+                  </span>
+                )}
               </div>
-              {bulgular.length === 0 ? (
+              {uyarilar.length === 0 ? (
                 <p className="temiz">
                   Tanımlı kurallara göre uyarı yok. Bu, yalnızca bilgi tabanındaki kurallar için geçerlidir.
                 </p>
               ) : (
                 <ul className="bulgular">
-                  {bulgular.map((b, i) => (
+                  {uyarilar.map((b, i) => (
                     <BulguKarti key={`${b.kuralId}-${i}`} b={b} />
                   ))}
                 </ul>
+              )}
+
+              {kontroller.length > 0 && (
+                <div className="kontrol-listesi">
+                  <h3>Elle kontrol edilecekler</h3>
+                  <p className="not">Sistem bu şartları otomatik doğrulayamaz. Raporu inceleyip işaretleyin.</p>
+                  <ul>
+                    {kontroller.map((b) => {
+                      const anahtar = kontrolAnahtari(b);
+                      return (
+                        <li key={anahtar}>
+                          <label className="satir-label kontrol-madde">
+                            <input
+                              type="checkbox"
+                              checked={!!isaretli[anahtar]}
+                              onChange={(e) => setIsaretli((m) => ({ ...m, [anahtar]: e.target.checked }))}
+                            />
+                            <span>
+                              <strong>{b.ilgiliIlaclar.join(", ")}:</strong> {b.mesaj.replace(`${b.ilgiliIlaclar[0]}: `, "")}
+                              <DurumRozeti b={b} />
+                            </span>
+                          </label>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               )}
             </>
           )}
@@ -277,11 +377,21 @@ function IlacSatiri({
       <td>
         <input className="kisa" value={satir.dozMetni} onChange={(e) => onChange({ dozMetni: e.target.value })} placeholder="1x1" />
       </td>
+      <td>
+        <input
+          className="dar"
+          type="number"
+          min={1}
+          value={satir.kutu}
+          onChange={(e) => onChange({ kutu: e.target.value })}
+          placeholder="kutu"
+        />
+      </td>
       {raporVar && (
         <td>
           <input
             className="kisa"
-            type="number"
+            inputMode="decimal"
             placeholder="raporlu mg/gün"
             value={satir.raporluDozMg}
             onChange={(e) => onChange({ raporluDozMg: e.target.value })}
@@ -297,13 +407,18 @@ function IlacSatiri({
   );
 }
 
+function DurumRozeti({ b }: { b: Bulgu }) {
+  const etiket = b.kuralDurumu ? DURUM_ETIKET[b.kuralDurumu] : null;
+  return etiket ? <span className={`rozet durum-${b.kuralDurumu}`}>{etiket}</span> : null;
+}
+
 function BulguKarti({ b }: { b: Bulgu }) {
   return (
     <li className={`bulgu ${b.seviye}`}>
       <div className="bulgu-ust">
         <span className={`rozet ${b.seviye}`}>{SEVIYE_ETIKET[b.seviye]}</span>
         <code className="kural">{b.kuralId}</code>
-        {b.ornek && <span className="rozet ornek">ÖRNEK KURAL</span>}
+        <DurumRozeti b={b} />
       </div>
       <p className="mesaj">{b.mesaj}</p>
       {b.oneri && <p className="oneri">→ {b.oneri}</p>}
@@ -313,6 +428,7 @@ function BulguKarti({ b }: { b: Bulgu }) {
         <p className="kaynak">
           Kaynak: {b.kaynak.ad} — {b.kaynak.referans} · Geçerlilik: {b.kaynak.gecerlilik}
         </p>
+        {b.kaynak.metin && <blockquote className="alinti">{b.kaynak.metin}</blockquote>}
       </details>
     </li>
   );

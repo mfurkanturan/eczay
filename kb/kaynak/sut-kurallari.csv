@@ -1,0 +1,575 @@
+﻿kural_id;durum;ad;atc_onekleri;min_guc_mg;rapor_gerekli;rapor_turu;rapor_branslari;raporlu_recete_branslari;raporsuz_recete_branslari;icd10;raporlu_doz_karsilar;max_gunluk_doz_mg;max_kutu;rapor_suresi_gun_max;yas_min;yas_max;lab_sartlari;elle_kontrol;kaynak_ad;kaynak_referans;kaynak_metin;gecerlilik_baslangic;gecerlilik_bitis;giren_rol;onaylayan_rol;not
+SUT-4.2.28-A1-STATIN;taslak;Statinler (yetişkin) — uzman hekim raporu şartı;C10AA;;evet;uzman;;;;;;;;731;18;;;"Raporda LDL başlangıç kriterlerinden biri belirtilmiş mi? (>190; >160 + 2 ek risk faktörü; >130 + 3 ek risk faktörü; >100 veya >70 + diyabet/AKS/geçirilmiş Mİ/inme/KAH/periferik arter hst./AAA/karotid arter hst.)|İlk rapor ise: rapor öncesi son 6 ayda, en az bir hafta arayla yapılmış iki lipid tetkikinin sonucu raporda yazılı mı?|Tedaviye 6 ay veya daha uzun ara verildiyse başlangıç kriterleri yeniden aranır.";SUT;"SUT 4.2.28.A-1(1)-(3); rapor süresi: SUT 4.1.3(5)";"4.2.28.A-1-
+(Ek:RG-28/12/2018-30639 Mükerrer)(110) Yetişkinlerde
+(1)
+Statinler (Ek: RG-10/05/2018-30417/ 17-b md. Yürürlük:18/05/2018) ve
+kolestiramin, daha önce kullanmayan hastalarda, uzman hekim raporuna
+dayanılarak kullanılmaya başlanır;
+a) LDL
+düzeyinin 190 mg/dL’nin üstünde olduğu durumlarda,
+b) LDL
+düzeyinin 160 mg/dL’nin üstünde olduğu durumlarda; iki ek risk faktörü varsa,
+c) LDL
+düzeyinin 130 mg/dL’nin üstünde olduğu durumlarda; üç ek risk faktörü varsa,
+ç)
+(Değişik: RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) LDL
+düzeyinin 100 mg/dL’nin üstünde olduğu durumlarda; diabetes mellitus, akut
+koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner arter hastalığı,
+periferik arter hastalığı, abdominal aort anevrizması veya karotid arter
+hastalığı olanlarda. LDL düzeyinin 70 mg/dL’nin üstünde olduğu durumlarda;
+diabetes mellitus, akut koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner
+arter hastalığı, periferik arter hastalığı, abdominal aort anevrizması veya
+karotid arter hastalığı olanlarda.
+(2)
+Birinci fıkranın b ve c bentleri için ek risk faktörleri aşağıda
+belirtilmiştir:
+a)
+Hipertansiyon,
+b)
+Ailede erken kardiyovasküler hastalık öyküsü,
+c) 65
+yaş ve üstü hastalar.
+(3)
+Tedaviye başlamaya esas olan ilk uzman hekim raporunda, bu rapor öncesi son 6
+ay içinde, birinci fıkranın a, b ve c bentleri için en az bir hafta ara ile iki
+defa olmak üzere, yapılmış kan lipid düzeylerinin her ikisinde de yüksek
+olduğunu gösteren tetkik sonuçları belirtilir. Rapor süresi boyunca tetkik
+sonuçları değerlendirmeye alınmaz. Raporun yenilenmesinde lipid düzeyini
+gösteren yeni bir tetkik sonucu istenmez. (Ek: RG- 07/10/2016- 29850/ 33-a
+md. Yürürlük: 15/10/2016) Tedaviye uzun süre ara veren (6 ay ve daha uzun
+süre) hastalarda yeniden başlangıç kriterleri aranır. Bu ilaçlar uzman
+hekim raporuna dayanılarak tüm hekimlerce reçete edilir.
+(4) (Değişik:
+RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) Statinlerin 40 mg ve
+üzeri etken madde içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve
+damar cerrahisi, endokrinoloji uzman hekimlerince düzenlenecek uzman hekim
+raporuna dayanılarak bu hekimlerce reçete edilir. Rosuvastatinin 20 mg ve üzeri
+etken madde içeren dozları, atorvastatin, simvastatin ve pravastatinin 40 mg ve
+üzeri etken madde içeren dozları, fluvastatinin 80mg ve üzeri etken madde
+içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve damar
+cerrahisi, endokrinoloji (Ek: RG- 07/10/2016- 29850/ 33-b md. Yürürlük:
+15/10/2016) , geriatri (Ek ibare:RG-16/6/2020-31157 Mükerrer)(134)
+, nöroloji (Ek ibare:RG-25/3/2025-32852)(125) veya iç hastalıkları uzman
+hekimlerince düzenlenecek uzman hekim raporuna dayanılarak (Değişik ibare:RG-16/6/2020-31157
+Mükerrer)(134) tüm hekimlerce reçete edilir.
+(Ek
+cümle:RG-25/3/2025-32852)(125) Tedavinin devamında
+ilk rapor süresi (24 ay) sonunda devam raporlarının aile hekimliği uzman
+hekimlerince de düzenlenmesi halinde bedelleri Kurumca karşılanır.
+
+--- SUT 4.1.3(5) ---
+(5) Sağlık raporları,
+SUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile
+geçerlidir.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). Rapor süresi bu maddede ayrıca yazmadığından genel hüküm (en fazla 2 yıl) uygulandı. 4.2.28.A-1(1)(ç) bendinde hem 100 hem 70 mg/dL eşiği aynı hastalık listesiyle geçiyor; alan uzmanı yorumlamalı. Kombine ürünler (C10B) kapsanmadı; ezetimib kombinasyonları 4.2.28.C kapsamında. Çocuklar 4.2.28.A-2 kapsamında, taslağa alınmadı."
+SUT-4.2.28-A1-YD-ROSU;taslak;Yüksek doz rosuvastatin (≥20 mg) — rapor branş şartı;C10AA07;20;evet;uzman;Kardiyoloji|Kalp ve Damar Cerrahisi|Endokrinoloji|Geriatri|Nöroloji|İç Hastalıkları|Aile Hekimliği;;;;;;;731;;;;Rapor aile hekimliği uzmanınca düzenlendiyse: ilk rapor süresi (24 ay) dolmuş ve bu bir devam raporu mu?;SUT;"SUT 4.2.28.A-1(4); rapor süresi: SUT 4.1.3(5)";"4.2.28.A-1-
+(Ek:RG-28/12/2018-30639 Mükerrer)(110) Yetişkinlerde
+(1)
+Statinler (Ek: RG-10/05/2018-30417/ 17-b md. Yürürlük:18/05/2018) ve
+kolestiramin, daha önce kullanmayan hastalarda, uzman hekim raporuna
+dayanılarak kullanılmaya başlanır;
+a) LDL
+düzeyinin 190 mg/dL’nin üstünde olduğu durumlarda,
+b) LDL
+düzeyinin 160 mg/dL’nin üstünde olduğu durumlarda; iki ek risk faktörü varsa,
+c) LDL
+düzeyinin 130 mg/dL’nin üstünde olduğu durumlarda; üç ek risk faktörü varsa,
+ç)
+(Değişik: RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) LDL
+düzeyinin 100 mg/dL’nin üstünde olduğu durumlarda; diabetes mellitus, akut
+koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner arter hastalığı,
+periferik arter hastalığı, abdominal aort anevrizması veya karotid arter
+hastalığı olanlarda. LDL düzeyinin 70 mg/dL’nin üstünde olduğu durumlarda;
+diabetes mellitus, akut koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner
+arter hastalığı, periferik arter hastalığı, abdominal aort anevrizması veya
+karotid arter hastalığı olanlarda.
+(2)
+Birinci fıkranın b ve c bentleri için ek risk faktörleri aşağıda
+belirtilmiştir:
+a)
+Hipertansiyon,
+b)
+Ailede erken kardiyovasküler hastalık öyküsü,
+c) 65
+yaş ve üstü hastalar.
+(3)
+Tedaviye başlamaya esas olan ilk uzman hekim raporunda, bu rapor öncesi son 6
+ay içinde, birinci fıkranın a, b ve c bentleri için en az bir hafta ara ile iki
+defa olmak üzere, yapılmış kan lipid düzeylerinin her ikisinde de yüksek
+olduğunu gösteren tetkik sonuçları belirtilir. Rapor süresi boyunca tetkik
+sonuçları değerlendirmeye alınmaz. Raporun yenilenmesinde lipid düzeyini
+gösteren yeni bir tetkik sonucu istenmez. (Ek: RG- 07/10/2016- 29850/ 33-a
+md. Yürürlük: 15/10/2016) Tedaviye uzun süre ara veren (6 ay ve daha uzun
+süre) hastalarda yeniden başlangıç kriterleri aranır. Bu ilaçlar uzman
+hekim raporuna dayanılarak tüm hekimlerce reçete edilir.
+(4) (Değişik:
+RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) Statinlerin 40 mg ve
+üzeri etken madde içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve
+damar cerrahisi, endokrinoloji uzman hekimlerince düzenlenecek uzman hekim
+raporuna dayanılarak bu hekimlerce reçete edilir. Rosuvastatinin 20 mg ve üzeri
+etken madde içeren dozları, atorvastatin, simvastatin ve pravastatinin 40 mg ve
+üzeri etken madde içeren dozları, fluvastatinin 80mg ve üzeri etken madde
+içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve damar
+cerrahisi, endokrinoloji (Ek: RG- 07/10/2016- 29850/ 33-b md. Yürürlük:
+15/10/2016) , geriatri (Ek ibare:RG-16/6/2020-31157 Mükerrer)(134)
+, nöroloji (Ek ibare:RG-25/3/2025-32852)(125) veya iç hastalıkları uzman
+hekimlerince düzenlenecek uzman hekim raporuna dayanılarak (Değişik ibare:RG-16/6/2020-31157
+Mükerrer)(134) tüm hekimlerce reçete edilir.
+(Ek
+cümle:RG-25/3/2025-32852)(125) Tedavinin devamında
+ilk rapor süresi (24 ay) sonunda devam raporlarının aile hekimliği uzman
+hekimlerince de düzenlenmesi halinde bedelleri Kurumca karşılanır.
+
+--- SUT 4.1.3(5) ---
+(5) Sağlık raporları,
+SUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile
+geçerlidir.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). (4) fıkrasının ilk cümlesi 'bu hekimlerce reçete edilir', ikinci cümlesi (RG-16/6/2020 değişikliği) 'tüm hekimlerce reçete edilir' diyor; taslakta ikinci cümle esas alındı, alan uzmanı teyit etmeli. Aile hekimliği yalnız 24 ay sonrası devam raporu için listeye eklendi. Kombine ürünler kapsanmadı."
+SUT-4.2.28-A1-YD-ATOR;taslak;Yüksek doz atorvastatin (≥40 mg) — rapor branş şartı;C10AA05;40;evet;uzman;Kardiyoloji|Kalp ve Damar Cerrahisi|Endokrinoloji|Geriatri|Nöroloji|İç Hastalıkları|Aile Hekimliği;;;;;;;731;;;;Rapor aile hekimliği uzmanınca düzenlendiyse: ilk rapor süresi (24 ay) dolmuş ve bu bir devam raporu mu?;SUT;"SUT 4.2.28.A-1(4); rapor süresi: SUT 4.1.3(5)";"4.2.28.A-1-
+(Ek:RG-28/12/2018-30639 Mükerrer)(110) Yetişkinlerde
+(1)
+Statinler (Ek: RG-10/05/2018-30417/ 17-b md. Yürürlük:18/05/2018) ve
+kolestiramin, daha önce kullanmayan hastalarda, uzman hekim raporuna
+dayanılarak kullanılmaya başlanır;
+a) LDL
+düzeyinin 190 mg/dL’nin üstünde olduğu durumlarda,
+b) LDL
+düzeyinin 160 mg/dL’nin üstünde olduğu durumlarda; iki ek risk faktörü varsa,
+c) LDL
+düzeyinin 130 mg/dL’nin üstünde olduğu durumlarda; üç ek risk faktörü varsa,
+ç)
+(Değişik: RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) LDL
+düzeyinin 100 mg/dL’nin üstünde olduğu durumlarda; diabetes mellitus, akut
+koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner arter hastalığı,
+periferik arter hastalığı, abdominal aort anevrizması veya karotid arter
+hastalığı olanlarda. LDL düzeyinin 70 mg/dL’nin üstünde olduğu durumlarda;
+diabetes mellitus, akut koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner
+arter hastalığı, periferik arter hastalığı, abdominal aort anevrizması veya
+karotid arter hastalığı olanlarda.
+(2)
+Birinci fıkranın b ve c bentleri için ek risk faktörleri aşağıda
+belirtilmiştir:
+a)
+Hipertansiyon,
+b)
+Ailede erken kardiyovasküler hastalık öyküsü,
+c) 65
+yaş ve üstü hastalar.
+(3)
+Tedaviye başlamaya esas olan ilk uzman hekim raporunda, bu rapor öncesi son 6
+ay içinde, birinci fıkranın a, b ve c bentleri için en az bir hafta ara ile iki
+defa olmak üzere, yapılmış kan lipid düzeylerinin her ikisinde de yüksek
+olduğunu gösteren tetkik sonuçları belirtilir. Rapor süresi boyunca tetkik
+sonuçları değerlendirmeye alınmaz. Raporun yenilenmesinde lipid düzeyini
+gösteren yeni bir tetkik sonucu istenmez. (Ek: RG- 07/10/2016- 29850/ 33-a
+md. Yürürlük: 15/10/2016) Tedaviye uzun süre ara veren (6 ay ve daha uzun
+süre) hastalarda yeniden başlangıç kriterleri aranır. Bu ilaçlar uzman
+hekim raporuna dayanılarak tüm hekimlerce reçete edilir.
+(4) (Değişik:
+RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) Statinlerin 40 mg ve
+üzeri etken madde içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve
+damar cerrahisi, endokrinoloji uzman hekimlerince düzenlenecek uzman hekim
+raporuna dayanılarak bu hekimlerce reçete edilir. Rosuvastatinin 20 mg ve üzeri
+etken madde içeren dozları, atorvastatin, simvastatin ve pravastatinin 40 mg ve
+üzeri etken madde içeren dozları, fluvastatinin 80mg ve üzeri etken madde
+içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve damar
+cerrahisi, endokrinoloji (Ek: RG- 07/10/2016- 29850/ 33-b md. Yürürlük:
+15/10/2016) , geriatri (Ek ibare:RG-16/6/2020-31157 Mükerrer)(134)
+, nöroloji (Ek ibare:RG-25/3/2025-32852)(125) veya iç hastalıkları uzman
+hekimlerince düzenlenecek uzman hekim raporuna dayanılarak (Değişik ibare:RG-16/6/2020-31157
+Mükerrer)(134) tüm hekimlerce reçete edilir.
+(Ek
+cümle:RG-25/3/2025-32852)(125) Tedavinin devamında
+ilk rapor süresi (24 ay) sonunda devam raporlarının aile hekimliği uzman
+hekimlerince de düzenlenmesi halinde bedelleri Kurumca karşılanır.
+
+--- SUT 4.1.3(5) ---
+(5) Sağlık raporları,
+SUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile
+geçerlidir.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). (4) fıkrasının ilk cümlesi 'bu hekimlerce reçete edilir', ikinci cümlesi (RG-16/6/2020 değişikliği) 'tüm hekimlerce reçete edilir' diyor; taslakta ikinci cümle esas alındı, alan uzmanı teyit etmeli. Aile hekimliği yalnız 24 ay sonrası devam raporu için listeye eklendi. Kombine ürünler kapsanmadı."
+SUT-4.2.28-A1-YD-SIMV;taslak;Yüksek doz simvastatin (≥40 mg) — rapor branş şartı;C10AA01;40;evet;uzman;Kardiyoloji|Kalp ve Damar Cerrahisi|Endokrinoloji|Geriatri|Nöroloji|İç Hastalıkları|Aile Hekimliği;;;;;;;731;;;;Rapor aile hekimliği uzmanınca düzenlendiyse: ilk rapor süresi (24 ay) dolmuş ve bu bir devam raporu mu?;SUT;"SUT 4.2.28.A-1(4); rapor süresi: SUT 4.1.3(5)";"4.2.28.A-1-
+(Ek:RG-28/12/2018-30639 Mükerrer)(110) Yetişkinlerde
+(1)
+Statinler (Ek: RG-10/05/2018-30417/ 17-b md. Yürürlük:18/05/2018) ve
+kolestiramin, daha önce kullanmayan hastalarda, uzman hekim raporuna
+dayanılarak kullanılmaya başlanır;
+a) LDL
+düzeyinin 190 mg/dL’nin üstünde olduğu durumlarda,
+b) LDL
+düzeyinin 160 mg/dL’nin üstünde olduğu durumlarda; iki ek risk faktörü varsa,
+c) LDL
+düzeyinin 130 mg/dL’nin üstünde olduğu durumlarda; üç ek risk faktörü varsa,
+ç)
+(Değişik: RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) LDL
+düzeyinin 100 mg/dL’nin üstünde olduğu durumlarda; diabetes mellitus, akut
+koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner arter hastalığı,
+periferik arter hastalığı, abdominal aort anevrizması veya karotid arter
+hastalığı olanlarda. LDL düzeyinin 70 mg/dL’nin üstünde olduğu durumlarda;
+diabetes mellitus, akut koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner
+arter hastalığı, periferik arter hastalığı, abdominal aort anevrizması veya
+karotid arter hastalığı olanlarda.
+(2)
+Birinci fıkranın b ve c bentleri için ek risk faktörleri aşağıda
+belirtilmiştir:
+a)
+Hipertansiyon,
+b)
+Ailede erken kardiyovasküler hastalık öyküsü,
+c) 65
+yaş ve üstü hastalar.
+(3)
+Tedaviye başlamaya esas olan ilk uzman hekim raporunda, bu rapor öncesi son 6
+ay içinde, birinci fıkranın a, b ve c bentleri için en az bir hafta ara ile iki
+defa olmak üzere, yapılmış kan lipid düzeylerinin her ikisinde de yüksek
+olduğunu gösteren tetkik sonuçları belirtilir. Rapor süresi boyunca tetkik
+sonuçları değerlendirmeye alınmaz. Raporun yenilenmesinde lipid düzeyini
+gösteren yeni bir tetkik sonucu istenmez. (Ek: RG- 07/10/2016- 29850/ 33-a
+md. Yürürlük: 15/10/2016) Tedaviye uzun süre ara veren (6 ay ve daha uzun
+süre) hastalarda yeniden başlangıç kriterleri aranır. Bu ilaçlar uzman
+hekim raporuna dayanılarak tüm hekimlerce reçete edilir.
+(4) (Değişik:
+RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) Statinlerin 40 mg ve
+üzeri etken madde içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve
+damar cerrahisi, endokrinoloji uzman hekimlerince düzenlenecek uzman hekim
+raporuna dayanılarak bu hekimlerce reçete edilir. Rosuvastatinin 20 mg ve üzeri
+etken madde içeren dozları, atorvastatin, simvastatin ve pravastatinin 40 mg ve
+üzeri etken madde içeren dozları, fluvastatinin 80mg ve üzeri etken madde
+içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve damar
+cerrahisi, endokrinoloji (Ek: RG- 07/10/2016- 29850/ 33-b md. Yürürlük:
+15/10/2016) , geriatri (Ek ibare:RG-16/6/2020-31157 Mükerrer)(134)
+, nöroloji (Ek ibare:RG-25/3/2025-32852)(125) veya iç hastalıkları uzman
+hekimlerince düzenlenecek uzman hekim raporuna dayanılarak (Değişik ibare:RG-16/6/2020-31157
+Mükerrer)(134) tüm hekimlerce reçete edilir.
+(Ek
+cümle:RG-25/3/2025-32852)(125) Tedavinin devamında
+ilk rapor süresi (24 ay) sonunda devam raporlarının aile hekimliği uzman
+hekimlerince de düzenlenmesi halinde bedelleri Kurumca karşılanır.
+
+--- SUT 4.1.3(5) ---
+(5) Sağlık raporları,
+SUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile
+geçerlidir.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). (4) fıkrasının ilk cümlesi 'bu hekimlerce reçete edilir', ikinci cümlesi (RG-16/6/2020 değişikliği) 'tüm hekimlerce reçete edilir' diyor; taslakta ikinci cümle esas alındı, alan uzmanı teyit etmeli. Aile hekimliği yalnız 24 ay sonrası devam raporu için listeye eklendi. Kombine ürünler kapsanmadı."
+SUT-4.2.28-A1-YD-PRAV;taslak;Yüksek doz pravastatin (≥40 mg) — rapor branş şartı;C10AA03;40;evet;uzman;Kardiyoloji|Kalp ve Damar Cerrahisi|Endokrinoloji|Geriatri|Nöroloji|İç Hastalıkları|Aile Hekimliği;;;;;;;731;;;;Rapor aile hekimliği uzmanınca düzenlendiyse: ilk rapor süresi (24 ay) dolmuş ve bu bir devam raporu mu?;SUT;"SUT 4.2.28.A-1(4); rapor süresi: SUT 4.1.3(5)";"4.2.28.A-1-
+(Ek:RG-28/12/2018-30639 Mükerrer)(110) Yetişkinlerde
+(1)
+Statinler (Ek: RG-10/05/2018-30417/ 17-b md. Yürürlük:18/05/2018) ve
+kolestiramin, daha önce kullanmayan hastalarda, uzman hekim raporuna
+dayanılarak kullanılmaya başlanır;
+a) LDL
+düzeyinin 190 mg/dL’nin üstünde olduğu durumlarda,
+b) LDL
+düzeyinin 160 mg/dL’nin üstünde olduğu durumlarda; iki ek risk faktörü varsa,
+c) LDL
+düzeyinin 130 mg/dL’nin üstünde olduğu durumlarda; üç ek risk faktörü varsa,
+ç)
+(Değişik: RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) LDL
+düzeyinin 100 mg/dL’nin üstünde olduğu durumlarda; diabetes mellitus, akut
+koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner arter hastalığı,
+periferik arter hastalığı, abdominal aort anevrizması veya karotid arter
+hastalığı olanlarda. LDL düzeyinin 70 mg/dL’nin üstünde olduğu durumlarda;
+diabetes mellitus, akut koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner
+arter hastalığı, periferik arter hastalığı, abdominal aort anevrizması veya
+karotid arter hastalığı olanlarda.
+(2)
+Birinci fıkranın b ve c bentleri için ek risk faktörleri aşağıda
+belirtilmiştir:
+a)
+Hipertansiyon,
+b)
+Ailede erken kardiyovasküler hastalık öyküsü,
+c) 65
+yaş ve üstü hastalar.
+(3)
+Tedaviye başlamaya esas olan ilk uzman hekim raporunda, bu rapor öncesi son 6
+ay içinde, birinci fıkranın a, b ve c bentleri için en az bir hafta ara ile iki
+defa olmak üzere, yapılmış kan lipid düzeylerinin her ikisinde de yüksek
+olduğunu gösteren tetkik sonuçları belirtilir. Rapor süresi boyunca tetkik
+sonuçları değerlendirmeye alınmaz. Raporun yenilenmesinde lipid düzeyini
+gösteren yeni bir tetkik sonucu istenmez. (Ek: RG- 07/10/2016- 29850/ 33-a
+md. Yürürlük: 15/10/2016) Tedaviye uzun süre ara veren (6 ay ve daha uzun
+süre) hastalarda yeniden başlangıç kriterleri aranır. Bu ilaçlar uzman
+hekim raporuna dayanılarak tüm hekimlerce reçete edilir.
+(4) (Değişik:
+RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) Statinlerin 40 mg ve
+üzeri etken madde içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve
+damar cerrahisi, endokrinoloji uzman hekimlerince düzenlenecek uzman hekim
+raporuna dayanılarak bu hekimlerce reçete edilir. Rosuvastatinin 20 mg ve üzeri
+etken madde içeren dozları, atorvastatin, simvastatin ve pravastatinin 40 mg ve
+üzeri etken madde içeren dozları, fluvastatinin 80mg ve üzeri etken madde
+içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve damar
+cerrahisi, endokrinoloji (Ek: RG- 07/10/2016- 29850/ 33-b md. Yürürlük:
+15/10/2016) , geriatri (Ek ibare:RG-16/6/2020-31157 Mükerrer)(134)
+, nöroloji (Ek ibare:RG-25/3/2025-32852)(125) veya iç hastalıkları uzman
+hekimlerince düzenlenecek uzman hekim raporuna dayanılarak (Değişik ibare:RG-16/6/2020-31157
+Mükerrer)(134) tüm hekimlerce reçete edilir.
+(Ek
+cümle:RG-25/3/2025-32852)(125) Tedavinin devamında
+ilk rapor süresi (24 ay) sonunda devam raporlarının aile hekimliği uzman
+hekimlerince de düzenlenmesi halinde bedelleri Kurumca karşılanır.
+
+--- SUT 4.1.3(5) ---
+(5) Sağlık raporları,
+SUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile
+geçerlidir.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). (4) fıkrasının ilk cümlesi 'bu hekimlerce reçete edilir', ikinci cümlesi (RG-16/6/2020 değişikliği) 'tüm hekimlerce reçete edilir' diyor; taslakta ikinci cümle esas alındı, alan uzmanı teyit etmeli. Aile hekimliği yalnız 24 ay sonrası devam raporu için listeye eklendi. Kombine ürünler kapsanmadı."
+SUT-4.2.28-A1-YD-FLUV;taslak;Yüksek doz fluvastatin (≥80 mg) — rapor branş şartı;C10AA04;80;evet;uzman;Kardiyoloji|Kalp ve Damar Cerrahisi|Endokrinoloji|Geriatri|Nöroloji|İç Hastalıkları|Aile Hekimliği;;;;;;;731;;;;Rapor aile hekimliği uzmanınca düzenlendiyse: ilk rapor süresi (24 ay) dolmuş ve bu bir devam raporu mu?;SUT;"SUT 4.2.28.A-1(4); rapor süresi: SUT 4.1.3(5)";"4.2.28.A-1-
+(Ek:RG-28/12/2018-30639 Mükerrer)(110) Yetişkinlerde
+(1)
+Statinler (Ek: RG-10/05/2018-30417/ 17-b md. Yürürlük:18/05/2018) ve
+kolestiramin, daha önce kullanmayan hastalarda, uzman hekim raporuna
+dayanılarak kullanılmaya başlanır;
+a) LDL
+düzeyinin 190 mg/dL’nin üstünde olduğu durumlarda,
+b) LDL
+düzeyinin 160 mg/dL’nin üstünde olduğu durumlarda; iki ek risk faktörü varsa,
+c) LDL
+düzeyinin 130 mg/dL’nin üstünde olduğu durumlarda; üç ek risk faktörü varsa,
+ç)
+(Değişik: RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) LDL
+düzeyinin 100 mg/dL’nin üstünde olduğu durumlarda; diabetes mellitus, akut
+koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner arter hastalığı,
+periferik arter hastalığı, abdominal aort anevrizması veya karotid arter
+hastalığı olanlarda. LDL düzeyinin 70 mg/dL’nin üstünde olduğu durumlarda;
+diabetes mellitus, akut koroner sendrom, geçirilmiş Mİ, geçirilmiş inme, koroner
+arter hastalığı, periferik arter hastalığı, abdominal aort anevrizması veya
+karotid arter hastalığı olanlarda.
+(2)
+Birinci fıkranın b ve c bentleri için ek risk faktörleri aşağıda
+belirtilmiştir:
+a)
+Hipertansiyon,
+b)
+Ailede erken kardiyovasküler hastalık öyküsü,
+c) 65
+yaş ve üstü hastalar.
+(3)
+Tedaviye başlamaya esas olan ilk uzman hekim raporunda, bu rapor öncesi son 6
+ay içinde, birinci fıkranın a, b ve c bentleri için en az bir hafta ara ile iki
+defa olmak üzere, yapılmış kan lipid düzeylerinin her ikisinde de yüksek
+olduğunu gösteren tetkik sonuçları belirtilir. Rapor süresi boyunca tetkik
+sonuçları değerlendirmeye alınmaz. Raporun yenilenmesinde lipid düzeyini
+gösteren yeni bir tetkik sonucu istenmez. (Ek: RG- 07/10/2016- 29850/ 33-a
+md. Yürürlük: 15/10/2016) Tedaviye uzun süre ara veren (6 ay ve daha uzun
+süre) hastalarda yeniden başlangıç kriterleri aranır. Bu ilaçlar uzman
+hekim raporuna dayanılarak tüm hekimlerce reçete edilir.
+(4) (Değişik:
+RG- 04/05/2013- 28637/ 15-a md. Yürürlük: 11/05/2013) Statinlerin 40 mg ve
+üzeri etken madde içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve
+damar cerrahisi, endokrinoloji uzman hekimlerince düzenlenecek uzman hekim
+raporuna dayanılarak bu hekimlerce reçete edilir. Rosuvastatinin 20 mg ve üzeri
+etken madde içeren dozları, atorvastatin, simvastatin ve pravastatinin 40 mg ve
+üzeri etken madde içeren dozları, fluvastatinin 80mg ve üzeri etken madde
+içeren dozları (kombinasyonları dahil) kardiyoloji, kalp ve damar
+cerrahisi, endokrinoloji (Ek: RG- 07/10/2016- 29850/ 33-b md. Yürürlük:
+15/10/2016) , geriatri (Ek ibare:RG-16/6/2020-31157 Mükerrer)(134)
+, nöroloji (Ek ibare:RG-25/3/2025-32852)(125) veya iç hastalıkları uzman
+hekimlerince düzenlenecek uzman hekim raporuna dayanılarak (Değişik ibare:RG-16/6/2020-31157
+Mükerrer)(134) tüm hekimlerce reçete edilir.
+(Ek
+cümle:RG-25/3/2025-32852)(125) Tedavinin devamında
+ilk rapor süresi (24 ay) sonunda devam raporlarının aile hekimliği uzman
+hekimlerince de düzenlenmesi halinde bedelleri Kurumca karşılanır.
+
+--- SUT 4.1.3(5) ---
+(5) Sağlık raporları,
+SUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile
+geçerlidir.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). (4) fıkrasının ilk cümlesi 'bu hekimlerce reçete edilir', ikinci cümlesi (RG-16/6/2020 değişikliği) 'tüm hekimlerce reçete edilir' diyor; taslakta ikinci cümle esas alındı, alan uzmanı teyit etmeli. Aile hekimliği yalnız 24 ay sonrası devam raporu için listeye eklendi. Kombine ürünler kapsanmadı."
+SUT-4.2.15-A-KLOP;taslak;Klopidogrel — uzman hekim raporu (en fazla 12 ay) veya raporsuz başlangıç;B01AC04;;evet;uzman;Kardiyoloji|İç Hastalıkları|Nöroloji|Kalp ve Damar Cerrahisi|Acil Tıp|Aile Hekimliği;;Kardiyoloji|Kalp ve Damar Cerrahisi|İç Hastalıkları|Acil Tıp|Nöroloji|Beyin ve Sinir Cerrahisi|Radyoloji;;;;;366;;;;Raporsuz reçete ise: stent veya AKS sonrası taburculuktan itibaren 4 haftalık dozu aşmıyor mu?|Raporda endikasyon (AKS, kalp kapak biyoprotezi, anjiyografik KAH, tıkayıcı periferik arter hastalığı veya iskemik inme) ve kullanım süresi belirtilmiş mi?|Rapor aile hekimliği uzmanınca düzenlendiyse: ilk iki rapor süresi (toplam 24 ay) dolmuş mu?;SUT;SUT 4.2.15.A(1)-(3);"4.2.15.A
+- Klopidogrel (kombinasyonları dahil);
+(1) Koroner artere
+stent uygulanacak hastalarda; kardiyoloji veya kalp damar cerrahisi uzman
+hekimleri tarafından rapor aranmaksızın 24 saat öncesinden başlanabilir. Stent
+takılan hastalarda hastanın taburcu olmasından itibaren rapor aranmaksızın 4
+haftalık doz bu hekimler tarafından reçete edilebilir.
+(2) Akut koroner sendrom
+tanısıyla hastaneye yatırılan veya müşahedeye alınan hastalarda EKG değişikliği
+veya troponin pozitif olan ST yükselmesiz miyokard enfarktüsü veya anstabil
+anginalı hastalar ile ST yükselmeli miyokard enfarktüsü hastalarında;
+kardiyoloji, kalp damar cerrahisi, iç hastalıkları veya acil tıp uzman
+hekimleri tarafından rapor aranmaksızın reçete edilebilir. Bu durumlarda hasta
+taburcu olduktan sonra 4 haftayı geçmemek üzere bu hekimlerden biri tarafından
+raporsuz veya bu uzman hekimlerce düzenlenen ve 12 ayı geçmemek üzere kullanım
+süresinin belirtildiği uzman hekim raporu ile diğer hekimler tarafından da
+reçete edilebilir. (Ek
+cümle:RG-25/3/2025-32852)(125)
+İlk iki rapor süresi sonunda (toplam 24 ay), sonraki raporlar en fazla 12 ay
+sürelerle aile hekimliği uzman hekimlerince de düzenlenebilir.
+(3) (Değişik:RG-30/8/2014-29104)(21)
+Kalp kapak biyoprotezi bulunan veya anjiografik olarak belgelenmiş koroner
+arter hastalığı olan veya tıkayıcı periferik arter hastalığı olan veya serebral
+iskemik olay (iskemik inme) saptanmış olan hastalarda; kardiyoloji, iç
+hastalıkları, nöroloji, kalp damar cerrahisi veya acil tıp uzman hekimlerinden
+biri tarafından düzenlenen ve 12 ayı geçmemek üzere kullanım süresinin
+belirtildiği uzman hekim raporuna dayanılarak tüm hekimlerce reçete edilebilir.
+Raporun yenilenmesi halinde yukarıda belirtilen hususlar geçerlidir. (Ek cümle:RG-25/3/2025-32852)(125) İlk iki rapor süresi sonunda (toplam 24
+ay), sonraki raporlar en fazla 12 ay sürelerle aile hekimliği uzman
+hekimlerince de düzenlenebilir.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). Raporsuz yazabilen branşlar (1), (2) ve (4) fıkralarının birleşimidir; her biri yalnız ilgili durumda (stent/AKS/girişimsel işlem) geçerlidir, bu yüzden elle kontrol maddesi eklendi. Kombine ürünler kapsanmadı."
+SUT-4.2.15-D-YOAK;taslak;Yeni oral antikoagülanlar (rivaroksaban, apiksaban, edoksaban, dabigatran) — 1 yıllık rapor;B01AF01|B01AF02|B01AF03|B01AE07;;evet;;Kardiyoloji|İç Hastalıkları|Göğüs Hastalıkları|Kalp ve Damar Cerrahisi|Radyoloji|Beyin ve Sinir Cerrahisi|Nöroloji;Kardiyoloji|İç Hastalıkları|Göğüs Hastalıkları|Kalp ve Damar Cerrahisi|Radyoloji|Beyin ve Sinir Cerrahisi|Nöroloji|Aile Hekimliği;;;;;;366;;;;İlk 24 ayda: en az üç uzmanın yer aldığı sağlık kurulu raporu mu? (NVAF'da en az biri kardiyoloji veya nöroloji)|Raporda endikasyon belirtilmiş mi? (nonvalvüler AF + risk faktörü veya DVT/PE)|Varfarin şartı: en az 2 ay varfarin sonrası son 5 INR ölçümünün en az üçünde 2–3 aralığının tutturulamadığı (veya maddedeki istisnalar) raporda yazılı mı?|Başka bir YOAK ile birlikte yazılmamış olmalı (birlikte kullanımda bedel ödenmez).;SUT;"SUT 4.2.15.D-1, 4.2.15.D-2; aile hekimi yetkisi: SUT 4.1.1(8)";"4.2.15.D-1-
+Dabigatran, rivaroksaban (Ek ibare:RG-9/9/2017-30175)(96) , edoksaban ve apiksaban;
+(1) (Değişik
+ibare:RG-16/6/2020-31157 Mükerrer)(134) Sağlık kurulu
+raporunda belirtilmek kaydıyla; inme veya geçici iskemik atak öyküsü, ≥ 75 yaş,
+kalp yetmezliği NYHA Sınıf ≥II, diabetes mellitus veya hipertansiyon
+durumlarından bir ya da daha fazlasına sahip olan orta-ciddi mitral darlık veya
+mekanik protez kapağı olmayan nonvalvuler atriyal fibrilasyonlu hastalarda;
+a) En az 2 ay süre
+ile varfarin kullanılmasından sonra en az birer hafta ara ile yapılan son 5
+ölçümün en az üçünde varfarin ile hedeflenen INR değerinin 2-3 arasında
+tutulamadığı durumlarda varfarin kesilerek dabigatran veya rivaroksaban veya
+apiksaban (Ek ibare:RG-9/9/2017-30175)(96) veya edoksaban
+tedavisine geçilebilir.
+b) Varfarin tedavisi
+altında iken serebrovasküler olay geçirenlerde doğrudan dabigatran veya
+rivaroksaban veya apiksaban (Ek ibare:RG-9/9/2017-30175)(96) veya
+edoksaban tedavisine geçilebilir.
+(2) Yukarıda
+tanımlanan durumların belirtildiği; (Ek ibare:RG-30/8/2014-29104)(21)
+(Mülga ibare:RG-16/6/2020-31157 Mükerrer)(134) (…)
+en az birinin kardiyoloji (Ek ibare:RG-16/6/2020-31157 Mükerrer)(134)
+veya nöroloji uzman hekimi olması koşuluyla, kardiyoloji, iç
+hastalıkları, göğüs hastalıkları, kalp damar cerrahisi (Ek
+ibare:RG-29/8/2026-33355)(157) , girişimsel
+radyoloji işlemi yapan radyoloji, beyin ve sinir cerrahisi ve nöroloji
+uzman hekimlerinden en az üçünün bulunduğu (Değişik
+ibare:RG-25/3/2025-32852)(125)
+1 yıl süreli sağlık kurulu raporuna dayanılarak bu uzman hekimlerince
+reçete edilmesi halinde bedeli ödenir. (Ek cümle:RG-25/3/2025-32852)(125)
+İlk iki rapor
+süresi (toplam 24 ay) sonunda, sonraki raporlar kardiyoloji, iç hastalıkları,
+göğüs hastalıkları, kalp damar cerrahisi (Ek ibare:RG-29/8/2026-33355)(157)
+, girişimsel radyoloji işlemi yapan radyoloji, beyin ve sinir
+cerrahisi ve nöroloji uzman hekimlerince düzenlenen uzman hekim raporuna
+istinaden bu hekimlerce ve aile hekimlerince reçete edilmesi halinde bedeli
+ödenir.
+(3) (Mülga:RG-18/6/2016-29746)
+(52)
+(4) (Ek:RG-4/9/2019-30878
+Mükerrer)(123) Dabigatran, rivaroksaban, edoksaban ve apiksaban
+etken maddeli ilaçların kombine olarak kullanılması halinde bedelleri Kurumca
+karşılanmaz.
+4.2.15.D-2-Rivaroksaban, Dabigatran,
+Apiksaban; (Ek ibare:RG-10/5/2018-30417 Mükerrer)(110) ve
+Edoksaban (Başlığı ile Birlikte Değişik:RG-18/6/2016-29746) (52)
+(1) Yetişkin
+hastalarda;
+a) (Değişik:RG-7/10/2016-29850)(71)
+Rivaroksaban, dabigatran (Ek ibare:RG-10/5/2018-30417 Mükerrer)(110)
+, edoksaban ve apiksaban; Derin Ven Trombozu (DVT)
+tedavisi ile akut DVT sonrası tekrarlayan DVT ve Pulmoner
+Embolizmin (PE) önlenmesinde veya Pulmoner Embolizm (PE)
+tedavisi ile tekrarlayan PE ve DVT’nin önlenmesinde kullanılır.
+b) Yukarıdaki
+durumlarda; öncesinde en az 2 ay süre ile varfarin kullanılmasından sonra
+en az birer hafta ara ile yapılan son 5 ölçümün en az üçünde varfarin ile
+hedeflenen INR değerinin 2-3 arasında tutulamaması halinde
+varfarin kesilerek rivaroksaban veya dabigatran veya
+ apiksaban (Ek ibare:RG-10/5/2018-30417 Mükerrer)(110) veya
+edoksaban tedavisine geçilebilir.
+(2) Tekrarlayan
+idiopatik pulmoner embolisi olan veya homozigot trombofilisi olan veya daha
+önce venöz tromboemboli (VTE) geçiren aktif kanser hastaları veya immobil
+(raporda nedeni belirtilmek koşuluyla) hastalarda varfarin kullanımı koşulu
+aranmaz.
+(3) Yukarıda
+tanımlanan durumların belirtildiği kardiyoloji, iç hastalıkları, göğüs
+hastalıkları, kalp damar cerrahisi (Ek ibare:RG-29/8/2026-33355)(157)
+, girişimsel radyoloji işlemi yapan radyoloji uzman hekimlerinden (Değişik
+ibare:RG-10/5/2018-30417 Mükerrer)(110) ; aynı
+uzmanlık dalından üçünün veya bu uzmanlık dallarından herhangi üçünün
+bulunduğu (Değişik ibare:RG-25/3/2025-32852)(125) 1 yıl süreli sağlık kurulu
+raporuna dayanılarak bu uzman hekimlerince reçete edilmesi halinde bedeli
+ödenir. (Ek cümle:RG-25/3/2025-32852)(125) İlk iki rapor süresi (toplam 24 ay)
+sonunda, sonraki raporlar kardiyoloji, iç hastalıkları, göğüs hastalıkları,
+kalp damar cerrahisi (Ek ibare:RG-29/8/2026-33355)(157) ,
+girişimsel radyoloji işlemi yapan radyoloji ve nöroloji uzman hekimlerince
+düzenlenen uzman hekim raporuna istinaden bu hekimlerce ve aile hekimlerince
+reçete edilmesi halinde bedeli ödenir.
+(4) Rapor süresinin
+bitiminde ilaç tedavisinin devamına karar verilmesi halinde, bu durumun belirtildiği
+yeni (Değişik ibare:RG-26/4/2025-32882)(127) rapor
+düzenlenerek tedaviye devam edilebilir.
+
+--- SUT 4.1.1(8) ---
+(8) Sağlık
+Bakanlığınca aile hekimliği sözleşmesi yapılan veya yetkilendirilen hekimler,
+aile hekimliği uzman hekiminin yazabildiği tüm ilaçları reçete edebilirler. (Ek cümle:RG-18/5/2024-32550)(108) SUT’un 4.2.13.1,
+4.2.13.2, 4.2.15.B, 4.2.15.C, 4.2.15.Ç, 4.2.15.D-1, 4.2.15.D-2, 4.2.15.E,
+4.2.15.F, 4.2.20 ve 4.2.38 maddelerinde yer alan ve sağlık raporuna istinaden
+iç hastalıkları veya çocuk hastalıkları uzman hekimlerince reçete edilebilen
+ilaçların, SUT’ta yer alan genel ve özel hükümler saklı kalmak
+kaydıyla sağlık raporuna istinaden Sağlık Bakanlığınca aile hekimliği
+sözleşmesi yapılan veya yetkilendirilen hekimlerce (Ek
+ibare:RG-25/3/2025-32852)(125)
+veya aile hekimliği uzman hekimlerince de reçete edilmesi halinde
+bedelleri Kurumca ödenir.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). D-1 (NVAF) ve D-2 (DVT/PE) tek taslakta birleştirildi; SUT'ta ICD kodu yazmadığından endikasyon elle kontrole bırakıldı. Rapor türü otomatik kontrol edilmedi: ilk 24 ay sağlık kurulu, sonrası uzman raporu geçerli. 'Radyoloji' yalnız girişimsel radyoloji işlemi yapan uzman içindir."
+SUT-4.2.38-4-DPP4;taslak;DPP-4 antagonistleri (ve kombinasyonları) — endokrinoloji/iç hastalıkları;A10BH|A10BD07|A10BD08|A10BD10|A10BD11;;evet;uzman;Endokrinoloji|İç Hastalıkları;;Endokrinoloji|İç Hastalıkları;;;;;731;;;;Metformin ve/veya sülfonilürelerin maksimum tolere edilebilir dozunda yeterli glisemik kontrol sağlanamadığı belirtilmiş mi?|GLP-1 analoğu ile birlikte yazılmamış olmalı (birlikte kullanımda bedel ödenmez).|Tek başına saksagliptin 2,5 mg veya alogliptin 12,5 mg ise: yalnız kronik böbrek yetmezliği hastasında mı?;SUT;"SUT 4.2.38(4); rapor süresi: SUT 4.1.3(5); aile hekimi yetkisi: SUT 4.1.1(8)";"(4) (Değişik:RG-21/3/2018-30367)(106)
+DPP-4 antagonistleri (sitagliptin, vildagliptin, saksagliptin,
+linagliptin, alogliptin), DPP-4 antagonistlerinin diğer oral antidiyabetiklerle
+kombine preperatları; metformin ve/veya sülfonilürelerin maksimum tolere
+edilebilir dozlarında yeterli glisemik kontrol sağlanamamış hastalarda;
+endokrinoloji uzman hekimleri ile iç hastalıkları uzman hekimlerince veya bu
+hekimlerce düzenlenen uzman hekim raporu ile tüm hekimlerce reçete edilebilir.
+Saksagliptini tek başına içeren 2,5 mg.’ lık formları günlük en fazla 2,5 mg.
+dozunda, alogliptini tek başına içeren 12,5 mg.’ lık formları günlük en fazla
+12,5 mg. dozunda yalnızca kronik böbrek yetmezliği hastalarında kullanılabilir.
+(Ek cümle:RG-16/6/2020-31157 Mükerrer)(134) GLP-1
+analogları ile birlikte kullanılması halinde bedelleri Kurumca karşılanmaz.
+
+--- SUT 4.1.3(5) ---
+(5) Sağlık raporları,
+SUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile
+geçerlidir.
+
+--- SUT 4.1.1(8) ---
+(8) Sağlık
+Bakanlığınca aile hekimliği sözleşmesi yapılan veya yetkilendirilen hekimler,
+aile hekimliği uzman hekiminin yazabildiği tüm ilaçları reçete edebilirler. (Ek cümle:RG-18/5/2024-32550)(108) SUT’un 4.2.13.1,
+4.2.13.2, 4.2.15.B, 4.2.15.C, 4.2.15.Ç, 4.2.15.D-1, 4.2.15.D-2, 4.2.15.E,
+4.2.15.F, 4.2.20 ve 4.2.38 maddelerinde yer alan ve sağlık raporuna istinaden
+iç hastalıkları veya çocuk hastalıkları uzman hekimlerince reçete edilebilen
+ilaçların, SUT’ta yer alan genel ve özel hükümler saklı kalmak
+kaydıyla sağlık raporuna istinaden Sağlık Bakanlığınca aile hekimliği
+sözleşmesi yapılan veya yetkilendirilen hekimlerce (Ek
+ibare:RG-25/3/2025-32852)(125)
+veya aile hekimliği uzman hekimlerince de reçete edilmesi halinde
+bedelleri Kurumca ödenir.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı. Kombine ürün ATC kodları (A10BD07/08/10/11) alan uzmanınca doğrulanmalı."
+SUT-4.2.38-6-SGLT2;taslak;SGLT2 inhibitörleri (dapagliflozin, empagliflozin ve kombinasyonları);A10BK01|A10BK03|A10BD15|A10BD20;;evet;;;;Endokrinoloji|İç Hastalıkları;;;;;731;;;;Diyabet endikasyonu: metformin ve/veya sülfonilürelerin maksimum tolere edilebilir dozunda yeterli kontrol sağlanamadığı belirtilmiş ve rapor endokrinoloji veya iç hastalıkları uzmanınca düzenlenmiş mi?|Kalp yetmezliği veya kronik böbrek hastalığı endikasyonu ise (SUT 4.2.74): kardiyoloji (KY) veya nefroloji (KBH) uzmanı içeren sağlık kurulu raporu ve eGFR şartı (empagliflozin ≥20, dapagliflozin ≥25 mL/dk/1,73m²) sağlanıyor mu?;SUT;"SUT 4.2.38(6), SUT 4.2.74; rapor süresi: SUT 4.1.3(5)";"(6) (Ek:RG-21/3/2018-30367)(106)
+Sodyum-glukoz ko-transporter 2 (SGLT2) inhibitörleri (dapagliflozin,
+empagliflozin) (Ek ibare:RG-10/5/2018-30417 Mükerrer)(110)
+ve SGLT2 inhibitörlerinin diğer oral antidiyabetiklerle kombine
+preperatları; metformin ve/veya sülfonilürelerin maksimum tolere edilebilir
+dozlarında yeterli glisemik kontrol sağlanamamış (Değişik
+ibare:RG-29/8/2026-33355)(157) tip 2 diyabet
+hastalarında, endokrinoloji uzman (Değişik ibare:RG-16/3/2023-32134
+Mükerrer)(95) hekimleri ile iç hastalıkları uzman
+hekimlerince veya bu hekimlerce düzenlenen uzman hekim raporu ile tüm
+hekimlerce reçete edilebilir.
+
+--- SUT 4.2.74 ---
+4.2.74-
+(Ek:RG-8/4/2026-33218)(151) Kalp yetmezliği ve kronik böbrek
+hastalığında dapagliflozin ve empagliflozin kullanım ilkeleri
+(1) Dapagliflozin
+veya empagliflozin; standart kalp yetmezliği tedavisini (anjiyotensin
+dönüştürücü enzim inhibitörleri veya anjiyotensin reseptör blokörleri grubundan
+birini ve beta blokör ve aldosteron antagonistleri) kullanıyor olması veya
+kullanamıyorsa, her birinin kullanılamama gerekçesinin raporda belirtilmesi
+koşuluyla; düşük ejeksiyon fraksiyonlu (sol ventrikül EF değeri ≤ %40)
+semptomatik (NHYA sınıf II-IV) kronik kalp yetersizliği bulunan ve eGFR düzeyi
+uygun olan (empagliflozin için eGFR ≥20 mL/dak /1,73 m², dapagliflozin için
+eGFR ≥ 25 mL/dak /1,73 m²) hastalarda, standart tedaviye ilave olarak
+kullanılması halinde tedaviye başlanır. Bu durumların belirtildiği en az bir
+kardiyoloji uzman hekiminin yer aldığı 1 yıl süreli sağlık kurulu raporuna
+istinaden tüm hekimler tarafından reçete edilmesi halinde bedelleri Kurumca
+karşılanır.
+(2) Dapagliflozin
+veya empagliflozin, kronik böbrek hastalığının tedavisinde;
+renin-anjiyotensin-aldosteron sistemi inhibitörü alan ve en az 3 ay süreli
+persistan proteinürisi olan (idrar ACR (Albumin/Kreatinin oranı) ≥ 200mg/g veya
+PCR (Protein/Kreatinin oranı) >300mg/g) ve eGFR düzeyi uygun olan
+(empagliflozin için eGFR ≥ 20 mL/dak /1,73 m², dapagliflozin için eGFR ≥ 25
+mL/dak /1,73 m²) hastalarda tedaviye başlanır. Bu durumların belirtildiği en az
+bir nefroloji uzman hekiminin yer aldığı sağlık kurulu raporuna istinaden tüm
+hekimler tarafından reçete edilmesi halinde bedelleri Kurumca karşılanır.
+
+--- SUT 4.1.3(5) ---
+(5) Sağlık raporları,
+SUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile
+geçerlidir.";2026-10-02;;AI taslağı (SUT metninden);;"Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). Diyabet ve KY/KBH yolları farklı branş ve rapor türü istediğinden rapor branşı otomatik kontrol edilmedi (yanlış engelleme olmasın diye); elle kontrole bırakıldı. Kombine ürün ATC kodları (A10BD15/20) doğrulanmalı."

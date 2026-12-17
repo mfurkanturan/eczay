@@ -1,4 +1,4 @@
 {
-  "surum": "bt-2026.12.17-ornek",
-  "uyari": "Bu bilgi tabanındaki TÜM kurallar biçimi göstermek için hazırlanmış ÖRNEKLERDİR. Gerçek SUT maddesi değildir ve klinik olarak doğrulanmamıştır. Alan uzmanı ve klinik doğrulayıcı onayı olmadan kullanılamaz."
+  "surum": "bt-2026.12.17-taslak",
+  "uyari": "SUT kuralları gerçek SUT metninden (mevzuat.gov.tr, son işlenmiş değişiklik RG-2/10/2026) çıkarılmış TASLAKLARDIR ve alan uzmanı onayından geçmemiştir. Etkileşim ve yaş kuralları ise yalnızca biçim ÖRNEĞİDİR. Gerçek reçete kararı için kullanılamaz."
 }

@@ -36,20 +36,49 @@ export interface EtkilesimKural {
   ornek?: boolean;
 }
 
+/** ornek: biçim örneği · taslak: henüz alan uzmanı onayı yok · onayli: iki anahtar onayından geçti */
+export type KuralDurumu = "ornek" | "taslak" | "onayli";
+
+export type LabOperator = ">=" | "<=" | ">" | "<";
+
+export interface LabSarti {
+  parametre: string; // ör. "LDL", "HbA1c", "eGFR"
+  operator: LabOperator;
+  deger: number;
+  birim: string;
+}
+
 export interface SutKural {
   id: string;
   ad: string;
   atcOnek: string[];
+  /** Kapsam: yalnızca etken madde miktarı bu değer ve üstü olan ürünlere uygulanır (ör. yüksek doz statin). */
+  minGucMg?: number;
+  /** Rapor şartı. raporsuzReceteBranslari doluysa bu branşlar raporsuz da yazabilir. */
   raporGerekli: boolean;
-  icd10Herhangi?: string[];
+  raporTuru?: "uzman" | "heyet";
+  /** Raporu düzenleyebilecek branşlar. */
   hekimBransHerhangi?: string[];
+  /** Rapora dayanarak reçete yazabilecek branşlar. Boş = tüm hekimler. */
+  raporluReceteBranslari?: string[];
+  /** Rapor olmadan reçete yazabilecek branşlar. */
+  raporsuzReceteBranslari?: string[];
+  icd10Herhangi?: string[];
   raporluDozKarsilar?: boolean;
+  maxGunlukDozMg?: number;
+  maxKutu?: number;
   raporSuresiGunMax?: number;
   yasMin?: number;
   yasMax?: number;
-  kaynak: Kaynak;
+  labSartlari?: LabSarti[];
+  /** Otomatik doğrulanamayan şartlar; eczacıya kontrol listesi olarak gösterilir. */
+  elleKontrol?: string[];
+  kaynak: Kaynak & { metin?: string };
   gecerlilik: Gecerlilik;
-  ornek?: boolean;
+  durum: KuralDurumu;
+  girenRol?: string;
+  onaylayanRol?: string;
+  not?: string;
 }
 
 export interface YasKural {
@@ -89,8 +118,12 @@ export interface HamVaka {
   dogumTarihi?: string;
   cinsiyet?: "K" | "E";
   kiloKg?: number;
+  /** Reçeteyi yazan hekimin branşı (rapor branşından ayrı). */
+  receteHekimBrans?: string;
+  lab?: Record<string, number>;
   ilaclar: HamIlac[];
   rapor?: {
+    turu?: "uzman" | "heyet";
     icd10: string[];
     hekimBrans?: string;
     baslangic?: string;
@@ -120,8 +153,11 @@ export interface Vaka {
   yas: { yil: number; ay?: number } | null;
   cinsiyet?: "K" | "E";
   kiloKg?: number;
+  receteHekimBrans?: string;
+  lab: Record<string, number>;
   ilaclar: VakaIlac[];
   rapor?: {
+    turu?: "uzman" | "heyet";
     icd10: string[];
     hekimBrans?: string;
     baslangic?: string;
@@ -139,7 +175,9 @@ export interface Bulgu {
   ilgiliIlaclar: string[];
   mesaj: string;
   gerekce: string;
-  kaynak: Kaynak & { gecerlilik: string };
+  kaynak: Kaynak & { gecerlilik: string; metin?: string };
   oneri?: string;
-  ornek?: boolean;
+  /** "kontrol": otomatik doğrulanamayan şart, eczacının işaretleyeceği kontrol listesi maddesi. */
+  tur?: "uyari" | "kontrol";
+  kuralDurumu?: KuralDurumu;
 }

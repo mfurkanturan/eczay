@@ -24,7 +24,7 @@ export function yasKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
         gerekce: k.mesaj,
         kaynak: kaynakYaz(k.kaynak, k.gecerlilik),
         ...(k.oneri ? { oneri: k.oneri } : {}),
-        ...(k.ornek ? { ornek: true } : {}),
+        ...(k.ornek ? { kuralDurumu: "ornek" as const } : {}),
       });
     }
   }

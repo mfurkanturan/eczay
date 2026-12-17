@@ -10,7 +10,7 @@ export const bilgiTabani: BilgiTabani = {
   surum: meta.surum,
   urunler,
   etkilesimler: etkilesimler as BilgiTabani["etkilesimler"],
-  sutKurallari,
+  sutKurallari: sutKurallari as BilgiTabani["sutKurallari"],
   yasKurallari: yasKurallari as BilgiTabani["yasKurallari"],
 };
 

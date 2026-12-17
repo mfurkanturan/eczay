@@ -32,7 +32,7 @@ export function etkilesimKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
           gerekce: k.mekanizma,
           kaynak: kaynakYaz(k.kaynak, k.gecerlilik),
           oneri: k.oneri,
-          ...(k.ornek ? { ornek: true } : {}),
+          ...(k.ornek ? { kuralDurumu: "ornek" as const } : {}),
         });
       }
     }
