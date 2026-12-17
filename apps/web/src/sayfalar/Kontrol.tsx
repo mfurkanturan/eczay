@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import {
   degerlendir, ESLEME_ESIGI, LAB_PARAMETRELERI, urunBul, vakaOlustur, yapistirAyristir, type Bulgu,
 } from "@eczay/engine";
@@ -6,7 +6,8 @@ import { bilgiTabani } from "../../../../kb";
 import { bosForm, bosSatir, doluSatirlar, formdanHamVaka, type Form, type RaporTuru, type Satir } from "../form";
 import { ornekler } from "../ornekler";
 import { Alinti, DurumRozeti } from "../ortak";
-import { Acilir, Sayfalama, Sekmeler, Alan, Dugme, Girdi, Grup, Liste, alanSinifi, cn } from "../ui/bilesenler";
+import { ListeCubugu } from "./ListeCubugu";
+import { Acilir, Alan, Dugme, Girdi, Grup, Liste, Rozet, Sayfalama, Sekmeler, alanSinifi, cn, type RozetTuru } from "../ui/bilesenler";
 
 // Bu ekranda hasta kimliği alanı YOKTUR (P1). Veri hiçbir yere gönderilmez; her şey tarayıcıda çalışır.
 
@@ -15,21 +16,23 @@ type Seviye = Bulgu["seviye"];
 const SAYFA_BOYU = 5;
 
 const bugun = () => new Date().toISOString().slice(0, 10);
+const trTarih = (iso: string) => iso.split("-").reverse().join(".");
 
-const SEVIYE: Record<Seviye, { etiket: string; rozet: string; serit: string }> = {
-  engelleyici: { etiket: "Verme", rozet: "bg-engel text-white", serit: "border-l-engel" },
-  dikkat: { etiket: "Dikkat", rozet: "bg-dikkat-zemin text-dikkat", serit: "border-l-dikkat" },
-  bilgi: { etiket: "Bilgi", rozet: "bg-bilgi-zemin text-bilgi", serit: "border-l-bilgi" },
+/** Her ekranda aynı üç durum adı ve rengi. */
+const SEVIYE: Record<Seviye, { etiket: string; rozet: RozetTuru }> = {
+  engelleyici: { etiket: "Engel", rozet: "engel" },
+  dikkat: { etiket: "Dikkat", rozet: "kontrol" },
+  bilgi: { etiket: "Bilgi", rozet: "bilgi" },
 };
 
 type Cevap = "evet" | "hayir" | "yok";
 const CEVAPLAR: ReadonlyArray<readonly [Cevap, string, string]> = [
   ["evet", "Evet", "!border-tamam !bg-tamam text-white"],
   ["hayir", "Hayır", "!border-engel !bg-engel text-white"],
-  ["yok", "Bu hastada yok", "!border-marka !bg-marka text-white"],
+  ["yok", "Uygulanmaz", "!border-ikincil !bg-ikincil text-white"],
 ];
 
-const RAPOR_TURLERI = [["uzman", "Tek doktor raporu"], ["heyet", "Heyet raporu (birkaç doktor)"]] as const;
+const RAPOR_SECENEKLERI = [["", "Rapor yok"], ["uzman", "Uzman hekim raporu"], ["heyet", "Sağlık kurulu raporu"]] as const;
 
 const LAB_BIRIM: Record<string, string> = {
   LDL: "mg/dL", HbA1c: "%", eGFR: "mL/dk/1,73m²", kreatinin: "mg/dL", ALT: "U/L", AST: "U/L",
@@ -64,20 +67,20 @@ interface Karar {
 function kararVer(sayac: Record<Seviye, number>, bekleyen: number, eslesmeyen: number, hayir: number): Karar {
   const sorun = sayac.engelleyici + hayir;
   if (sorun > 0)
-    return { tur: "engel", baslik: `Bu hâliyle verme: ${sorun} sorun var`, alt: hayir ? "“Hayır” dediğin şartlar ve kırmızı maddeler çözülmeli." : "Aşağıdaki kırmızı maddelere bak." };
+    return { tur: "engel", baslik: "Bu hâliyle vermeyin", alt: `${sorun} engel var.${hayir ? " “Hayır” cevabı verilen şartlar da engel sayılır." : ""} Engeli çözmeden ilacı vermeyin.` };
   if (eslesmeyen > 0)
-    return { tur: "dikkat", baslik: `${eslesmeyen} ilacı tanıyamadım`, alt: "İlacı listeden seç ya da adını düzelt. O ilaca hiç bakılmadı." };
+    return { tur: "dikkat", baslik: `${eslesmeyen} ilaç tanınmadı`, alt: "İlacı listeden seçin ya da adını düzeltin. Tanınmayan ilaca hiç bakılmadı." };
   if (bekleyen > 0)
-    return { tur: "dikkat", baslik: `Sıra sende: ${bekleyen} soru kaldı`, alt: "Rapora bakıp aşağıdaki soruları cevapla." };
+    return { tur: "dikkat", baslik: "Kontrol tamamlanmadı", alt: `${bekleyen} soruyu cevaplamanız gerekiyor.` };
   if (sayac.dikkat > 0)
-    return { tur: "dikkat", baslik: "Vermeden önce bak", alt: `${sayac.dikkat} dikkat uyarısı var.` };
-  return { tur: "temiz", baslik: "Bildiğim kurallarda sorun çıkmadı", alt: "Bu “her şey tamam” demek değil; yalnız kayıtlı kurallara bakılır." };
+    return { tur: "dikkat", baslik: "Vermeden önce bakın", alt: `${sayac.dikkat} dikkat uyarısı var.` };
+  return { tur: "temiz", baslik: "Program engel bulmadı", alt: "Yalnız kayıtlı kurallara bakıldı. Son karar sizindir; program “sorun yok” demez." };
 }
 
-const KARAR_STIL: Record<Karar["tur"], { kutu: string; simge: string }> = {
-  engel: { kutu: "bg-engel text-white", simge: "✕" },
-  dikkat: { kutu: "bg-[#ffd45c] text-yazi", simge: "!" },
-  temiz: { kutu: "bg-tamam text-white", simge: "✓" },
+const KARAR_RENK: Record<Karar["tur"], { serit: string; yazi: string }> = {
+  engel: { serit: "border-t-engel", yazi: "text-engel" },
+  dikkat: { serit: "border-t-dikkat", yazi: "text-dikkat" },
+  temiz: { serit: "border-t-tamam", yazi: "text-tamam" },
 };
 
 export function Kontrol() {
@@ -89,6 +92,7 @@ export function Kontrol() {
   const [yapistirNotu, setYapistirNotu] = useState("");
   const [cevaplar, setCevaplar] = useState<Record<string, Cevap>>({});
   const [kopyaNotu, setKopyaNotu] = useState("");
+  const raporPenceresi = useRef<HTMLDialogElement>(null);
 
   const { tarih, yas, receteBrans, satirlar, raporVar, raporTuru, icd, brans, raporBas, raporBit, lab } = form;
   const degistir = (deg: Partial<Form>) => {
@@ -118,7 +122,7 @@ export function Kontrol() {
   const eslesmeyen = bulgular.filter((b) => b.kuralId === "SIS/belirsiz" || b.kuralId === "SIS/taninmadi").length;
   const karar = kararVer(sayac, kontroller.length - tamamlanan, eslesmeyen, hayir);
 
-  // Liste kısalırsa son sayfada kal. Bulgular ağırdan hafife sıralıdır: kırmızılar ilk sayfadadır.
+  // Liste kısalırsa son sayfada kal. Bulgular ağırdan hafife sıralıdır: engeller ilk sayfadadır.
   const sayfala = (adet: number, istenen: number) => {
     const sayisi = Math.max(1, Math.ceil(adet / SAYFA_BOYU));
     const no = Math.min(istenen, sayisi - 1);
@@ -163,11 +167,11 @@ export function Kontrol() {
   /** Düz metin özet. Formda kimlik alanı olmadığı için özette de kimlik bilgisi yoktur. */
   const ozetMetni = () =>
     [
-      `eczay reçete kontrolü (DEMO) — reçete tarihi ${tarih.split("-").reverse().join(".")}`,
-      `Sonuç: ${karar.baslik}`,
+      `eczay reçete kontrolü (deneme) — reçete tarihi ${trTarih(tarih)}`,
+      `Sonuç: ${karar.baslik}. ${karar.alt}`,
       "",
       ...uyarilar.map((b) => `[${SEVIYE[b.seviye].etiket}] ${b.ilgiliIlaclar.join(" + ") || "Genel"}: ${mesajGovdesi(b)} (${b.kaynak.referans})`),
-      ...(kontroller.length ? ["", "Rapor soruları:"] : []),
+      ...(kontroller.length ? ["", "Kontrol soruları:"] : []),
       ...kontroller.map((b) => `[${CEVAPLAR.find(([c]) => c === cevaplar[kontrolAnahtari(b)])?.[1] ?? "cevaplanmadı"}] ${b.ilgiliIlaclar.join(", ")}: ${mesajGovdesi(b)}`),
       "",
       `Bilgi tabanı: ${bilgiTabani.surum}. Kurallar taslak veya örnektir; mesleki değerlendirmenin yerine geçmez.`,
@@ -183,6 +187,11 @@ export function Kontrol() {
   };
 
   const ilacAdlari = dolu.map((s) => s.sorgu || bilgiTabani.urunler.find((u) => u.id === s.urunId)?.ad).join(", ");
+  const doluLab = LAB_PARAMETRELERI.filter((p) => lab[p]?.trim());
+  const raporOzeti = raporVar
+    ? [RAPOR_SECENEKLERI.find(([v]) => v === (raporTuru ?? ""))?.[1] ?? "Rapor var", brans, icd, raporBas && raporBit ? `${trTarih(raporBas)} – ${trTarih(raporBit)}` : ""].filter(Boolean).join(" · ")
+    : "Rapor yok";
+  const engeller = uyarilar.filter((b) => b.seviye === "engelleyici");
 
   return (
     <div>
@@ -191,10 +200,10 @@ export function Kontrol() {
         <button
           type="button"
           onClick={() => document.getElementById("sonuc")?.scrollIntoView({ behavior: "smooth" })}
-          className={cn("sticky top-0 z-40 mt-2 flex w-full items-center gap-2 px-3 py-2 text-left font-bold lg:hidden print:hidden", KARAR_STIL[karar.tur].kutu)}
+          className={cn("sticky top-0 z-40 flex w-full items-center gap-2 border-b border-t-4 border-acik-kenar bg-panel px-4 py-2.5 text-left lg:hidden print:hidden", KARAR_RENK[karar.tur].serit)}
         >
-          <span className="mr-auto">{karar.baslik}</span>
-          <span className="tiklanir px-2.5 py-1 text-yazi">Sonuca git ↓</span>
+          <strong className={cn("mr-auto text-base", KARAR_RENK[karar.tur].yazi)}>{karar.baslik}</strong>
+          <span className="tiklanir px-3 py-1.5">Sonuca git ↓</span>
         </button>
       )}
 
@@ -204,36 +213,39 @@ export function Kontrol() {
         ))}
       </datalist>
 
-      <main className="grid items-start gap-3 p-3 lg:grid-cols-[minmax(0,33rem)_minmax(0,1fr)] print:block">
-        <div className="min-w-0 space-y-3 print:hidden">
-          <Grup no={1} baslik="Hasta kim?">
-            <div className="grid gap-2 sm:grid-cols-[9.5rem_4.5rem_1fr]">
-              <Alan id="tarih" etiket="Reçetenin tarihi">
+      <main className="grid items-start gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] print:block">
+        <div className="flex min-w-0 flex-col gap-4 print:hidden">
+          <div>
+            <h1 className="text-[22px] font-bold leading-tight">Reçete kontrolü</h1>
+            <p className="pt-1 text-soluk">Bilgileri girdikçe sonuç kendiliğinden hesaplanır. Hasta adı ve kimlik numarası istenmez.</p>
+          </div>
+
+          <Grup no={1} baslik="Hasta">
+            <div className="grid gap-3.5 sm:grid-cols-[10rem_5rem_1fr]">
+              <Alan id="tarih" etiket="Reçete tarihi">
                 <Girdi id="tarih" type="date" value={tarih} onChange={(e) => degistir({ tarih: e.target.value })} />
               </Alan>
-              <Alan id="yas" etiket="Kaç yaşında?">
+              <Alan id="yas" etiket="Yaş">
                 <Girdi id="yas" type="number" min={0} max={120} inputMode="numeric" value={yas} onChange={(e) => degistir({ yas: e.target.value })} />
               </Alan>
-              <Alan id="rbrans" etiket="İlacı hangi doktor yazdı?">
-                <Girdi id="rbrans" list="branslar" value={receteBrans} onChange={(e) => degistir({ receteBrans: e.target.value })} />
+              <Alan id="rbrans" etiket="Reçeteyi yazan doktorun branşı">
+                <Girdi id="rbrans" list="branslar" placeholder="Örn. İç Hastalıkları" value={receteBrans} onChange={(e) => degistir({ receteBrans: e.target.value })} />
+              </Alan>
+              <Alan id="alerji" etiket="Alerjisi olduğu ilaç" className="sm:col-span-3">
+                <Girdi id="alerji" value={form.alerji} placeholder="Yoksa boş bırakın. Örn. penisilin, aspirin" onChange={(e) => degistir({ alerji: e.target.value })} />
               </Alan>
             </div>
-            <div className="pt-2">
-              <Alan id="alerji" etiket="Dokunan (alerji yapan) ilaç var mı?">
-                <Girdi id="alerji" value={form.alerji} placeholder="ör. penisilin, aspirin" onChange={(e) => degistir({ alerji: e.target.value })} />
-              </Alan>
-            </div>
-            <fieldset className="flex flex-wrap items-center gap-2 pt-3">
+            <fieldset className="flex flex-wrap items-center gap-2 pt-3.5">
               <legend className="sr-only">Hastanın durumu</legend>
               {([["gebelik", "Gebe"], ["emzirme", "Emziriyor"], ["karaciger", "Karaciğer yetmezliği"]] as const).map(([alan, ad]) => (
-                <label key={alan} className={cn("tiklanir flex min-h-10 items-center gap-2 px-3", form[alan] && "!border-vurgu !bg-secili")}>
+                <label key={alan} className={cn("tiklanir flex min-h-9 items-center gap-2 px-3", form[alan] && "!border-vurgu !bg-secili")}>
                   <input type="checkbox" className="size-4" checked={form[alan]} onChange={(e) => degistir({ [alan]: e.target.checked })} />
                   {ad}
                 </label>
               ))}
               {form.gebelik && (
-                <Liste aria-label="Trimester" className="!w-auto" value={form.trimester} onChange={(e) => degistir({ trimester: e.target.value })}>
-                  <option value="">Trimester?</option>
+                <Liste aria-label="Gebelik dönemi" className="!w-auto" value={form.trimester} onChange={(e) => degistir({ trimester: e.target.value })}>
+                  <option value="">Kaçıncı trimester?</option>
                   <option value="1">1. trimester</option>
                   <option value="2">2. trimester</option>
                   <option value="3">3. trimester</option>
@@ -242,19 +254,19 @@ export function Kontrol() {
             </fieldset>
           </Grup>
 
-          <Grup no={2} baslik={`Hangi ilaçlar yazılmış? (${dolu.length})`}>
-            <Sekmeler etiket="İlaç giriş yöntemi" secenekler={[["elle", "Elle yaz"], ["yapistir", "Kopyala yapıştır"]]} secili={girisSekmesi} sec={setGirisSekmesi} />
-            <div className="pt-2">
-              {yapistirNotu && <p className="mb-1" role="status">{yapistirNotu}</p>}
+          <Grup no={2} baslik={`İlaçlar (${dolu.length})`}>
+            <Sekmeler etiket="İlaç giriş yöntemi" secenekler={[["elle", "Tek tek yaz"], ["yapistir", "Listeden yapıştır"]]} secili={girisSekmesi} sec={setGirisSekmesi} />
+            <div className="pt-3">
+              {yapistirNotu && <p className="mb-2" role="status">{yapistirNotu}</p>}
               {girisSekmesi === "yapistir" ? (
                 <div className="space-y-2">
-                  <Alan id="yapistir" etiket="Reçete ekranından kopyaladığını buraya yapıştır (isim ve kimlik satırları silinir)">
+                  <Alan id="yapistir" etiket="Reçete ekranından kopyaladığınız metni yapıştırın" ipucu="Ad ve kimlik içerebilecek satırlar otomatik silinir.">
                     <textarea
                       id="yapistir"
                       rows={5}
                       value={yapistirMetni}
                       onChange={(e) => setYapistirMetni(e.target.value)}
-                      className={cn(alanSinifi, "p-1.5 font-mono")}
+                      className={cn(alanSinifi, "py-2 font-mono")}
                     />
                   </Alan>
                   <Dugme birincil onClick={yapistir} disabled={!yapistirMetni.trim()}>İlaçları ekle</Dugme>
@@ -262,12 +274,12 @@ export function Kontrol() {
               ) : (
                 <>
                   <div
-                    className={cn("hidden gap-1 sm:grid", raporVar ? "sm:grid-cols-[1fr_4rem_3.5rem_5rem_2rem]" : "sm:grid-cols-[1fr_4rem_3.5rem_2rem]")}
+                    className={cn("hidden gap-2 pb-1 text-xs font-semibold text-soluk sm:grid", raporVar ? "sm:grid-cols-[1fr_4.5rem_3.5rem_5rem_2.25rem]" : "sm:grid-cols-[1fr_4.5rem_3.5rem_2.25rem]")}
                     aria-hidden
                   >
-                    <span>İlacın adı ya da barkodu</span><span>Günde</span><span>Kutu</span>{raporVar && <span>Raporda mg</span>}<span />
+                    <span>İlaç adı ya da barkod</span><span>Günde</span><span>Kutu</span>{raporVar && <span>Raporda mg</span>}<span />
                   </div>
-                  <ul className="space-y-2 sm:space-y-1">
+                  <ul className="space-y-3 sm:space-y-2">
                     {satirlar.map((s, i) => (
                       <IlacSatiri
                         key={i}
@@ -279,164 +291,248 @@ export function Kontrol() {
                       />
                     ))}
                   </ul>
-                  <Dugme className="mt-2" onClick={() => degistir({ satirlar: [...satirlar, bosSatir()] })}>+ Bir ilaç daha</Dugme>
+                  <Dugme className="mt-3" onClick={() => degistir({ satirlar: [...satirlar, bosSatir()] })}>+ İlaç ekle</Dugme>
                 </>
               )}
             </div>
           </Grup>
 
-          <Grup no={3} baslik="Raporu var mı?">
-            <label className="flex min-h-7 items-center gap-2">
-              <input type="checkbox" className="size-4" checked={raporVar} onChange={(e) => degistir({ raporVar: e.target.checked })} />
-              Evet, raporu var
-            </label>
-            {raporVar && (
-              <div className="mt-1 grid gap-2 sm:grid-cols-2">
-                <Alan id="rtur" etiket="Nasıl bir rapor?">
-                  <Liste id="rtur" value={raporTuru ?? ""} onChange={(e) => degistir({ raporTuru: (e.target.value || undefined) as RaporTuru | undefined })}>
-                    <option value="">Seç…</option>
-                    {RAPOR_TURLERI.map(([v, ad]) => (
-                      <option key={v} value={v}>{ad}</option>
-                    ))}
-                  </Liste>
-                </Alan>
-                <Alan id="rdbrans" etiket="Raporu hangi doktor yazdı?">
-                  <Girdi id="rdbrans" list="branslar" value={brans} onChange={(e) => degistir({ brans: e.target.value })} />
-                </Alan>
-                <Alan id="icd" etiket="Rapordaki hastalık kodu (ör. E11)" className="sm:col-span-2">
-                  <Girdi id="icd" value={icd} onChange={(e) => degistir({ icd: e.target.value })} />
-                </Alan>
-                <Alan id="rbas" etiket="Rapor ne zaman başladı?">
-                  <Girdi id="rbas" type="date" value={raporBas} onChange={(e) => degistir({ raporBas: e.target.value })} />
-                </Alan>
-                <Alan id="rbit" etiket="Ne zaman bitiyor?">
-                  <Girdi id="rbit" type="date" value={raporBit} onChange={(e) => degistir({ raporBit: e.target.value })} />
-                </Alan>
-              </div>
-            )}
+          <Grup no={3} baslik="Rapor ve tahlil" sag="Raporlu ilaçlarda gerekir">
+            <dl className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 gap-y-1">
+              <dt className="text-soluk">Rapor</dt>
+              <dd className="font-medium">{raporOzeti}</dd>
+              <dt className="text-soluk">Tahlil</dt>
+              <dd className="font-medium">{doluLab.length ? doluLab.map((p) => `${p} ${lab[p]}`).join(" · ") : "Girilmedi"}</dd>
+            </dl>
+            <Dugme className="mt-3" onClick={() => raporPenceresi.current?.showModal()}>
+              {raporVar || doluLab.length ? "Rapor / tahlil bilgisini düzenle" : "Rapor / tahlil ekle"}
+            </Dugme>
           </Grup>
 
-          <Grup no={4} baslik="Tahlil sonucu (biliyorsan)">
-            <Acilir baslik="Tahlil sayısı yaz">
-              <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-3">
+          {ilacVar && <ListeCubugu />}
+        </div>
+
+        <div id="sonuc" className="flex min-w-0 scroll-mt-14 flex-col gap-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto print:max-h-none">
+          {!ilacVar ? (
+            <>
+              <section className="cerceve flex flex-col gap-2.5 bg-panel p-4">
+                <h2 className="text-[15px] font-semibold">Program neye bakar?</h2>
+                <ul className="flex list-disc flex-col gap-1 pl-5 text-ikincil">
+                  <li>SUT rapor şartları</li>
+                  <li>Birlikte verilmeyen ilaçlar</li>
+                  <li>Yaş, böbrek, karaciğer, gebelik</li>
+                  <li>Alerji ve aynı etken maddenin tekrarı</li>
+                </ul>
+                <p className="text-[13px] text-soluk">Reçeteden okuyamadığı koşulları size soru olarak sorar. Sonuç, ilaç girildiğinde burada görünür.</p>
+              </section>
+              <ListeCubugu />
+              <Grup baslik="Örnek reçeteyle deneyin" govde="">
+                <ul>
+                  {ornekler(bugun()).map((o) => (
+                    <li key={o.id} className="border-b border-[#f2f4f7] last:border-0">
+                      <button type="button" onClick={() => ornekYukle(o.form)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-yuz">
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-medium">{o.baslik}</span>
+                          <span className="block text-[13px] text-soluk">{o.aciklama}</span>
+                        </span>
+                        <span aria-hidden className="text-soluk">→</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </Grup>
+            </>
+          ) : (
+            <>
+              <section role="status" aria-label="Kontrol sonucu" className={cn("cerceve border-t-4 bg-panel p-5", KARAR_RENK[karar.tur].serit)}>
+                <div className="flex flex-wrap items-start gap-4">
+                  <div className="min-w-0 flex-[1_1_18rem]">
+                    <div className="ust-etiket">Sonuç</div>
+                    <h2 className={cn("pt-1 text-2xl font-bold leading-tight", KARAR_RENK[karar.tur].yazi)}>{karar.baslik}</h2>
+                    <p className="pt-1 text-soluk">{karar.alt}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2 print:hidden">
+                    <Dugme onClick={() => window.print()}>Yazdır</Dugme>
+                    <Dugme onClick={kopyala}>Kopyala</Dugme>
+                    <Dugme birincil onClick={() => { temizle(); window.scrollTo(0, 0); }}>Yeni reçete</Dugme>
+                  </div>
+                </div>
+                {kopyaNotu && <p role="status" className="pt-2 print:hidden">{kopyaNotu}</p>}
+                <p className="hidden pt-2 print:block">Reçete tarihi: {trTarih(tarih)} · İlaçlar: {ilacAdlari}</p>
+                <dl className="grid grid-cols-3 gap-2 pt-4">
+                  <Sayac ad="Engel" deger={sayac.engelleyici + hayir} sinif="bg-engel-zemin text-engel" />
+                  <Sayac ad="Açık soru" deger={kontroller.length - tamamlanan} sinif="bg-dikkat-zemin text-dikkat" />
+                  <Sayac ad="Cevaplanan" deger={`${tamamlanan} / ${kontroller.length}`} sinif="bg-bilgi-zemin text-bilgi" />
+                </dl>
+              </section>
+
+              {uyarilar.length > 0 && (
+                <Grup
+                  baslik={engeller.length ? "Önce bunları çözün" : "Vermeden önce bakın"}
+                  rozet={<Rozet tur={engeller.length ? "engel" : "kontrol"}>{engeller.length ? "Engel" : "Dikkat"}</Rozet>}
+                  sag={`${uyarilar.length} bulgu`}
+                  govde=""
+                >
+                  <ul aria-live="polite">
+                    {uyarilar.map((b, i) => (
+                      <li key={`${b.kuralId}-${b.ilgiliIlaclar.join("+")}-${i}`} className={cn("border-b border-acik-kenar px-4 py-4 last:border-0", !bulguS.icinde(i) && "hidden print:block")}>
+                        <p className="flex flex-wrap items-center gap-2 pb-2.5">
+                          <Rozet tur={SEVIYE[b.seviye].rozet}>{SEVIYE[b.seviye].etiket}</Rozet>
+                          <b>{b.ilgiliIlaclar.join(" + ") || "Genel"}</b>
+                          <DurumRozeti durum={b.kuralDurumu} />
+                        </p>
+                        <dl className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
+                          <dt className="text-soluk">Sorun</dt>
+                          <dd className="font-semibold">{mesajGovdesi(b)}</dd>
+                          {b.gerekce && b.gerekce.trim() !== mesajGovdesi(b).trim() && b.gerekce.trim() !== b.mesaj.trim() && (<><dt className="text-soluk">Neden</dt><dd>{b.gerekce}</dd></>)}
+                          {b.oneri && (<><dt className="text-soluk">Ne yapmalı</dt><dd>{b.oneri}</dd></>)}
+                          <dt className="text-soluk">Kaynak</dt>
+                          <dd className="break-words text-soluk">
+                            {b.kaynak.ad} — {b.kaynak.referans} · {b.kuralId}
+                            {b.kaynak.metin && (
+                              <span className="block print:hidden">
+                                <Acilir baslik="Kaynak metnini göster"><Alinti metin={b.kaynak.metin} /></Acilir>
+                              </span>
+                            )}
+                          </dd>
+                        </dl>
+                      </li>
+                    ))}
+                  </ul>
+                  <Sayfalama no={bulguS.no} sayisi={bulguS.sayisi} git={setBulguSayfasi} />
+                </Grup>
+              )}
+
+              {kontroller.length > 0 && (
+                <Grup
+                  baslik="Sizin kontrol etmeniz gerekenler"
+                  rozet={<Rozet tur="kontrol">Kontrol</Rozet>}
+                  sag="Program bunları reçeteden okuyamaz."
+                  govde=""
+                >
+                  {kontrolGruplari.map((ilac) => {
+                    const gruptakiler = kontroller.filter((b) => b.ilgiliIlaclar.join(", ") === ilac);
+                    return (
+                      <div key={ilac} className={cn("border-b border-acik-kenar", !gruptakiler.some((b) => soruS.icinde(siraliSorular.indexOf(b))) && "hidden print:block")}>
+                        <h3 className="bg-yuz px-4 py-2.5 text-[13px] font-semibold">{ilac}</h3>
+                        <ol>
+                          {gruptakiler.map((b) => {
+                            const anahtar = kontrolAnahtari(b);
+                            const cevap = cevaplar[anahtar];
+                            const sira = siraliSorular.indexOf(b) + 1;
+                            return (
+                              <li key={anahtar} className={cn("flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-[#f2f4f7] px-4 py-3", cevap === "hayir" && "bg-engel-zemin", !soruS.icinde(sira - 1) && "hidden print:flex")}>
+                                <span aria-hidden className="grid size-[22px] shrink-0 place-items-center rounded-full bg-bilgi-zemin text-xs font-semibold text-ikincil">{sira}</span>
+                                <p className="min-w-0 flex-[1_1_16rem]">{mesajGovdesi(b)}</p>
+                                <div role="group" aria-label={`${sira}. sorunun cevabı`} className="flex gap-1.5 print:hidden">
+                                  {CEVAPLAR.map(([deger, ad, secili]) => (
+                                    <button
+                                      key={deger}
+                                      type="button"
+                                      aria-pressed={cevap === deger}
+                                      onClick={() => setCevaplar((c) => ({ ...c, [anahtar]: deger }))}
+                                      className={cn("tiklanir min-h-9 min-w-16 px-3 text-[13px] font-semibold", cevap === deger && secili)}
+                                    >
+                                      {ad}
+                                    </button>
+                                  ))}
+                                </div>
+                                <p className="hidden print:block">Cevap: {CEVAPLAR.find(([c]) => c === cevap)?.[1] ?? "cevaplanmadı"}</p>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                      </div>
+                    );
+                  })}
+                  <Sayfalama no={soruS.no} sayisi={soruS.sayisi} git={setSoruSayfasi} />
+                  <p className="px-4 py-3 text-[13px] text-soluk">
+                    “Hayır” cevabı engel sayılır. “Uygulanmaz” bu hastada o koşulun söz konusu olmadığı anlamına gelir. Sorular taslaktır; henüz bir eczacı onaylamadı.
+                  </p>
+                </Grup>
+              )}
+            </>
+          )}
+        </div>
+      </main>
+
+      <dialog
+        ref={raporPenceresi}
+        aria-labelledby="rapor-baslik"
+        className="fixed inset-y-0 right-0 left-auto m-0 h-full max-h-full w-full max-w-[520px] bg-panel p-0 text-yazi shadow-[-8px_0_24px_rgba(17,24,39,.12)] backdrop:bg-[rgba(17,24,39,.35)]"
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex items-start gap-3 border-b border-acik-kenar px-6 py-4">
+            <div className="flex-1">
+              <h2 id="rapor-baslik" className="text-lg font-bold">Rapor ve tahlil</h2>
+              <p className="text-[13px] text-soluk">Bilmediğiniz alanı boş bırakın; program o şartı size soru olarak sorar.</p>
+            </div>
+            <button type="button" aria-label="Kapat" onClick={() => raporPenceresi.current?.close()} className="grid size-9 place-items-center rounded-md text-xl text-soluk hover:bg-dugme-ustu">×</button>
+          </div>
+          <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-5">
+            <fieldset className="flex flex-col gap-3.5">
+              <legend className="ust-etiket pb-2.5">Rapor</legend>
+              <div role="radiogroup" aria-label="Rapor türü" className="flex flex-wrap gap-2">
+                {RAPOR_SECENEKLERI.map(([v, ad]) => {
+                  const secili = v === "" ? !raporVar : raporVar && raporTuru === v;
+                  return (
+                    <label key={v} className={cn("tiklanir flex min-h-9 items-center gap-2 px-3", secili && "!border-vurgu !bg-secili")}>
+                      <input
+                        type="radio"
+                        name="rapor-turu"
+                        checked={secili}
+                        onChange={() => degistir(v === "" ? { raporVar: false, raporTuru: undefined } : { raporVar: true, raporTuru: v as RaporTuru })}
+                      />
+                      {ad}
+                    </label>
+                  );
+                })}
+              </div>
+              {raporVar && (
+                <>
+                  <Alan id="rdbrans" etiket="Raporu düzenleyen branş">
+                    <Girdi id="rdbrans" list="branslar" value={brans} onChange={(e) => degistir({ brans: e.target.value })} />
+                  </Alan>
+                  <Alan id="icd" etiket="Tanı kodu (ICD-10)" ipucu="Örn. E11. Birden çok kodu virgülle ayırın.">
+                    <Girdi id="icd" value={icd} onChange={(e) => degistir({ icd: e.target.value })} />
+                  </Alan>
+                  <div className="grid grid-cols-2 gap-3.5">
+                    <Alan id="rbas" etiket="Başlangıç tarihi">
+                      <Girdi id="rbas" type="date" value={raporBas} onChange={(e) => degistir({ raporBas: e.target.value })} />
+                    </Alan>
+                    <Alan id="rbit" etiket="Bitiş tarihi">
+                      <Girdi id="rbit" type="date" value={raporBit} onChange={(e) => degistir({ raporBit: e.target.value })} />
+                    </Alan>
+                  </div>
+                  <p className="text-[13px] text-soluk">Raporda yazan günlük dozu, ilaç listesindeki “Raporda mg” sütununa girin.</p>
+                </>
+              )}
+            </fieldset>
+            <fieldset className="flex flex-col gap-3.5">
+              <legend className="ust-etiket pb-2.5">Tahlil sonuçları</legend>
+              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3">
                 {LAB_PARAMETRELERI.map((p) => (
                   <Alan key={p} id={`lab-${p}`} etiket={`${p} (${LAB_BIRIM[p] ?? ""})`}>
                     <Girdi id={`lab-${p}`} inputMode="decimal" value={lab[p] ?? ""} onChange={(e) => degistir({ lab: { ...lab, [p]: e.target.value } })} />
                   </Alan>
                 ))}
               </div>
-            </Acilir>
-          </Grup>
+            </fieldset>
+          </div>
+          <div className="flex justify-end gap-2 border-t border-acik-kenar px-6 py-3.5">
+            <Dugme birincil onClick={() => raporPenceresi.current?.close()}>Tamam</Dugme>
+          </div>
         </div>
+      </dialog>
+    </div>
+  );
+}
 
-        <div id="sonuc" className="min-w-0 scroll-mt-12 space-y-3 lg:sticky lg:top-3 lg:max-h-[calc(100vh-1.5rem)] lg:overflow-y-auto print:max-h-none">
-          {!ilacVar ? (
-            <section className="cerceve bg-panel p-5">
-              <h2 className="text-xl font-semibold">Sonuç burada çıkacak</h2>
-              <p className="pt-1 text-soluk">Soldaki kutulara reçeteyi yaz. İlk kez mi? Hazır bir reçeteye bas, gör:</p>
-              <ul className="grid gap-2 pt-3 sm:grid-cols-2">
-                {ornekler(bugun()).map((o) => (
-                  <li key={o.id}>
-                    <button type="button" onClick={() => ornekYukle(o.form)} className="tiklanir h-full w-full p-3 text-left">
-                      <span className="block font-semibold">{o.baslik}</span>
-                      <span className="block text-sm font-normal text-soluk">{o.aciklama}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <Sayfalama no={bulguS.no} sayisi={bulguS.sayisi} git={setBulguSayfasi} />
-            </section>
-          ) : (
-            <div className="space-y-3">
-            <section aria-label="Kontrol sonucu" className="space-y-3">
-              <div role="status" className={cn("flex items-center gap-4 rounded-xl px-5 py-4", KARAR_STIL[karar.tur].kutu)}>
-                <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full border-[3px] border-current text-3xl font-bold">
-                  {KARAR_STIL[karar.tur].simge}
-                </span>
-                <div>
-                  <strong className="block text-2xl leading-tight">{karar.baslik}</strong>
-                  <span>{karar.alt}</span>
-                </div>
-              </div>
-              <p className="hidden print:block">Reçete tarihi: {tarih.split("-").reverse().join(".")} · İlaçlar: {ilacAdlari}</p>
-              <p className="flex flex-wrap gap-2 text-sm font-medium">
-                {(Object.keys(SEVIYE) as Seviye[]).filter((k) => sayac[k]).map((k) => (
-                  <span key={k} className={cn("rounded-full px-3 py-0.5", SEVIYE[k].rozet)}>{SEVIYE[k].etiket} {sayac[k]}</span>
-                ))}
-                {kontroller.length > 0 && <span className="rounded-full bg-panel px-3 py-0.5">Cevaplanan soru {tamamlanan}/{kontroller.length}</span>}
-              </p>
-
-              {uyarilar.length > 0 && <h2 className="pt-1 text-base font-semibold">Bilgisayarın bulduğu</h2>}
-              <ul className="space-y-2" aria-live="polite">
-                {uyarilar.map((b, i) => (
-                  <li key={`${b.kuralId}-${b.ilgiliIlaclar.join("+")}-${i}`} className={cn("cerceve border-l-[6px] bg-panel p-4", SEVIYE[b.seviye].serit, !bulguS.icinde(i) && "hidden print:block")}>
-                    <p className="flex flex-wrap items-center gap-2">
-                      <span className={cn("rounded px-2 text-xs font-bold uppercase", SEVIYE[b.seviye].rozet)}>{SEVIYE[b.seviye].etiket}</span>
-                      <b>{b.ilgiliIlaclar.join(" + ") || "Genel"}</b>
-                      <DurumRozeti durum={b.kuralDurumu} />
-                    </p>
-                    <p className="pt-1">{mesajGovdesi(b)}</p>
-                    {b.oneri && <p className="pt-1 text-soluk"><b className="text-yazi">Ne yapmalı:</b> {b.oneri}</p>}
-                    <p className="hidden text-xs print:block">Kaynak: {b.kaynak.referans}</p>
-                    <div className="pt-2 print:hidden">
-                      <Acilir baslik="Neden? Nereden biliyorsun?">
-                        <p>{b.gerekce}</p>
-                        <p className="break-words text-sm text-soluk">{b.kaynak.ad} — {b.kaynak.referans} · Geçerlilik: {b.kaynak.gecerlilik} · {b.kuralId}</p>
-                        {b.kaynak.metin && <Alinti metin={b.kaynak.metin} />}
-                      </Acilir>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-              <div className="flex flex-wrap gap-2 print:hidden">
-                <Dugme onClick={kopyala}>Sonucu kopyala</Dugme>
-                <Dugme onClick={() => window.print()}>Kâğıda bas</Dugme>
-                <Dugme birincil onClick={() => { temizle(); window.scrollTo(0, 0); }}>Yeni reçete</Dugme>
-                {kopyaNotu && <span role="status" className="w-full">{kopyaNotu}</span>}
-              </div>
-            </div>
-          )}
-
-          {kontroller.length > 0 && (
-            <Grup baslik={`Şimdi sen bak (${tamamlanan}/${kontroller.length} cevaplandı)`}>
-              <p>Bunları bilgisayar göremez. Rapora bak ve her soruyu cevapla. Tek bir “Hayır” bile reçeteyi durdurur.</p>
-              <p className="pt-1 text-sm text-soluk">Sorular taslaktır; henüz bir eczacı onaylamadı.</p>
-              {kontrolGruplari.map((ilac) => (
-                <div key={ilac} className={cn("pt-3", !siraliSorular.some((b, i) => soruS.icinde(i) && b.ilgiliIlaclar.join(", ") === ilac) && "hidden print:block")}>
-                  <h3 className="font-semibold">{ilac}</h3>
-                  <ol className="space-y-2 pt-1">
-                    {kontroller.filter((b) => b.ilgiliIlaclar.join(", ") === ilac).map((b) => {
-                      const anahtar = kontrolAnahtari(b);
-                      const cevap = cevaplar[anahtar];
-                      return (
-                        <li key={anahtar} className={cn("cerceve p-3", cevap === "hayir" && "!border-engel bg-engel-zemin", !soruS.icinde(siraliSorular.indexOf(b)) && "hidden print:block")}>
-                          <p>{mesajGovdesi(b)}</p>
-                          <div role="group" aria-label="Cevabın" className="flex flex-wrap gap-2 pt-2 print:hidden">
-                            {CEVAPLAR.map(([deger, ad, secili]) => (
-                              <button
-                                key={deger}
-                                type="button"
-                                aria-pressed={cevap === deger}
-                                onClick={() => setCevaplar((c) => ({ ...c, [anahtar]: deger }))}
-                                className={cn("tiklanir min-h-10 px-4", cevap === deger && secili)}
-                              >
-                                {ad}
-                              </button>
-                            ))}
-                          </div>
-                          <p className="hidden print:block">Cevap: {CEVAPLAR.find(([c]) => c === cevap)?.[1] ?? "cevaplanmadı"}</p>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </div>
-              ))}
-              <Sayfalama no={soruS.no} sayisi={soruS.sayisi} git={setSoruSayfasi} />
-            </Grup>
-          )}
-        </div>
-      </main>
+function Sayac({ ad, deger, sinif }: { ad: string; deger: ReactNode; sinif: string }) {
+  return (
+    <div className={cn("rounded-lg px-3 py-2.5", sinif)}>
+      <dt className="text-xs">{ad}</dt>
+      <dd className="text-[22px] font-bold leading-tight">{deger}</dd>
     </div>
   );
 }
@@ -460,50 +556,58 @@ function IlacSatiri({ no, satir, raporVar, onChange, onSil }: {
     durum = (
       <select
         aria-label={`${no}. ilaç: hangi ürün?`}
-        className={cn(alanSinifi, "mt-1 bg-dikkat-zemin")}
+        className={cn(alanSinifi, "mt-1 border-dikkat-kenar bg-dikkat-zemin")}
         value=""
         onChange={(e) => onChange({ urunId: e.target.value })}
       >
-        <option value="">Hangisi? Buradan seç…</option>
+        <option value="">Hangisi? Listeden seçin…</option>
         {adaylar.slice(0, 5).map((a) => (
           <option key={a.urun.id} value={a.urun.id}>{a.urun.ad}</option>
         ))}
       </select>
     );
-  else durum = <span className="text-engel">✗ bu ilacı tanımıyorum</span>;
+  else durum = <span className="text-engel">✕ Bu ilaç tanınmadı</span>;
 
   return (
     <li
       className={cn(
-        "grid grid-cols-[1fr_1fr_auto] items-start gap-1 border-b border-acik-kenar pb-2 sm:border-0 sm:pb-0",
-        raporVar ? "sm:grid-cols-[1fr_4rem_3.5rem_5rem_2rem]" : "sm:grid-cols-[1fr_4rem_3.5rem_2rem]",
+        "grid grid-cols-[1fr_1fr_auto] items-start gap-2 border-b border-acik-kenar pb-3 sm:border-0 sm:pb-0",
+        raporVar ? "sm:grid-cols-[1fr_4.5rem_3.5rem_5rem_2.25rem]" : "sm:grid-cols-[1fr_4.5rem_3.5rem_2.25rem]",
       )}
     >
       <div className="col-span-3 sm:col-span-1">
         <Girdi
           aria-label={`${no}. ilaç adı veya barkod`}
           list={`urunler-${no}`}
+          placeholder="İlaç adı ya da barkod"
           value={satir.sorgu}
           onChange={(e) => onChange({ sorgu: e.target.value, urunId: undefined })}
-                  />
+        />
         {/* Binlerce ürünün tamamı yerine yalnızca yazılana yakın olanlar önerilir. */}
         <datalist id={`urunler-${no}`}>
           {adaylar.slice(0, 12).map((a) => <option key={a.urun.id} value={a.urun.ad} />)}
         </datalist>
-        {durum && <div className="mt-1 text-sm">{durum}</div>}
+        {durum && <div className="mt-1 text-[13px]">{durum}</div>}
       </div>
-      <Girdi aria-label={`${no}. ilaç dozu`} value={satir.dozMetni} onChange={(e) => onChange({ dozMetni: e.target.value })} placeholder="1x1" />
-      <Girdi aria-label={`${no}. ilaç kutu adedi`} type="number" min={1} inputMode="numeric" value={satir.kutu} onChange={(e) => onChange({ kutu: e.target.value })} />
+      <Girdi aria-label={`${no}. ilaç günlük doz`} value={satir.dozMetni} onChange={(e) => onChange({ dozMetni: e.target.value })} placeholder="1x1" />
+      <Girdi aria-label={`${no}. ilaç kutu adedi`} type="number" min={1} inputMode="numeric" placeholder="1" value={satir.kutu} onChange={(e) => onChange({ kutu: e.target.value })} />
       {raporVar && (
         <Girdi
-          aria-label={`${no}. ilaç raporlu doz (mg/gün)`}
+          aria-label={`${no}. ilaç raporda yazan günlük doz (mg)`}
           inputMode="decimal"
           value={satir.raporluDozMg}
           onChange={(e) => onChange({ raporluDozMg: e.target.value })}
           className="col-span-2 sm:col-span-1"
         />
       )}
-      <Dugme onClick={onSil} aria-label={`${no}. ilacı sil`} className="px-2 col-start-3 row-start-2 sm:col-start-auto sm:row-start-auto">X</Dugme>
+      <button
+        type="button"
+        onClick={onSil}
+        aria-label={`${no}. ilacı sil`}
+        className="col-start-3 row-start-2 grid size-9 place-items-center rounded-md text-lg text-soluk hover:bg-dugme-ustu hover:text-engel sm:col-start-auto sm:row-start-auto"
+      >
+        ×
+      </button>
     </li>
   );
 }

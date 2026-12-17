@@ -1,32 +1,29 @@
-import { Grup, basHucre, hucre } from "../ui/bilesenler";
-
 const BILGILER = [
-  ["Ne işe yarar?", "İlacı vermeden önce reçetede bir sorun var mı diye bakar: rapor uyuyor mu, iki ilaç birlikte içilir mi, hastaya alerji, yaş, böbrek, karaciğer ya da gebelik yüzünden dokunur mu, aynı ilaç iki kez yazılmış mı."],
-  ["Kim karar veriyor?", "Sen. Program yalnız yazılı kurallara bakar, tahmin yürütmez. Her uyarının altında nereden bildiği yazar."],
-  ["Hasta bilgisi", "İsim, kimlik numarası, adres sorulmaz. Yazdıkların bu cihazda kalır, hiçbir yere gönderilmez."],
-  ["Kurmak gerekir mi?", "Hayır. Telefonda ya da bilgisayarda internet tarayıcısından açılır."],
-  ["Dikkat", "Bu bir deneme. Kurallara henüz bir eczacı bakmadı. Program hiçbir zaman “sorun yok” demez."],
+  ["Ne yapar", "Reçeteyi vermeden önce SUT rapor şartlarını, ilaç etkileşimlerini, alerjiyi, yaşı, böbrek, karaciğer ve gebelik durumunu, aynı etken maddenin tekrarını kontrol eder."],
+  ["Karar kimde", "Eczacıda. Program yalnız yazılı kurallara bakar, tahmin yürütmez ve her uyarının kaynağını gösterir."],
+  ["Hasta verisi", "Ad, kimlik numarası ve adres istenmez. Girilen bilgiler cihazdan çıkmaz."],
+  ["Kurulum", "Gerekmez. Bilgisayarda ve telefonda tarayıcıdan açılır."],
+  ["Sınırlar", "Deneme sürümüdür; kurallar eczacı onayından geçmedi. Engel çıkmaması reçetenin uygun olduğu anlamına gelmez."],
 ] as const;
 
 export function Hakkinda() {
   return (
-    <main className="p-3">
-      <Grup baslik="Bu nedir?" className="max-w-3xl">
-        <p className="mb-2">Eczacıya yardım eden bir kontrol listesi.</p>
-        <div className="cerceve">
-          <table className="w-full border-collapse">
-            <tbody>
-              {BILGILER.map(([baslik, metin]) => (
-                <tr key={baslik}>
-                  <th scope="row" className={`${basHucre} w-36 align-top font-bold`}>{baslik}</th>
-                  <td className={hucre}>{metin}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3"><a href="#kontrol" className="tiklanir inline-flex min-h-8 items-center !border-vurgu !bg-vurgu px-4 text-white">Reçeteye bak</a></p>
-      </Grup>
+    <main className="mx-auto flex max-w-[760px] flex-col gap-5 px-4 py-10 sm:px-6">
+      <div>
+        <h1 className="text-[26px] font-bold leading-tight">Eczacı için reçete ön kontrolü</h1>
+        <p className="pt-1.5 text-[15px] text-soluk">Gözden kaçabilecek kural ihlallerini reçete verilmeden önce gösterir.</p>
+      </div>
+      <dl className="cerceve bg-panel">
+        {BILGILER.map(([baslik, metin]) => (
+          <div key={baslik} className="flex flex-wrap gap-x-5 gap-y-1 border-b border-[#f2f4f7] px-5 py-4 last:border-0">
+            <dt className="w-[120px] shrink-0 font-semibold">{baslik}</dt>
+            <dd className="min-w-0 flex-[1_1_320px] text-ikincil">{metin}</dd>
+          </div>
+        ))}
+      </dl>
+      <a href="#kontrol" className="inline-flex min-h-11 items-center self-start rounded-md bg-vurgu px-5 font-semibold text-white hover:bg-[#0a3d32]">
+        Reçete kontrolüne başla
+      </a>
     </main>
   );
 }

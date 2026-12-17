@@ -1,16 +1,15 @@
-import { ListeCubugu } from "./sayfalar/ListeCubugu";
 import { useEffect, useState } from "react";
 import { bilgiTabani, bilgiTabaniUyari } from "../../../kb";
 import { Kontrol } from "./sayfalar/Kontrol";
 import { Kurallar } from "./sayfalar/Kurallar";
 import { Hakkinda } from "./sayfalar/Hakkinda";
-import { cn } from "./ui/bilesenler";
+import { Rozet, cn } from "./ui/bilesenler";
 
 // Sayfalar adres çubuğundaki # ile seçilir: statik sitede sunucu yönlendirmesi gerekmez.
 const SAYFALAR = [
-  { id: "kontrol", ad: "Reçeteye bak" },
+  { id: "kontrol", ad: "Reçete kontrolü" },
   { id: "kurallar", ad: "Kurallar" },
-  { id: "hakkinda", ad: "Bu nedir?" },
+  { id: "hakkinda", ad: "Hakkında" },
 ] as const;
 type SayfaId = (typeof SAYFALAR)[number]["id"];
 
@@ -31,46 +30,43 @@ export function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
-        <header className="bg-marka text-white print:hidden">
-          <div className="mx-auto flex max-w-[1360px] flex-wrap items-center gap-x-6 px-4">
-            <h1 className="flex items-center gap-3 py-3">
-              <span aria-hidden className="grid size-10 place-items-center rounded-lg bg-eczane text-2xl font-bold">E</span>
-              <span className="leading-tight">
-                <span className="block text-xl font-bold tracking-tight">eczay</span>
-                <span className="block text-xs text-white/75">Reçete kontrolü · deneme sürümü</span>
-              </span>
-            </h1>
-            <nav aria-label="Sayfalar" className="ml-auto flex flex-wrap gap-2 py-2">
-              {SAYFALAR.map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  aria-current={sayfa === s.id ? "page" : undefined}
-                  className={cn(
-                    "inline-flex min-h-10 items-center rounded-lg border border-white/35 px-4 font-medium hover:bg-white/10",
-                    sayfa === s.id && "!border-white !bg-white text-marka",
-                  )}
-                >
-                  {s.ad}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </header>
-
-        {/* Kontrol ekranı gizlenir ama kaldırılmaz: başka sayfaya bakınca girilen vaka kaybolmaz. */}
-        <div className="mx-auto w-full max-w-[1360px] flex-1">
-          <div className={cn(sayfa !== "kontrol" && "hidden")}>
-            <ListeCubugu />
-            <Kontrol />
-          </div>
-          {sayfa === "kurallar" && <Kurallar />}
-          {sayfa === "hakkinda" && <Hakkinda />}
+      <header className="border-b border-acik-kenar bg-panel print:hidden">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-7 px-4 sm:px-6">
+          <a href="#kontrol" className="flex min-h-14 items-center gap-2.5" aria-label="eczay, reçete kontrolü">
+            <span aria-hidden className="grid size-[26px] place-items-center rounded-md bg-eczane text-[15px] font-bold text-white">E</span>
+            <span className="text-base font-bold">eczay</span>
+          </a>
+          <nav aria-label="Ana menü" className="flex gap-6 overflow-x-auto">
+            {SAYFALAR.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                aria-current={sayfa === s.id ? "page" : undefined}
+                className={cn(
+                  "inline-flex min-h-14 items-center whitespace-nowrap border-b-2 font-medium",
+                  sayfa === s.id ? "border-marka font-semibold text-yazi" : "border-transparent text-soluk hover:text-yazi",
+                )}
+              >
+                {s.ad}
+              </a>
+            ))}
+          </nav>
+          <span className="ml-auto hidden py-3 sm:block"><Rozet tur="bilgi">Deneme sürümü · kurallar taslak</Rozet></span>
         </div>
+      </header>
 
-        <footer className="mx-auto w-full max-w-[1360px] px-3 py-3 text-xs text-soluk" title={bilgiTabaniUyari}>
-          Bu bir deneme. Gerçek reçetede buna güvenme, son karar eczacının. Yazdıkların bu cihazdan çıkmaz. Kural sürümü: {bilgiTabani.surum}.
-        </footer>
+      {/* Kontrol ekranı gizlenir ama kaldırılmaz: başka sayfaya bakınca girilen vaka kaybolmaz. */}
+      <div className="mx-auto w-full max-w-[1320px] flex-1">
+        <div className={cn(sayfa !== "kontrol" && "hidden")}>
+          <Kontrol />
+        </div>
+        {sayfa === "kurallar" && <Kurallar />}
+        {sayfa === "hakkinda" && <Hakkinda />}
+      </div>
+
+      <footer className="mx-auto w-full max-w-[1320px] px-4 py-4 text-xs text-soluk sm:px-6" title={bilgiTabaniUyari}>
+        Deneme sürümü: kurallar eczacı onayından geçmedi, son karar eczacınındır. Girilen bilgiler bu cihazdan çıkmaz. Kural sürümü: {bilgiTabani.surum}.
+      </footer>
     </div>
   );
 }

@@ -1,9 +1,9 @@
-// Neyin kontrol edildiğinin sade listesi: tür sekmesi, hasta grubu başlığı, tek satır kural; ayrıntı tıklayınca.
-import { useState, type ReactNode } from "react";
+// Kural listesi: tür sekmesi, arama, grup başlıklı tablo; seçilen kuralın ayrıntısı sağ panelde.
+import { Fragment, useState, type ReactNode } from "react";
 import type { SutKural } from "@eczay/engine";
 import { bilgiTabani } from "../../../../kb";
 import { Alinti, DurumRozeti } from "../ortak";
-import { Acilir, Girdi, Sayfalama, Sekmeler, cn } from "../ui/bilesenler";
+import { Acilir, Girdi, Sayfalama, Sekmeler, basHucre, cn } from "../ui/bilesenler";
 
 const GRUPLAR = [
   ["SUT-4.2.28", "Kolesterol ilaçları"],
@@ -43,12 +43,12 @@ const sure = (gun?: number) =>
 /** Kuralın şartları düz cümlelerle. */
 function Sartlar({ k }: { k: SutKural }) {
   const satirlar: Array<[string, string | undefined]> = [
-    ["Nasıl rapor?", k.raporTuru === "heyet" ? "Heyet raporu (birkaç doktor)" : k.raporTuru === "uzman" ? "Tek doktor raporu" : k.raporGerekli ? "Gerekli" : undefined],
-    ["Raporu kim yazar?", k.hekimBransHerhangi?.join(", ")],
-    ["Raporla kim yazar?", k.raporluReceteBranslari?.length ? k.raporluReceteBranslari.join(", ") : "Her doktor"],
-    ["Raporsuz kim yazar?", k.raporsuzReceteBranslari?.join(", ")],
-    ["Rapor ne kadar geçerli?", sure(k.raporSuresiGunMax)],
-    ["Kaç yaş?", k.yasMin ? `${k.yasMin} ve üstü` : undefined],
+    ["Rapor türü", k.raporTuru === "heyet" ? "Sağlık kurulu raporu" : k.raporTuru === "uzman" ? "Uzman hekim raporu" : k.raporGerekli ? "Gerekli" : undefined],
+    ["Raporu düzenleyen", k.hekimBransHerhangi?.join(", ")],
+    ["Raporla yazabilen", k.raporluReceteBranslari?.length ? k.raporluReceteBranslari.join(", ") : "Her hekim"],
+    ["Raporsuz yazabilen", k.raporsuzReceteBranslari?.join(", ")],
+    ["Rapor süresi", sure(k.raporSuresiGunMax)],
+    ["Yaş", k.yasMin ? `${k.yasMin} ve üstü` : undefined],
   ];
   return (
     <table className="cerceve w-full border-separate border-spacing-0 overflow-hidden [&_tr:last-child>*]:border-b-0">
@@ -57,7 +57,7 @@ function Sartlar({ k }: { k: SutKural }) {
           <Sira key={ad} ad={ad}>{v}</Sira>
         ))}
         {!!k.elleKontrol?.length && (
-          <Sira ad="Sana sorulacak">
+          <Sira ad="Eczacıya sorulur">
             <ul className={cn(k.elleKontrol.length > 1 && "list-disc space-y-1 pl-4")}>
               {k.elleKontrol.map((m) => <li key={m}>{m}</li>)}
             </ul>
@@ -71,7 +71,7 @@ function Sartlar({ k }: { k: SutKural }) {
 function Sira({ ad, children }: { ad: string; children: ReactNode }) {
   return (
     <tr>
-      <th scope="row" className="w-32 border-r border-b border-acik-kenar bg-yuz px-3 py-2 text-left align-top font-semibold sm:w-40">{ad}</th>
+      <th scope="row" className="w-36 border-r border-b border-acik-kenar bg-yuz px-3 py-2 text-left align-top text-[13px] font-semibold">{ad}</th>
       <td className="border-b border-acik-kenar px-3 py-2 align-top">{children}</td>
     </tr>
   );
@@ -81,7 +81,7 @@ function SutAyrinti({ k }: { k: SutKural }) {
   return (
     <>
       <Sartlar k={k} />
-      <Acilir baslik="Bunu nereden biliyoruz?">
+      <Acilir baslik="Kaynak metnini göster">
         <p className="text-soluk">{k.kaynak.ad} — {k.kaynak.referans} · {k.id}</p>
         {k.not && <p>{k.not}</p>}
         {k.kaynak.metin && <Alinti metin={k.kaynak.metin} />}
@@ -134,13 +134,13 @@ const ornekNotu = (hepsi: ReadonlyArray<{ ornek?: boolean }>) =>
 const SEKMELER = [
   {
     id: "sut",
-    ad: "Rapor kuralı",
+    ad: "Rapor şartları",
     not: sutKurallari.every((k) => k.durum === "taslak") ? "Bunlara henüz bir eczacı bakmadı." : null,
     satirlar: sutSatirlari(),
   },
   {
     id: "etkilesim",
-    ad: "Birlikte içilmez",
+    ad: "Etkileşimler",
     not: ornekNotu(etkilesimler),
     satirlar: etkilesimler.map((k): Satir => {
       const [ad, ozet] = bol(k.mekanizma, ": ");
@@ -162,7 +162,7 @@ const SEKMELER = [
   },
   {
     id: "organ",
-    ad: "Böbrek, gebelik…",
+    ad: "Böbrek, karaciğer, gebelik",
     not: "Bunlara henüz bir eczacı bakmadı.",
     satirlar: (Object.keys(DURUM_AD) as Array<keyof typeof DURUM_AD>).flatMap((durum) =>
       organKurallari.filter((k) => k.durum === durum).map((k): Satir => ({
@@ -177,12 +177,13 @@ const SEKMELER = [
   },
 ] as const;
 
+const SUTUN_BASLIGI: Record<string, string> = { sut: "Madde", etkilesim: "", yas: "Yaş sınırı", organ: "Sınır" };
+
 export function Kurallar() {
   const [sekme, setSekme] = useState<string>("sut");
   const [ara, setAra] = useState("");
   const [sayfa, setSayfa] = useState(0);
-  // Yüzlerce kuralın ayrıntısı ancak açılınca çizilir.
-  const [acilan, setAcilan] = useState<Record<string, boolean>>({});
+  const [seciliAnahtar, setSeciliAnahtar] = useState<string>();
   const secili = SEKMELER.find((s) => s.id === sekme)!;
   const kucuk = (s: string) => s.toLocaleLowerCase("tr-TR");
   const gorunen = secili.satirlar.filter((s) => kucuk(`${s.grup} ${s.ad} ${s.ozet} ${s.sag}`).includes(kucuk(ara.trim())));
@@ -191,57 +192,100 @@ export function Kurallar() {
   const sayfaSayisi = Math.max(1, Math.ceil(sirali.length / SAYFA_BOYU));
   const no = Math.min(sayfa, sayfaSayisi - 1);
   const sayfadaki = sirali.slice(no * SAYFA_BOYU, (no + 1) * SAYFA_BOYU);
-  const gruplar = [...new Set(sayfadaki.map((s) => s.grup))];
+  // Seçim sayfada yoksa sayfanın ilk kuralı gösterilir.
+  const ayrinti = sayfadaki.find((s) => s.anahtar === seciliAnahtar) ?? sayfadaki[0];
+  const sagBaslik = SUTUN_BASLIGI[sekme] ?? "";
   const git = (n: number) => {
     setSayfa(n);
     window.scrollTo(0, 0);
   };
+  const sec = (anahtar: string) => {
+    setSeciliAnahtar(anahtar);
+    // Dar ekranda ayrıntı tablonun altındadır: oraya kaydır.
+    if (window.matchMedia("(max-width: 1023px)").matches) document.getElementById("kural-ayrinti")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <main className="mx-auto max-w-3xl p-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <Sekmeler etiket="Ne tür kural?" secenekler={SEKMELER.map((s) => [s.id, `${s.ad} (${s.satirlar.length})`] as const)} secili={sekme} sec={(id) => { setSekme(id); setSayfa(0); }} />
-        <Girdi aria-label="Kurallarda ara" type="search" placeholder="İlaç ya da konu ara…" value={ara} onChange={(e) => { setAra(e.target.value); setSayfa(0); }} className="sm:ml-auto sm:!w-52" />
+    <main className="flex flex-col gap-4 px-4 py-5 sm:px-6">
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="min-w-0 flex-[1_1_24rem]">
+          <h1 className="text-[22px] font-bold leading-tight">Kurallar</h1>
+          <p className="pt-1 text-soluk">
+            Programın baktığı {SEKMELER.reduce((t, s) => t + s.satirlar.length, 0)} kural. {secili.not}
+          </p>
+        </div>
+        <Girdi aria-label="Kurallarda ara" type="search" placeholder="İlaç, etken madde ya da SUT maddesi" value={ara} onChange={(e) => { setAra(e.target.value); setSayfa(0); }} className="sm:!w-80" />
       </div>
 
-      {secili.not && <p className="py-3 text-soluk">{secili.not}</p>}
-      {gorunen.length === 0 && <p className="text-soluk">Böyle bir kural bulamadım.</p>}
+      <Sekmeler
+        etiket="Kural türü"
+        secenekler={SEKMELER.map((s) => [s.id, <>{s.ad} <span className="font-normal text-soluk">{s.satirlar.length}</span></>] as const)}
+        secili={sekme}
+        sec={(id) => { setSekme(id); setSayfa(0); setSeciliAnahtar(undefined); }}
+      />
 
-      {gruplar.map((grup) => (
-        <section key={grup} className="mb-5">
-          {grup && <h2 className="mb-1.5 font-semibold">{grup}</h2>}
-          <ul className="cerceve divide-y divide-acik-kenar bg-panel">
-            {sayfadaki.filter((s) => s.grup === grup).map((s) => (
-              <li key={s.anahtar}>
-                <details className="group" onToggle={(e) => { const acik = e.currentTarget.open; setAcilan((a) => (acik ? { ...a, [s.anahtar]: true } : a)); }}>
-                  <summary className="flex list-none items-center gap-3 px-3 py-2.5 select-none hover:bg-yuz">
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-medium">{s.ad}</span>
-                      {s.ozet && <span className="block text-soluk">{s.ozet}</span>}
-                    </span>
-                    {s.sag && <span className="hidden whitespace-nowrap text-xs text-soluk sm:block">{s.sag}</span>}
-                    <span className="tiklanir inline-flex min-h-8 w-16 shrink-0 items-center justify-center">
-                      <span className="group-open:hidden">Aç</span>
-                      <span className="hidden group-open:inline">Kapat</span>
-                    </span>
-                  </summary>
-                  <div className="space-y-3 border-t border-acik-kenar px-3 py-3">
-                    {acilan[s.anahtar] && s.detay}
-                    <OnayDurumu anahtar={s.anahtar} />
-                  </div>
-                </details>
-              </li>
-            ))}
-          </ul>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <section aria-label="Kural listesi" className="cerceve min-w-0 overflow-x-auto bg-panel">
+          {gorunen.length === 0 ? (
+            <p className="p-4 text-soluk">Aramanıza uyan kural yok.</p>
+          ) : (
+            <table className="w-full border-collapse">
+              <thead>
+                <tr>
+                  <th scope="col" className={basHucre}>Kural</th>
+                  {sagBaslik && <th scope="col" className={cn(basHucre, "hidden sm:table-cell")}>{sagBaslik}</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {sayfadaki.map((s, i) => {
+                  const yeniGrup = s.grup && s.grup !== sayfadaki[i - 1]?.grup;
+                  const acik = s.anahtar === ayrinti?.anahtar;
+                  return (
+                    <Fragment key={s.anahtar}>
+                      {yeniGrup && (
+                        <tr>
+                          <th scope="colgroup" colSpan={2} className="border-b border-acik-kenar bg-yuz px-4 py-2 text-left text-[13px] font-semibold">{s.grup}</th>
+                        </tr>
+                      )}
+                      <tr className={cn(acik ? "bg-secili" : "hover:bg-yuz")}>
+                        <td className="border-b border-[#f2f4f7] p-0">
+                          <button type="button" aria-pressed={acik} onClick={() => sec(s.anahtar)} className="block w-full px-4 py-3 text-left">
+                            <span className="flex flex-wrap items-center gap-2 font-semibold">{s.ad}<OnayDurumu anahtar={s.anahtar} /></span>
+                            {s.ozet && <span className="block text-[13px] text-soluk">{s.ozet}</span>}
+                          </button>
+                        </td>
+                        {sagBaslik && <td className="hidden whitespace-nowrap border-b border-[#f2f4f7] px-4 py-3 align-top font-mono text-[13px] text-ikincil sm:table-cell">{s.sag}</td>}
+                      </tr>
+                    </Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+          <Sayfalama
+            no={no}
+            sayisi={sayfaSayisi}
+            git={git}
+            ozet={`${no * SAYFA_BOYU + 1}–${Math.min((no + 1) * SAYFA_BOYU, sirali.length)} / ${sirali.length} kural`}
+          />
         </section>
-      ))}
 
-      <Sayfalama no={no} sayisi={sayfaSayisi} git={git} />
+        {ayrinti && (
+          <aside id="kural-ayrinti" aria-labelledby="kural-baslik" className="cerceve min-w-0 scroll-mt-4 bg-panel lg:sticky lg:top-4">
+            <div className="border-b border-acik-kenar px-4 py-4">
+              <div className="ust-etiket">{[secili.ad, ayrinti.grup, ayrinti.sag].filter(Boolean).join(" · ")}</div>
+              <h2 id="kural-baslik" className="pt-1 text-lg font-bold leading-snug">{ayrinti.ad}</h2>
+              {ayrinti.ozet && <p className="pt-1 text-soluk">{ayrinti.ozet}</p>}
+            </div>
+            <div className="flex flex-col gap-3 p-4">{ayrinti.detay}</div>
+          </aside>
+        )}
+      </div>
     </main>
   );
 }
 
-/** Onaylanan kural listede ayrışsın; hepsi taslakken sekme altındaki tek not yeterli. */
+/** Onaylanan kural listede ayrışsın; hepsi taslakken başlıktaki tek not yeterli. */
 function OnayDurumu({ anahtar }: { anahtar: string }) {
   const k = bilgiTabani.sutKurallari.find((x) => x.id === anahtar);
   return k?.durum === "onayli" ? <DurumRozeti durum="onayli" onayliDaGoster /> : null;
