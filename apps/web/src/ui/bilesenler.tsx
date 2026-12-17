@@ -77,3 +77,13 @@ export const Sekmeler = ({ etiket, secenekler, secili, sec }: {
     ))}
   </div>
 );
+
+/** Uzun listelerde sayfa geçişi. Tek sayfaysa hiç görünmez. */
+export const Sayfalama = ({ no, sayisi, git }: { no: number; sayisi: number; git: (n: number) => void }) =>
+  sayisi > 1 ? (
+    <nav aria-label="Sayfalar arası geçiş" className="flex items-center justify-between gap-2 pt-2 print:hidden">
+      <Dugme disabled={no === 0} onClick={() => git(no - 1)}>← Önceki</Dugme>
+      <span>{no + 1}. sayfa / {sayisi}</span>
+      <Dugme disabled={no === sayisi - 1} onClick={() => git(no + 1)}>Sonraki →</Dugme>
+    </nav>
+  ) : null;

@@ -6,11 +6,13 @@ import { bilgiTabani } from "../../../../kb";
 import { bosForm, bosSatir, doluSatirlar, formdanHamVaka, type Form, type RaporTuru, type Satir } from "../form";
 import { ornekler } from "../ornekler";
 import { Alinti, DurumRozeti } from "../ortak";
-import { Acilir, Sekmeler, Alan, Dugme, Girdi, Grup, Liste, alanSinifi, cn } from "../ui/bilesenler";
+import { Acilir, Sayfalama, Sekmeler, Alan, Dugme, Girdi, Grup, Liste, alanSinifi, cn } from "../ui/bilesenler";
 
 // Bu ekranda hasta kimliği alanı YOKTUR (P1). Veri hiçbir yere gönderilmez; her şey tarayıcıda çalışır.
 
 type Seviye = Bulgu["seviye"];
+
+const SAYFA_BOYU = 5;
 
 const bugun = () => new Date().toISOString().slice(0, 10);
 
@@ -33,9 +35,14 @@ const LAB_BIRIM: Record<string, string> = {
   LDL: "mg/dL", HbA1c: "%", eGFR: "mL/dk/1,73m²", kreatinin: "mg/dL", ALT: "U/L", AST: "U/L",
 };
 
-const BRANSLAR = [
+const TEMEL_BRANSLAR = [
   "Acil Tıp", "Aile Hekimliği", "Alerji", "Algoloji", "Beyin ve Sinir Cerrahisi", "Dermatoloji", "Endokrinoloji", "Fiziksel Tıp ve Rehabilitasyon", "Geriatri", "Göz Hastalıkları", "Göğüs Cerrahisi", "Göğüs Hastalıkları", "Kadın Hastalıkları ve Doğum", "Kalp ve Damar Cerrahisi", "Kardiyoloji", "Nefroloji", "Nöroloji", "Ortopedi ve Travmatoloji", "Psikiyatri", "Radyoloji", "Romatoloji", "Tıbbi Ekoloji ve Hidroklimatoloji", "Tıbbi Onkoloji", "Çocuk Sağlığı ve Hastalıkları", "İç Hastalıkları",
 ];
+// Kurallarda adı geçen her branş da seçilebilsin: motor adı birebir karşılaştırır.
+const BRANSLAR = [...new Set([
+  ...TEMEL_BRANSLAR,
+  ...bilgiTabani.sutKurallari.flatMap((k) => [...(k.hekimBransHerhangi ?? []), ...(k.raporluReceteBranslari ?? []), ...(k.raporsuzReceteBranslari ?? [])]),
+])].sort((a, b) => a.localeCompare(b, "tr"));
 
 /** Bulgu başlığı ilaç adını zaten gösterdiği için mesajın başındaki "İlaç: " önekini atar. */
 function mesajGovdesi(b: Bulgu) {
@@ -74,6 +81,8 @@ const KARAR_STIL: Record<Karar["tur"], { kutu: string; simge: string }> = {
 };
 
 export function Kontrol() {
+  const [bulguSayfasi, setBulguSayfasi] = useState(0);
+  const [soruSayfasi, setSoruSayfasi] = useState(0);
   const [form, setForm] = useState<Form>(() => bosForm(bugun()));
   const [girisSekmesi, setGirisSekmesi] = useState("elle");
   const [yapistirMetni, setYapistirMetni] = useState("");
@@ -109,9 +118,21 @@ export function Kontrol() {
   const eslesmeyen = bulgular.filter((b) => b.kuralId === "SIS/belirsiz" || b.kuralId === "SIS/taninmadi").length;
   const karar = kararVer(sayac, kontroller.length - tamamlanan, eslesmeyen, hayir);
 
+  // Liste kısalırsa son sayfada kal. Bulgular ağırdan hafife sıralıdır: kırmızılar ilk sayfadadır.
+  const sayfala = (adet: number, istenen: number) => {
+    const sayisi = Math.max(1, Math.ceil(adet / SAYFA_BOYU));
+    const no = Math.min(istenen, sayisi - 1);
+    return { no, sayisi, icinde: (i: number) => Math.floor(i / SAYFA_BOYU) === no };
+  };
+  const bulguS = sayfala(uyarilar.length, bulguSayfasi);
+  const siraliSorular = kontrolGruplari.flatMap((g) => kontroller.filter((b) => b.ilgiliIlaclar.join(", ") === g));
+  const soruS = sayfala(siraliSorular.length, soruSayfasi);
+
   const temizle = (yeni: Form = bosForm(bugun())) => {
     setForm(yeni);
     setCevaplar({});
+    setBulguSayfasi(0);
+    setSoruSayfasi(0);
     setYapistirMetni("");
     setYapistirNotu("");
     setKopyaNotu("");
@@ -323,6 +344,7 @@ export function Kontrol() {
                   </li>
                 ))}
               </ul>
+              <Sayfalama no={bulguS.no} sayisi={bulguS.sayisi} git={setBulguSayfasi} />
             </section>
           ) : (
             <div className="space-y-3">
@@ -347,7 +369,7 @@ export function Kontrol() {
               {uyarilar.length > 0 && <h2 className="pt-1 text-base font-semibold">Bilgisayarın bulduğu</h2>}
               <ul className="space-y-2" aria-live="polite">
                 {uyarilar.map((b, i) => (
-                  <li key={`${b.kuralId}-${b.ilgiliIlaclar.join("+")}-${i}`} className={cn("cerceve border-l-[6px] bg-panel p-4", SEVIYE[b.seviye].serit)}>
+                  <li key={`${b.kuralId}-${b.ilgiliIlaclar.join("+")}-${i}`} className={cn("cerceve border-l-[6px] bg-panel p-4", SEVIYE[b.seviye].serit, !bulguS.icinde(i) && "hidden print:block")}>
                     <p className="flex flex-wrap items-center gap-2">
                       <span className={cn("rounded px-2 text-xs font-bold uppercase", SEVIYE[b.seviye].rozet)}>{SEVIYE[b.seviye].etiket}</span>
                       <b>{b.ilgiliIlaclar.join(" + ") || "Genel"}</b>
@@ -381,14 +403,14 @@ export function Kontrol() {
               <p>Bunları bilgisayar göremez. Rapora bak ve her soruyu cevapla. Tek bir “Hayır” bile reçeteyi durdurur.</p>
               <p className="pt-1 text-sm text-soluk">Sorular taslaktır; henüz bir eczacı onaylamadı.</p>
               {kontrolGruplari.map((ilac) => (
-                <div key={ilac} className="pt-3">
+                <div key={ilac} className={cn("pt-3", !siraliSorular.some((b, i) => soruS.icinde(i) && b.ilgiliIlaclar.join(", ") === ilac) && "hidden print:block")}>
                   <h3 className="font-semibold">{ilac}</h3>
                   <ol className="space-y-2 pt-1">
                     {kontroller.filter((b) => b.ilgiliIlaclar.join(", ") === ilac).map((b) => {
                       const anahtar = kontrolAnahtari(b);
                       const cevap = cevaplar[anahtar];
                       return (
-                        <li key={anahtar} className={cn("cerceve p-3", cevap === "hayir" && "!border-engel bg-engel-zemin")}>
+                        <li key={anahtar} className={cn("cerceve p-3", cevap === "hayir" && "!border-engel bg-engel-zemin", !soruS.icinde(siraliSorular.indexOf(b)) && "hidden print:block")}>
                           <p>{mesajGovdesi(b)}</p>
                           <div role="group" aria-label="Cevabın" className="flex flex-wrap gap-2 pt-2 print:hidden">
                             {CEVAPLAR.map(([deger, ad, secili]) => (
@@ -410,6 +432,7 @@ export function Kontrol() {
                   </ol>
                 </div>
               ))}
+              <Sayfalama no={soruS.no} sayisi={soruS.sayisi} git={setSoruSayfasi} />
             </Grup>
           )}
         </div>

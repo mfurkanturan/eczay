@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import type { SutKural } from "@eczay/engine";
 import { bilgiTabani } from "../../../../kb";
 import { Alinti, DurumRozeti } from "../ortak";
-import { Acilir, Girdi, Sekmeler, cn } from "../ui/bilesenler";
+import { Acilir, Girdi, Sayfalama, Sekmeler, cn } from "../ui/bilesenler";
 
 const GRUPLAR = [
   ["SUT-4.2.28", "Kolesterol ilaçları"],
@@ -16,6 +16,8 @@ const GRUPLAR = [
   ["SUT-4.2.9", "Kansızlık ilaçları"],
   ["SUT-4.2.11", "Göz ilaçları"],
 ] as const;
+
+const SAYFA_BOYU = 20;
 
 interface Satir {
   anahtar: string;
@@ -91,7 +93,13 @@ function SutAyrinti({ k }: { k: SutKural }) {
 function sutSatirlari(): Satir[] {
   const { sutKurallari } = bilgiTabani;
   const yuksekDoz = sutKurallari.filter((k) => k.id.includes("-YD-"));
-  const grupAdi = (id: string) => GRUPLAR.find(([onek]) => id.startsWith(onek))?.[1] ?? "Diğer";
+  const grupAdi = (id: string) => {
+    if (id.includes("EK4F")) return "Ek liste 4/F (özel şartlı ilaçlar)";
+    if (id.includes("EK4E")) return "Antibiyotikler (Ek liste 4/E)";
+    const bolum = id.match(/^SUT-4\.2\.(\d+)/)?.[1];
+    const ad = GRUPLAR.find(([onek]) => onek === `SUT-4.2.${bolum}`)?.[1];
+    return ad ?? (bolum ? `SUT 4.2.${bolum}` : "Diğer");
+  };
   const tekil: Satir[] = sutKurallari
     .filter((k) => !k.id.includes("-YD-"))
     .map((k) => {
@@ -172,16 +180,28 @@ const SEKMELER = [
 export function Kurallar() {
   const [sekme, setSekme] = useState<string>("sut");
   const [ara, setAra] = useState("");
+  const [sayfa, setSayfa] = useState(0);
+  // Yüzlerce kuralın ayrıntısı ancak açılınca çizilir.
+  const [acilan, setAcilan] = useState<Record<string, boolean>>({});
   const secili = SEKMELER.find((s) => s.id === sekme)!;
   const kucuk = (s: string) => s.toLocaleLowerCase("tr-TR");
   const gorunen = secili.satirlar.filter((s) => kucuk(`${s.grup} ${s.ad} ${s.ozet} ${s.sag}`).includes(kucuk(ara.trim())));
-  const gruplar = [...new Set(gorunen.map((s) => s.grup))];
+  // Aynı gruptakiler yan yana dursun, sonra sayfalara bölünsün.
+  const sirali = [...new Set(gorunen.map((s) => s.grup))].flatMap((g) => gorunen.filter((s) => s.grup === g));
+  const sayfaSayisi = Math.max(1, Math.ceil(sirali.length / SAYFA_BOYU));
+  const no = Math.min(sayfa, sayfaSayisi - 1);
+  const sayfadaki = sirali.slice(no * SAYFA_BOYU, (no + 1) * SAYFA_BOYU);
+  const gruplar = [...new Set(sayfadaki.map((s) => s.grup))];
+  const git = (n: number) => {
+    setSayfa(n);
+    window.scrollTo(0, 0);
+  };
 
   return (
     <main className="mx-auto max-w-3xl p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Sekmeler etiket="Ne tür kural?" secenekler={SEKMELER.map((s) => [s.id, `${s.ad} (${s.satirlar.length})`] as const)} secili={sekme} sec={setSekme} />
-        <Girdi aria-label="Kurallarda ara" type="search" placeholder="İlaç ya da konu ara…" value={ara} onChange={(e) => setAra(e.target.value)} className="sm:ml-auto sm:!w-52" />
+        <Sekmeler etiket="Ne tür kural?" secenekler={SEKMELER.map((s) => [s.id, `${s.ad} (${s.satirlar.length})`] as const)} secili={sekme} sec={(id) => { setSekme(id); setSayfa(0); }} />
+        <Girdi aria-label="Kurallarda ara" type="search" placeholder="İlaç ya da konu ara…" value={ara} onChange={(e) => { setAra(e.target.value); setSayfa(0); }} className="sm:ml-auto sm:!w-52" />
       </div>
 
       {secili.not && <p className="py-3 text-soluk">{secili.not}</p>}
@@ -191,9 +211,9 @@ export function Kurallar() {
         <section key={grup} className="mb-5">
           {grup && <h2 className="mb-1.5 font-semibold">{grup}</h2>}
           <ul className="cerceve divide-y divide-acik-kenar bg-panel">
-            {gorunen.filter((s) => s.grup === grup).map((s) => (
+            {sayfadaki.filter((s) => s.grup === grup).map((s) => (
               <li key={s.anahtar}>
-                <details className="group">
+                <details className="group" onToggle={(e) => { const acik = e.currentTarget.open; setAcilan((a) => (acik ? { ...a, [s.anahtar]: true } : a)); }}>
                   <summary className="flex list-none items-center gap-3 px-3 py-2.5 select-none hover:bg-yuz">
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{s.ad}</span>
@@ -206,7 +226,7 @@ export function Kurallar() {
                     </span>
                   </summary>
                   <div className="space-y-3 border-t border-acik-kenar px-3 py-3">
-                    {s.detay}
+                    {acilan[s.anahtar] && s.detay}
                     <OnayDurumu anahtar={s.anahtar} />
                   </div>
                 </details>
@@ -215,6 +235,8 @@ export function Kurallar() {
           </ul>
         </section>
       ))}
+
+      <Sayfalama no={no} sayisi={sayfaSayisi} git={git} />
     </main>
   );
 }

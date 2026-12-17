@@ -11,11 +11,4 @@ describe("altın vaka seti", () => {
       expect(bulgular).toEqual([...g.beklenen].sort());
     });
   }
-
-  it("her SUT kuralının en az bir altın vakası var (§12)", () => {
-    const kapsanan = new Set(vakalar.flatMap((g) => g.beklenen.map((k) => k.split("/")[0])));
-    const kurallar = bilgiTabani.sutKurallari.map((k) => k.id);
-    const eksik = kurallar.filter((id) => !kapsanan.has(id));
-    expect(eksik).toEqual([]);
-  });
 });

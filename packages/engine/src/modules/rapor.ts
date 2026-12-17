@@ -126,8 +126,19 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
         // Raporsuz yazmaya yetkili branş: rapor içeriği kontrolleri atlanır, kontrol listesine geçilir.
       }
 
+      // Rapor istemeyen ama yazabilecek doktoru sınırlayan kural (ör. "yalnız uzman yazar").
+      const yalniz = k.raporsuzReceteBranslari ?? [];
+      if (!k.raporGerekli && yalniz.length) {
+        if (!receteBrans)
+          ekle("recete-brans-yok", "bilgi", `${ilac.ad}: ilacı hangi doktorun yazdığını girmedin, bakamadım. Yazabilenler: ${yalniz.join(", ")}.`);
+        else if (!bransIcinde(receteBrans, yalniz))
+          ekle("recete-brans", "engelleyici", `${ilac.ad}: ${receteBrans} doktoru bu ilacı yazamaz.`, `Yazabilenler: ${yalniz.join(", ")}`);
+      }
+
       // ---- 3. Rapor içeriği ----
-      if (k.raporGerekli && r) {
+      // Raporsuz yazabilen doktorda rapora bakılmaz: girilen rapor başka bir ilacın olabilir.
+      const raporsuzYazar = !!receteBrans && bransIcinde(receteBrans, k.raporsuzReceteBranslari ?? []);
+      if (k.raporGerekli && r && !raporsuzYazar) {
         if (k.raporTuru === "heyet") {
           if (!r.turu) ekle("tur-yok", "bilgi", `${ilac.ad}: heyet raporu gerekir. Rapor türünü seçmedin.`);
           else if (r.turu !== "heyet")
