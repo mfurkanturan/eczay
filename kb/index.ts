@@ -27,6 +27,10 @@ const yerel = import.meta.glob("./yerel/etkilesim-ddinter.json", { eager: true, 
 const AD_HARIC: Record<string, string[]> = {
   // Denosumab 120 mg kanser içindir; osteoporoz kuralı 60 mg formunundur.
   "SUT-4.2.17.A-DENOSUMAB": ["xgeva", "120 mg"],
+  // Onkolojide kullanılan ibandronat osteoporoz kuralına girmez.
+  "SUT-4.2.17.A-BIFOSFONAT": ["bondronat", "6 mg/6"],
+  // Klindamisin + tretinoin, SUT'ta sayılan kısıtlı karışımlardan değil.
+  "SUT-EK4E-AKNE-KREM": ["clindatre"],
 };
 
 export const bilgiTabani: BilgiTabani = {

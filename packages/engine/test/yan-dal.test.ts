@@ -6,6 +6,7 @@ describe("yan dal", () => {
     expect(anaDallar("Nefroloji")).toContain("İç Hastalıkları");
     expect(anaDallar("Çocuk Nörolojisi")).toContain("Çocuk Sağlığı ve Hastalıkları");
     expect(anaDallar("Neonatoloji")).toContain("Çocuk Sağlığı ve Hastalıkları");
+    expect(anaDallar("Çocuk Nörolojisi")).toContain("Nöroloji");
     expect(anaDallar("İç Hastalıkları")).toEqual([]);
     expect(anaDallar("Çocuk Cerrahisi")).toEqual([]);
   });

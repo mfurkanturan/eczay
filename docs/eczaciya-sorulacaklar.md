@@ -53,3 +53,12 @@
 - [ ] **Asetilsistein 600 mg üstü — uzman hekim** (`SUT-EK4E-ASETILSISTEIN`): '600 mg'ın üzerindeki dozlar' günlük doz da olabilir; min_guc_mg=601 yalnız ürün gücüne bakıyor (2x600 kaçar).
 - [ ] **Glukagon — iç/çocuk doktoru ya da heyet raporu** (`SUT-EK4E-GLUKAGON`): Heyet raporu girilince pratisyen 1 mg ve altı dozda da geçiyor (metin o durumda iç/çocuk uzmanı ister); 2. soru 'Evet de' diyor. Küçük kaçırma.
 - [ ] **SUT-EK4E-* (A-72 / 3 gün onayı soruları)** (`SUT-EK4E-* (A-72 / 3 gün onayı soruları)`): A-72 açıklaması EHU olmayan hastanede göğüs/iç/çocuk uzmanı onayını yeterli sayıyor; sorular yalnız 'enfeksiyon onayı' diyor, 'Hayır' yanlış uyarı üretebilir.
+
+## İki yapay zekânın anlaşamadığı ya da doğrulanamayanlar
+
+- [ ] Nebül ilaçları (uzun etkili bronş açıcı): raporsuz yazabilecek doktorlar doğru mu?
+- [ ] Hepatit B ilaçları (lamivudin, tenofovir) HIV için yazıldığında hepatit B şartları da soruluyor.
+- [ ] Abrositinib için ikinci bir ilaç kodu var mı?
+- [ ] Şeker ilacı dapagliflozin/empagliflozin: kalp ve böbrek sorularında eGFR sınırı yazılmalı mı?
+- [ ] Enfeksiyon uzmanı olmayan hastanede 72 saat onayı: hangi antibiyotiklerde göğüs uzmanı da onaylayabilir?
+

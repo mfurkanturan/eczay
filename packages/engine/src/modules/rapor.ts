@@ -31,12 +31,35 @@ function tekAd(brans: string): string {
 
 const IC = "İç Hastalıkları";
 const COCUK = "Çocuk Sağlığı ve Hastalıkları";
+/** SUT 4.1.1(9): bir dal adı, aksi yazmadıkça erişkin ve çocuk yan dallarını birlikte ifade eder. */
+const COCUK_KARSILIKLARI: [string, string[]][] = [
+  ["Çocuk Nörolojisi", ["Nöroloji"]],
+  ["Çocuk Endokrinolojisi", ["Endokrinoloji"]],
+  ["Çocuk Endokrinolojisi ve Metabolizma Hastalıkları", ["Endokrinoloji", "Metabolizma Hastalıkları"]],
+  ["Çocuk Metabolizma Hastalıkları", ["Metabolizma Hastalıkları"]],
+  ["Çocuk Metabolizma", ["Metabolizma Hastalıkları"]],
+  ["Çocuk Gastroenterolojisi", ["Gastroenteroloji"]],
+  ["Çocuk Nefrolojisi", ["Nefroloji"]],
+  ["Çocuk Romatolojisi", ["Romatoloji"]],
+  ["Çocuk Hematolojisi", ["Hematoloji"]],
+  ["Çocuk Hematolojisi ve Onkolojisi", ["Hematoloji", "Tıbbi Onkoloji"]],
+  ["Çocuk Onkolojisi", ["Tıbbi Onkoloji"]],
+  ["Çocuk Kardiyolojisi", ["Kardiyoloji"]],
+  ["Çocuk Göğüs Hastalıkları", ["Göğüs Hastalıkları"]],
+  ["Çocuk Enfeksiyon Hastalıkları", ["Enfeksiyon Hastalıkları"]],
+  ["Çocuk Alerjisi", ["Alerji", "İmmünoloji ve Alerji"]],
+  ["Çocuk İmmünolojisi ve Alerji Hastalıkları", ["Alerji", "İmmünoloji ve Alerji"]],
+  ["Çocuk Ürolojisi", ["Üroloji", "Çocuk Cerrahisi"]],
+];
+
 const IC_YAN_DALLARI = ["Endokrinoloji", "Nefroloji", "Gastroenteroloji", "Hematoloji", "Romatoloji", "Tıbbi Onkoloji", "Geriatri", "İmmünoloji ve Alerji", "İmmünoloji ve Alerji Hastalıkları"];
 const DIGER_YAN_DALLAR: [string, string[]][] = [
   ["Neonatoloji", [COCUK]],
   ["Perinatoloji", ["Kadın Hastalıkları ve Doğum"]],
   ["Jinekolojik Onkoloji", ["Kadın Hastalıkları ve Doğum"]],
   ["Cerrahi Onkoloji", ["Genel Cerrahi"]],
+  ["Gastroenteroloji Cerrahisi", ["Genel Cerrahi"]],
+  ["El Cerrahisi", ["Genel Cerrahi", "Ortopedi ve Travmatoloji", "Plastik Cerrahi"]],
   ["Çocuk Endokrinolojisi ve Metabolizma Hastalıkları", ["Çocuk Endokrinolojisi", "Çocuk Metabolizma Hastalıkları", COCUK]],
 ];
 /** Adı "Çocuk …" ile başlasa da ayrı ana dal olanlar. */
@@ -46,10 +69,11 @@ const COCUK_ANA_DAL = ["Çocuk Cerrahisi", "Çocuk ve Ergen Ruh Sağlığı ve H
 export function anaDallar(brans: string): string[] {
   const b = metniNormallestir(brans);
   const ayni = (x: string) => metniNormallestir(x) === b;
-  const diger = DIGER_YAN_DALLAR.find(([ad]) => ayni(ad));
-  if (diger) return diger[1];
+  const diger = DIGER_YAN_DALLAR.find(([ad]) => ayni(ad))?.[1] ?? [];
+  const eriskin = COCUK_KARSILIKLARI.find(([ad]) => ayni(ad))?.[1] ?? [];
+  if (diger.length) return [...diger, ...eriskin];
   if (IC_YAN_DALLARI.some(ayni)) return [IC];
-  if (b.startsWith(metniNormallestir("Çocuk ")) && !COCUK_ANA_DAL.some(ayni)) return [COCUK];
+  if (b.startsWith(metniNormallestir("Çocuk ")) && !COCUK_ANA_DAL.some(ayni)) return [COCUK, ...eriskin];
   return [];
 }
 
