@@ -19,8 +19,8 @@ describe("demo örnek vakaları", () => {
   it("branş örneği rapor branşından engellenir", () => {
     expect(engeller("brans")).toContain("SUT-4.2.38-4-DPP4/brans");
   });
-  it("etkileşim örneği ETK-002 üretir", () => {
-    expect(engeller("etkilesim")).toContain("ETK-002");
+  it("etkileşim örneği ETK-101 üretir", () => {
+    expect(engeller("etkilesim")).toContain("ETK-101");
   });
   it("raporsuz örneği engellenir", () => {
     expect(engeller("raporsuz")).toContain("SUT-4.2.15-A-KLOP/rapor-yok");

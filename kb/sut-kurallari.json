@@ -365,5 +365,620 @@
     "durum": "taslak",
     "girenRol": "AI taslağı (SUT metninden)",
     "not": "Kaynak: mevzuat.gov.tr konsolide SUT (son işlenmiş değişiklik RG-2/10/2026). Diyabet ve KY/KBH yolları farklı branş ve rapor türü istediğinden rapor branşı otomatik kontrol edilmedi (yanlış engelleme olmasın diye); elle kontrole bırakıldı. Kombine ürün ATC kodları (A10BD15/20) doğrulanmalı."
+  },
+  {
+    "id": "SUT-4.2.24-LABA",
+    "ad": "Formoterol, salmeterol, vilanterol ve İKS kombinasyonları (astım/KOAH)",
+    "atcOnek": [
+      "R03AC12",
+      "R03AC13",
+      "R03AK06",
+      "R03AK07",
+      "R03AK08",
+      "R03AK10",
+      "R03AK11"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Göğüs Hastalıkları",
+      "Göğüs Cerrahisi",
+      "Alerji",
+      "İç Hastalıkları",
+      "Çocuk Sağlığı ve Hastalıkları",
+      "Kardiyoloji"
+    ],
+    "raporsuzReceteBranslari": [
+      "Göğüs Hastalıkları",
+      "Göğüs Cerrahisi",
+      "Alerji",
+      "İç Hastalıkları",
+      "Çocuk Sağlığı ve Hastalıkları",
+      "Kardiyoloji"
+    ],
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "Tanı astım ise: kardiyoloji yalnız KOAH maddesinde yetkili; reçete veya rapor kardiyolojiden olmamalı.",
+      "Aynı reçetede LABA içeren yalnız bir müstahzar ve İKS içeren yalnız bir müstahzar olmalı.",
+      "Nebül formu ise: raporsuz en fazla 1 kutu tüm hekimlerce yazılabilir (arformoterol hariç)."
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.24.A(1), (4)-(7); 4.2.24.B(1), (13); rapor süresi: SUT 4.1.3(5)",
+      "metin": "4.2.24.A\n- Astım tedavisinde\n(1) Formeterol,\nsalmeterol (Ek ibare:RG-7/10/2016-29850)(71) , vilanterol\nve kombinasyonları; göğüs hastalıkları, göğüs cerrahisi, alerji, iç\nhastalıkları, çocuk sağlığı ve hastalıkları uzman hekimleri tarafından reçete\nedilir. Bu uzman hekimlerden biri tarafından düzenlenen uzman hekim raporu\nmevcut ise tedavinin devamı için diğer hekimlerce de reçete edilebilir.\n\n--- SUT 4.2.24.A(4)-(7) ---\n(4) (Ek:RG-4/9/2019-30878\nMükerrer)(123) Uzun etkili solunum yolu beta-agonistleri (LABA)\nve inhale kortikosteroidler (İKS) gruplarında mono olarak yer alan ürünlerin\ntek başına veya birlikte reçete edilmesi halinde bedelleri Kurumca karşılanır.\n(5) (Ek:RG-4/9/2019-30878\nMükerrer)(123) Aynı reçetede bulunan uzun etkili solunum yolu\nbeta-agonistini (LABA) mono veya sabit doz kombinasyonu şeklinde içeren\nmüstahzarlardan yalnızca bir müstahzarın bedeli Kurumca karşılanır.\n(6) (Ek:RG-4/9/2019-30878\nMükerrer)(123) Aynı reçetede bulunan inhale kortikosteroidi\n(İKS) mono veya sabit doz kombinasyonu şeklinde içeren müstahzarlardan yalnızca\nbir müstahzarın bedeli Kurumca karşılanır.\n(7) (Ek:RG-4/9/2019-30878\nMükerrer)(123) Uzun etkili solunum yolu beta-agonistleri\n(LABA) ve inhale kortikosteroidlerin (İKS) mono veya sabit doz kombinasyonu\ngruplarında yer alan ürünlerin diğer şekillerde reçete edilmesi halinde\nbedelleri Kurumca karşılanmaz.\n\n--- SUT 4.2.24.B(1) ---\n4.2.24.B\n- Kronik obstrüktif akciğer hastalığı (KOAH) tedavisinde\n(1) (Değişik:RG-4/9/2019-30878\nMükerrer)(123) Formeterol, salmeterol (Ek\nibare:RG-23/5/2026-33262)(153) , arformoterol\nve bunların inhaler kortikosteroidlerle kombinasyonları, indakaterol,\nglikopironyum, (Ek ibare:RG-21/4/2022-31816)(89) ndakaterol+glikopironyum,\ntiotropium, vilanterol+flutikazon, vilanterol+umeklidinyum,\ntiotropium+olodaterol, beklometazon+formoterol+glikopronyum veya flutikazon\nfuroat+umeklidinyum+vilanterol etken maddeli ilaçlar; göğüs hastalıkları, göğüs\ncerrahisi, iç hastalıkları, çocuk sağlığı ve hastalıkları veya kardiyoloji\nuzman hekimleri tarafından veya bu uzman hekimlerden biri tarafından düzenlenen\nuzman hekim raporuna dayanılarak tüm hekimlerce reçete edilmesi halinde\nbedelleri Kurumca karşılanır.\n\n--- SUT 4.2.24.B(13) ---\n(13) (Ek:RG-9/5/2024-32541\nMükerrer)(106) Nebül formundaki solunum sistemi ilaçları (Ek\nibare:RG-23/5/2026-33262)(153) (arformoterol\nhariç) Sağlık Bakanlığınca onaylı endikasyonlarında kullanılması koşulu ile\ntüm hekimlerce raporsuz olarak en fazla bir kutu reçete edilmesi halinde, göğüs\nhastalıkları, immünoloji, immünoloji ve alerji, alerji veya çocuk sağlığı ve\nhastalıkları uzman hekimlerin biri tarafından düzenlenen uzman hekim raporu\nmevcut ise tedavinin devamı için diğer hekimlerce de reçete edilmesi halinde\nbedelleri Kurumca karşılanır. Aynı grupta yer alan etkin maddeleri içeren iki\nayrı nebül formundaki ilaçlar kombine olarak kullanılamaz.\n\n--- SUT 4.1.3(5) ---\n(5) Sağlık raporları,\nSUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile\ngeçerlidir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı. Astım ve KOAH branş listeleri birleştirildi (yanlış engelleme olmasın diye). Metinde \"alerji\" yazıyor; immünoloji ve alerji uzmanı için ayrı adlandırma gerekebilir."
+  },
+  {
+    "id": "SUT-4.2.24.B-LAMA",
+    "ad": "KOAH: indakaterol, glikopironyum, tiotropium ve LABA+LAMA kombinasyonları",
+    "atcOnek": [
+      "R03AC18",
+      "R03BB04",
+      "R03BB06",
+      "R03AL03",
+      "R03AL04",
+      "R03AL06"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Göğüs Hastalıkları",
+      "Göğüs Cerrahisi",
+      "İç Hastalıkları",
+      "Çocuk Sağlığı ve Hastalıkları",
+      "Kardiyoloji"
+    ],
+    "raporsuzReceteBranslari": [
+      "Göğüs Hastalıkları",
+      "Göğüs Cerrahisi",
+      "İç Hastalıkları",
+      "Çocuk Sağlığı ve Hastalıkları",
+      "Kardiyoloji"
+    ],
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "Aynı reçetede LAMA içeren yalnız bir, LABA içeren yalnız bir müstahzar olmalı.",
+      "LABA/LAMA/İKS üçlü kombinasyon tedavisi oluşuyorsa: 3 ay İKS+LABA veya LABA+LAMA, atak ve dispne şartları uzman raporunda yazılı mı?"
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.24.B(1), (6), (9), (12); rapor süresi: SUT 4.1.3(5)",
+      "metin": "4.2.24.B\n- Kronik obstrüktif akciğer hastalığı (KOAH) tedavisinde\n(1) (Değişik:RG-4/9/2019-30878\nMükerrer)(123) Formeterol, salmeterol (Ek\nibare:RG-23/5/2026-33262)(153) , arformoterol\nve bunların inhaler kortikosteroidlerle kombinasyonları, indakaterol,\nglikopironyum, (Ek ibare:RG-21/4/2022-31816)(89) ndakaterol+glikopironyum,\ntiotropium, vilanterol+flutikazon, vilanterol+umeklidinyum,\ntiotropium+olodaterol, beklometazon+formoterol+glikopronyum veya flutikazon\nfuroat+umeklidinyum+vilanterol etken maddeli ilaçlar; göğüs hastalıkları, göğüs\ncerrahisi, iç hastalıkları, çocuk sağlığı ve hastalıkları veya kardiyoloji\nuzman hekimleri tarafından veya bu uzman hekimlerden biri tarafından düzenlenen\nuzman hekim raporuna dayanılarak tüm hekimlerce reçete edilmesi halinde\nbedelleri Kurumca karşılanır.\n\n--- SUT 4.2.24.B(6) ---\n(6) (Ek:RG-4/9/2019-30878\nMükerrer)(123) Uzun etkili solunum yolu\nbeta-agonistini (LABA) ve obstrüktif solunum yolu hastalıklarında kullanılan\nuzun etkili antikolinerjik maddeyi (LAMA) kombine olarak içeren ürünlerin\n(LABA+LAMA) tek başına veya inhale kortikosteroid içeren ürünler (İKS) ile\nbirlikte reçete edilmesi halinde bedelleri Kurumca karşılanır.\n\n--- SUT 4.2.24.B(9) ---\n(9) (Ek:RG-4/9/2019-30878\nMükerrer)(123) Aynı reçetede bulunan obstrüktif\nsolunum yolu hastalıklarında kullanılan uzun etkili antikolinerjikleri (LAMA)\nmono veya sabit doz kombinasyonu şeklinde içeren müstahzarlardan yalnızca bir\nmüstahzarın bedeli Kurumca karşılanır.\n\n--- SUT 4.2.24.B(12) ---\n(12) (Ek:RG-16/6/2020-31157\nMükerrer)(134) (4), (5) ve (6) ncı fıkralarda yer\nalan mono LABA/LAMA/İKS veya sabit doz LABA/LAMA/İKS kombinasyonlarıyla\nyapılacak üçlü kombinasyon tedavilerinde; en az 3 ay süreyle inhale\nkortikosteroid (İKS) ve uzun etkili solunum yolu beta-agonistleri (LABA) (Ek\nibare:RG-30/12/2020-31350 2. Mükerrer)(136) veya uzun etkili\nsolunum yolu beta-agonistleri (LABA) ve uzun etkili antikolinerjikler (LAMA)\nile tedavi edildiği halde yeterli yanıt alınamayan, sık atak geçiren (yılda 2\nve üzeri atak veya 1 ve üzeri yatarak tedavi) ve dispnesi olan (mMrc 2 ve üzeri\nveya CAT skoru 10 ve üzeri) orta-ağır kronik obstrüktif akciğer hastalığı\n(KOAH) olan erişkin hastaların idame tedavisinde kullanılmaları ve bu\ndurumların uzman hekim raporunda belirtilmesi halinde bedelleri Kurumca karşılanır.\n\n--- SUT 4.1.3(5) ---\n(5) Sağlık raporları,\nSUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile\ngeçerlidir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı. Tiotropiumun astım endikasyonu için SUT maddesinde ayrı hüküm görülmedi. Umeklidinyum mono (R03BB07) metinde listelenmediği için alınmadı."
+  },
+  {
+    "id": "SUT-4.2.24-UCLU",
+    "ad": "Sabit üçlü inhaler (İKS+LAMA+LABA)",
+    "atcOnek": [
+      "R03AL08",
+      "R03AL09"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Göğüs Hastalıkları",
+      "Göğüs Cerrahisi",
+      "Alerji",
+      "İç Hastalıkları",
+      "Çocuk Sağlığı ve Hastalıkları",
+      "Kardiyoloji"
+    ],
+    "raporsuzReceteBranslari": [
+      "Göğüs Hastalıkları",
+      "Göğüs Cerrahisi",
+      "Alerji",
+      "İç Hastalıkları"
+    ],
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "KOAH ise: uzman hekim raporu şart; en az 3 ay İKS+LABA veya LABA+LAMA sonrası yetersiz yanıt, sık atak ve dispne (mMRC ≥2 veya CAT ≥10) raporda yazılı mı?",
+      "Astım ise: erişkin, LABA + orta/yüksek doz İKS ile kontrolsüz ve önceki yıl en az bir alevlenme mi?",
+      "Flutikazon furoat 200 mcg içeren form ise (astım): yalnız göğüs hastalıkları veya alerji.",
+      "Başka LABA, LAMA veya İKS içeren müstahzarla birlikte yazılmamış olmalı."
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.24.A(9)-(10); 4.2.24.B(1)-(2); rapor süresi: SUT 4.1.3(5)",
+      "metin": "(9)\n(Ek:RG-26/10/2021-31640)(148) Beklometazon+formoterol+glikopronyum\n(Ek ibare:RG-25/8/2022-31934\nMükerrer)(94) veya flutikazonfuroat (Ek\nibare:RG-19/10/2023-32344)(100)100 mcg + umeklidinyum+\nvilanterol etken maddelerini sabit dozda içeren ürünler; uzun etkili beta-2\nagonist ve orta doz inhale kortikosteroid kombinasyonu ile yeterince kontrol\nedilemeyen ve önceki yıl bir veya daha fazla astım alevlenmesi yaşayan erişkin\nhastaların idame tedavisinde göğüs hastalıkları, göğüs cerrahisi, alerji, iç\nhastalıkları uzman hekimleri tarafından reçete edilir. Bu uzman hekimlerden\nbiri tarafından düzenlenen uzman hekim raporu mevcut ise tedavinin devamı için\ndiğer hekimlerce de reçete edilmesi halinde bedelleri Kurumca karşılanır.\n(10) (Ek:RG-19/10/2023-32344)(100)\nFlutikazonfuroat 200 mcg + umeklidinyum + vilanterol etken\nmaddelerini sabit dozda içeren ürünler; flutikazonfuroat 100 mcg + umeklidinyum\n+ vilanterol veya uzun etkili beta-2 agonist ve yüksek doz inhale\nkortikosteroid kombinasyonu ile yeterince kontrol edilemeyen ve önceki yıl bir\nveya daha fazla astım alevlenmesi yaşayan erişkin hastaların idame tedavisinde\ngöğüs hastalıkları veya alerji uzman hekimleri tarafından reçete edilir. Bu\nuzman hekimlerden biri tarafından düzenlenen uzman hekim raporu mevcut ise\ntedavinin devamı için diğer hekimlerce de reçete edilmesi halinde bedelleri\nKurumca karşılanır.\n\n--- SUT 4.2.24.B(1) ---\n4.2.24.B\n- Kronik obstrüktif akciğer hastalığı (KOAH) tedavisinde\n(1) (Değişik:RG-4/9/2019-30878\nMükerrer)(123) Formeterol, salmeterol (Ek\nibare:RG-23/5/2026-33262)(153) , arformoterol\nve bunların inhaler kortikosteroidlerle kombinasyonları, indakaterol,\nglikopironyum, (Ek ibare:RG-21/4/2022-31816)(89) ndakaterol+glikopironyum,\ntiotropium, vilanterol+flutikazon, vilanterol+umeklidinyum,\ntiotropium+olodaterol, beklometazon+formoterol+glikopronyum veya flutikazon\nfuroat+umeklidinyum+vilanterol etken maddeli ilaçlar; göğüs hastalıkları, göğüs\ncerrahisi, iç hastalıkları, çocuk sağlığı ve hastalıkları veya kardiyoloji\nuzman hekimleri tarafından veya bu uzman hekimlerden biri tarafından düzenlenen\nuzman hekim raporuna dayanılarak tüm hekimlerce reçete edilmesi halinde\nbedelleri Kurumca karşılanır.\n\n--- SUT 4.2.24.B(2) ---\n(2) (Değişik:RG-4/9/2019-30878\nMükerrer)(123) Beklometazon+formoterol+glikopronyum etken\nmaddelerini sabit dozda içeren veya flutikazon furoat+umeklidinyum+vilanterol\netken maddelerini sabit doz kombinasyonu şeklinde içeren ürünlerin;\na) En az 3 ay süreyle\ninhale kortikosteroid (İKS) ve uzun etkili solunum yolu beta-agonistleri (LABA)\n(Değişik ibare:RG-26/10/2021-31640)(148) veya en az 3\nay süreyle, uzun etkili solunum yolu beta-agonistleri (LABA) ve uzun etkili\nantikolinerjikler (LAMA) ile tedavi edildiği halde yeterli yanıt alınamayan,\nsık atak geçiren (yılda 2 ve üzeri atak veya 1 ve üzeri yatarak tedavi) ve\ndispnesi olan (mMrc 2 ve üzeri veya CAT skoru 10 ve üzeri) orta-ağır Kronik\nObstrüktif Akciğer Hastalığı (KOAH) olan erişkin hastaların idame tedavisinde\nkullanılmaları ve bu durumların uzman hekim raporunda belirtilmesi halinde\nbedelleri Kurumca karşılanır.\nb) Birbirleri ile\nveya uzun etkili solunum yolu beta-agonistleri (LABA), obstrüktif solunum yolu\nhastalıklarında kullanılan uzun etkili antikolinerjikler (LAMA) ve inhale\nkortikosteroidler (İKS) ile kombine olarak kullanılmaları halinde bedelleri\nKurumca karşılanmaz.\n\n--- SUT 4.1.3(5) ---\n(5) Sağlık raporları,\nSUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile\ngeçerlidir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı. Raporsuz yazma yalnız astım yolunda (A(9)) tanımlı; KOAH yolunda rapor şartı otomatik doğrulanamaz."
+  },
+  {
+    "id": "SUT-4.2.24-LTRA",
+    "ad": "Montelukast ve zafirlukast",
+    "atcOnek": [
+      "R03DC01",
+      "R03DC03"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "İç Hastalıkları",
+      "Çocuk Sağlığı ve Hastalıkları",
+      "Göğüs Hastalıkları",
+      "Alerji"
+    ],
+    "raporsuzReceteBranslari": [
+      "İç Hastalıkları",
+      "Çocuk Sağlığı ve Hastalıkları",
+      "Göğüs Hastalıkları",
+      "Alerji"
+    ],
+    "raporSuresiGunMax": 731,
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.24.A(2); rapor süresi: SUT 4.1.3(5)",
+      "metin": "(2) Montelukast,\nzafirlukast; iç hastalıkları, çocuk sağlığı ve hastalıkları, göğüs hastalıkları\nve alerji uzman hekimleri tarafından veya bu uzman hekimlerden biri tarafından\ndüzenlenen uzman hekim raporuna dayanılarak diğer hekimlerce de reçete edilebilir.\n\n--- SUT 4.1.3(5) ---\n(5) Sağlık raporları,\nSUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile\ngeçerlidir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı. Antihistaminikli montelukast kombinasyonları (4.2.24.C(1), KBB de yetkili) bu kuralda yok."
+  },
+  {
+    "id": "SUT-4.2.25-AE-YENI",
+    "ad": "Yeni nesil antiepileptikler (topiramat, vigabatrin, levetirasetam)",
+    "atcOnek": [
+      "N03AX11",
+      "N03AG04",
+      "N03AX14"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Nöroloji",
+      "Beyin ve Sinir Cerrahisi"
+    ],
+    "raporsuzReceteBranslari": [
+      "Nöroloji",
+      "Beyin ve Sinir Cerrahisi"
+    ],
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "Çocuk nörolojisi gibi yan dal ise yetkili mi kontrol edin.",
+      "Topiramat migren profilaksisi için ise: 4.2.19(2) şartları (nöroloji raporu, 6 ay diğer profilaktikler) sağlanıyor mu?"
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.25(1); rapor süresi: SUT 4.1.3(5)",
+      "metin": "4.2.25 - Antiepileptik ilaçların kullanım ilkeleri\n(1) (Değişik:RG-4/9/2019-30878\nMükerrer)(123) Yeni nesil antiepileptiklerin\n(lamotrigin, topiramat, vigabatrin, levatirasetam) (Değişik\nibare:RG-19/10/2023-32344)(100) nöroloji veya beyin cerrahisi\nuzman hekimleri tarafından veya bu uzman hekimlerden biri tarafından düzenlenen\nuzman hekim raporuna dayanılarak tüm hekimlerce reçete edilmesi halinde\nbedelleri Kurumca karşılanır.\n\n--- SUT 4.2.19(2)-(3) ---\n(2) Topiramat\ntedavisine, diğer profilaktik migren ilaçlarının 6 ay süreyle kullanılıp\netkisiz kaldığı durumlarda nöroloji uzman hekimince düzenlenen uzman hekim\nraporunda bu husus belirtilerek nöroloji uzman hekimince başlanır.\n(3) Uzman hekim\nraporu 1 yıl süreyle geçerlidir ve nöroloji uzman hekimince düzenlenen uzman\nhekim raporuna dayanılarak diğer hekimler tarafından en fazla birer aylık dozda\nreçete edilmesi halinde bedeli ödenir.\n\n--- SUT 4.1.3(5) ---\n(5) Sağlık raporları,\nSUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile\ngeçerlidir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı. Metindeki \"beyin cerrahisi\" branşı \"Beyin ve Sinir Cerrahisi\" olarak yazıldı."
+  },
+  {
+    "id": "SUT-4.2.25-LAMOTRIJIN",
+    "ad": "Lamotrijin (epilepsi / bipolar bozukluk)",
+    "atcOnek": [
+      "N03AX09"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Nöroloji",
+      "Beyin ve Sinir Cerrahisi",
+      "Psikiyatri"
+    ],
+    "raporsuzReceteBranslari": [
+      "Nöroloji",
+      "Beyin ve Sinir Cerrahisi",
+      "Psikiyatri"
+    ],
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "Psikiyatri reçetesi/raporu ise: endikasyon bipolar bozukluk mu?",
+      "Nöroloji veya beyin cerrahisi ise: antiepileptik (epilepsi) kullanımı mı?"
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.25(1), 4.2.2(8); rapor süresi: SUT 4.1.3(5)",
+      "metin": "4.2.25 - Antiepileptik ilaçların kullanım ilkeleri\n(1) (Değişik:RG-4/9/2019-30878\nMükerrer)(123) Yeni nesil antiepileptiklerin\n(lamotrigin, topiramat, vigabatrin, levatirasetam) (Değişik\nibare:RG-19/10/2023-32344)(100) nöroloji veya beyin cerrahisi\nuzman hekimleri tarafından veya bu uzman hekimlerden biri tarafından düzenlenen\nuzman hekim raporuna dayanılarak tüm hekimlerce reçete edilmesi halinde\nbedelleri Kurumca karşılanır.\n\n--- SUT 4.2.2(8) ---\n(8) (Değişik:RG-2/11/2024-32710)(115)\nLamotrijin bipolar bozukluk endikasyonunda psikiyatri uzman hekimleri\ntarafından veya bu hekimlerce düzenlenen uzman hekim raporuna dayanılarak tüm\nhekimlerce reçete edilebilir.\n\n--- SUT 4.1.3(5) ---\n(5) Sağlık raporları,\nSUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile\ngeçerlidir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı."
+  },
+  {
+    "id": "SUT-4.2.35-PREGABALIN",
+    "ad": "Pregabalin — sağlık kurulu raporu",
+    "atcOnek": [
+      "N03AX16",
+      "N02BF02"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "heyet",
+    "hekimBransHerhangi": [
+      "Nöroloji",
+      "Romatoloji",
+      "Algoloji",
+      "Dermatoloji",
+      "Endokrinoloji",
+      "Fiziksel Tıp ve Rehabilitasyon",
+      "Nefroloji",
+      "Ortopedi ve Travmatoloji",
+      "Geriatri",
+      "Beyin ve Sinir Cerrahisi"
+    ],
+    "raporluReceteBranslari": [
+      "Nöroloji",
+      "Romatoloji",
+      "Algoloji",
+      "Dermatoloji",
+      "Endokrinoloji",
+      "Fiziksel Tıp ve Rehabilitasyon",
+      "Nefroloji",
+      "Ortopedi ve Travmatoloji",
+      "Geriatri",
+      "Beyin ve Sinir Cerrahisi"
+    ],
+    "raporSuresiGunMax": 366,
+    "elleKontrol": [
+      "Endikasyona göre branş uyuyor mu? (epilepsi: yalnız nöroloji; nöropatik ağrı ve fibromiyaljide branş listeleri farklı)",
+      "Rapor ikinci veya üçüncü basamakta düzenlenmiş mi?",
+      "Pregabalin ile gabapentin birlikte yazılmamış olmalı.",
+      "Nöropatik ağrı veya fibromiyalji ise rapor süresi en fazla 6 ay (epilepsi: 1 yıl).",
+      "Yaygın anksiyete bozukluğu endikasyonunda ödenmez."
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.25(3), 4.2.35.A(2), 4.2.35.B(2)",
+      "metin": "(3) (Değişik:RG-4/9/2019-30878\nMükerrer)(123) Pregabalin etken maddeli ilaçların mono veya\nsabit doz kombinasyonlarının (Değişik ibare:RG-2/11/2024-32710)(115) ikinci\nveya üçüncü basamak (Değişik\nibare:RG-25/8/2022-31934 Mükerrer)(94) sağlık hizmeti\nsunucularında (Mülga ibare:RG-16/3/2023-32134 Mükerrer)(95)\ndüzenlenen en az bir nöroloji uzman hekiminin yer aldığı 1 yıl süreli\nsağlık kurulu raporuna istinaden nöroloji uzman hekimlerince reçete edilmesi\nhalinde bedelleri Kurumca karşılanır. Pregabalin etken maddeli ilaçların mono\nveya sabit doz kombinasyonlarının yaygın anksiyete bozukluğu endikasyonunda\nbedelleri Kurumca karşılanmaz. (Ek cümle:RG-25/8/2022-31934 Mükerrer)(94) Pregabalin\nve gabapentin kombine olarak kullanılamaz.\n\n--- SUT 4.2.35.A(2) ---\n(2) (Değişik:RG-4/9/2019-30878\nMükerrer)(123) Pregabalin etken maddeli ilaçların mono veya\nsabit doz kombinasyonlarının (Mülga ibare:RG-5/8/2024-32623 Mükerrer)(110)\nromatoloji, algoloji, deri ve zührevi hastalıkları, endokrinoloji ve\nmetabolizma hastalıkları, nöroloji, fiziksel tıp ve rehabilitasyon, nefroloji,\nortopedi ve travmatoloji, geriatri veya beyin cerrahisi uzman hekimlerinden en\naz birinin yer aldığı (Değişik ibare:RG-9/5/2024-32541 Mükerrer)(106) ikinci\nveya üçüncü basamak sağlık hizmeti sunucularında düzenlenen 6 ay süreli\nsağlık kurulu raporuna istinaden bu hekimlerce reçete edilmesi halinde\nbedelleri Kurumca karşılanır. (Ek\ncümle:RG-25/8/2022-31934 Mükerrer)(94) Pregabalin ve\ngabapentin kombine olarak kullanılamaz.\n\n--- SUT 4.2.35.B(2) ---\n(2) (Ek:RG-4/9/2019-30878\nMükerrer)(123) Pregabalin etken maddeli ilaçların mono veya\nsabit doz kombinasyonlarının, (Ek ibare:RG-2/11/2024-32710)(115)\nikinci veya üçüncü basamak sağlık kurumlarında düzenlenen\nromatoloji, ortopedi ve travmatoloji, fizik tedavi ve rehabilitasyon (Ek\nibare:RG-2/11/2024-32710)(115) , nöroloji\nveya algoloji uzman hekimlerinden en az birinin yer aldığı en fazla (Değişik\nibare:RG-2/11/2024-32710)(115) 6 ay süreli sağlık\nkurulu raporuna istinaden bu hekimlerce reçete edilmesi halinde bedelleri\nKurumca karşılanır."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Üç maddenin branş listeleri birleştirildi; endikasyona göre ayrım elle kontrolde."
+  },
+  {
+    "id": "SUT-4.2.35-GABAPENTIN",
+    "ad": "Gabapentin — sağlık kurulu raporu",
+    "atcOnek": [
+      "N03AX12",
+      "N02BF01"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "heyet",
+    "hekimBransHerhangi": [
+      "Nöroloji",
+      "Beyin ve Sinir Cerrahisi",
+      "Fiziksel Tıp ve Rehabilitasyon",
+      "Algoloji",
+      "Dermatoloji",
+      "Romatoloji",
+      "Ortopedi ve Travmatoloji",
+      "Geriatri",
+      "Endokrinoloji"
+    ],
+    "raporluReceteBranslari": [
+      "Nöroloji",
+      "Beyin ve Sinir Cerrahisi",
+      "Fiziksel Tıp ve Rehabilitasyon",
+      "Algoloji",
+      "Dermatoloji",
+      "Romatoloji",
+      "Ortopedi ve Travmatoloji",
+      "Geriatri",
+      "Endokrinoloji"
+    ],
+    "raporSuresiGunMax": 366,
+    "elleKontrol": [
+      "Epilepsi ise: yalnız nöroloji (1 yıl süreli rapor).",
+      "Nöropatik ağrı ise rapor süresi en fazla 6 ay.",
+      "Rapor ikinci veya üçüncü basamakta düzenlenmiş mi?",
+      "Pregabalin ile gabapentin birlikte yazılmamış olmalı."
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.25(5), 4.2.35.A(1)",
+      "metin": "(5) (Ek:RG-4/9/2019-30878\nMükerrer)(123) Gabapentin etken maddeli ilaçların (Değişik\nibare:RG-2/11/2024-32710)(115) ikinci veya üçüncü basamak\n(Değişik\nibare:RG-25/8/2022-31934 Mükerrer)(94) sağlık\nhizmeti sunucularında (Mülga ibare:RG-16/3/2023-32134 Mükerrer)(95)\ndüzenlenen en az bir nöroloji uzman hekiminin yer aldığı 1 yıl süreli\nsağlık kurulu raporuna istinaden nöroloji uzman hekimlerince reçete edilmesi\nhalinde bedelleri Kurumca karşılanır. (Ek cümle:RG-25/8/2022-31934 Mükerrer)(94) Pregabalin ve\ngabapentin kombine olarak kullanılamaz.\n\n--- SUT 4.2.35.A(1) ---\n(1) (Değişik:RG-4/9/2019-30878\nMükerrer)(123) Gabapentin etken maddeli ilaçların (Mülga\nibare:RG-5/8/2024-32623 Mükerrer)(110) nöroloji,\nbeyin cerrahisi, fiziksel tıp ve rehabilitasyon, algoloji, deri ve\nzührevi hastalıkları, romatoloji, ortopedi ve travmatoloji, geriatri veya\nendokrinoloji ve metabolizma hastalıkları uzman hekimlerinden en az birinin yer\naldığı (Değişik ibare:RG-9/5/2024-32541 Mükerrer)(106) ikinci\nveya üçüncü basamak sağlık hizmeti sunucularında düzenlenen 6 ay süreli\nsağlık kurulu raporuna istinaden bu hekimlerce reçete edilmesi halinde\nbedelleri Kurumca karşılanır. (Ek\ncümle:RG-25/8/2022-31934 Mükerrer)(94) Pregabalin ve\ngabapentin kombine olarak kullanılamaz."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Epilepsi ve nöropatik ağrı maddeleri birleştirildi."
+  },
+  {
+    "id": "SUT-4.2.17.A-BIFOSFONAT",
+    "ad": "Osteoporoz: oral/IV bifosfonatlar",
+    "atcOnek": [
+      "M05BA04",
+      "M05BA06",
+      "M05BA07",
+      "M05BB"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "İç Hastalıkları",
+      "Fiziksel Tıp ve Rehabilitasyon",
+      "Ortopedi ve Travmatoloji",
+      "Romatoloji",
+      "Tıbbi Ekoloji ve Hidroklimatoloji",
+      "Kadın Hastalıkları ve Doğum",
+      "Endokrinoloji"
+    ],
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "KMY ölçümü rapordan en çok 2 yıl önce mi; tarih ve sonucu reçete veya raporda yazılı mı? (75 yaş üstü veya osteoporotik patolojik kalça kırığında aranmaz)",
+      "T skoru eşiği: patolojik kırık varsa ≤ -1; kırıksız 65 yaş ve üstü ≤ -2,5; 65 yaş altı ≤ -3; sekonder osteoporozda ≤ -1.",
+      "Birden fazla osteoporoz ilacı birlikte yazılmamış olmalı (yalnız biri ödenir).",
+      "Reçeteyi yazan uzman hekim mi? (rapora dayanarak yalnız uzman hekimler)",
+      "Endikasyon osteoporoz mu? (Paget, onkoloji vb. için şartlar farklı)"
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.17.A(1)-(5)",
+      "metin": "(1) (Değişik:RG-21/4/2015-29333)33\nOsteoporoz tedavisinde bifosfonatlar (kombinasyonları dahil) ve diğer\nosteoporoz ilaçları (raloksifen, calcitonin, stronsiyum ranelat\n(kombinasyonları dahil), denosumab) aşağıda belirtilen koşullar çerçevesinde\nödenir. Bu ilaçlar tedavi süresinin belirtildiği sağlık raporuna dayanılarak\nreçete edilirler. Rapor süresi (Değişik ibare:RG-21/3/2018-30367)(106)\n2 yıldır. Bu grup ilaçların birlikte kombine kullanımı halinde sadece\nbirinin bedeli ödenir.\n(2) Osteoporozda ilaç\ntedavisi, düzenlenecek rapor tarihinden önce son (Değişik\nibare:RG-21/3/2018-30367)(106) iki yıl içinde yapılan\nKemik Mineral Yoğunluk (KMY) ölçümüyle planlanır. Ölçüm yılda bir defadan daha\nsık yapılamaz. KMY ölçümünün tarihi ve sonucu reçete veya raporda belirtilir.\nKMY ölçümü bir kalçasında protez olan hastada diğer kalçadan, her iki\nkalçasında da protez olan hastada vertebra ya da ön koldan yapılabilir.\n(3) 75 yaş ve\nüzerindeki hastalar ile raporunda osteoporotik patolojik kalça kırığı\nbelirtilen hastalarda KMY ölçümü şartı aranmaz.\n(4) Bu ilaçlar;\na) Patolojik\nkırığı olan hastalarda lomber bölgeden posteroanterior yapılan KMY ölçümünde\nlomber total (L1-4 veya L2-4) veya femur total veya femur boynu KMY ölçümünde\n“T” değerlerinden herhangi birinin -1 veya daha düşük olması durumunda,\nb) Patolojik\nkırığı olmayan 65 yaş ve üzeri hastalarda, lomber bölgeden posteroanterior\nyapılan KMY ölçümünde lomber total (L1-4 veya L2-4) veya femur total veya femur\nboynu KMY ölçümünde “T” değerlerinden herhangi birinin -2,5 veya daha düşük\nolması durumunda,\nc) Patolojik kırığı\nolmayan 65 yaş altı hastalarda; lomber bölgeden posteroanterior yapılan kemik\nmineral yoğunluk (KMY) ölçümünde lomber total (L1-4 veya L2-4) veya femur total\nveya femur boynu KMY ölçümünde “T” değerlerinden herhangi birinin -3 veya daha\ndüşük olması durumunda,\nç) Romatoid artrit,\nçölyak hastalığı, kronik inflamatuar barsak hastalığı (crohn hastalığı veya\nülseratif kolit), ankilozan spondilit, hipertiroidi, hipogonadizm,\nhipopituitarizm, anoreksia nevroza, kronik obstrüktif akciğer hastalığı, tip I\ndiyabet, cushing sendromu ve primer hiperparatiroidizmde, uzun süreli (en az 3\nay) ve > 5mg/gün sistemik kortikosteroid kullanımı olan, kanser tedavisi\nalan veya organ nakli uygulanmış hastalarda; sekonder gelişen osteoporozda KMY\nölçümünde lomber total (L1-4 veya L2-4) veya femur total veya femur boynu KMY\nölçümünde “T” değerlerinden herhangi birinin -1 veya daha düşük olması\ndurumunda, (primer hastalığını da belirtir sağlık raporu ile birlikte)\nreçetelenir.\nd) Bifosfanatların,\nkalça çıkığı veya bel kemiği zedelenmesine bağlı heterotopik ossifikasyon (HO)\nendikasyonu olan formları, bu endikasyonda prospektüsünde belirtilen dozlar ve\nsürelerde KMY ölçüm sonucu aranmaksızın kullanılabilir.\n(5) Bifosfanat grubu ilaçlar;\niç hastalıkları, fiziksel tıp ve rehabilitasyon, ortopedi ve travmatoloji,\nromatoloji, tıbbi ekoloji ve hidroklimatoloji, kadın hastalıkları ve\ndoğum, endokrinoloji uzmanları tarafından düzenlenen uzman hekim raporu ile tüm\nuzman hekimlerce reçete edilebilir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. \"Tüm uzman hekimlerce\" şartı tabloda ifade edilemediği için elle kontrole bırakıldı."
+  },
+  {
+    "id": "SUT-4.2.17.A-DENOSUMAB",
+    "ad": "Denosumab (osteoporoz, 60 mg) — sağlık kurulu raporu",
+    "atcOnek": [
+      "M05BX04"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "heyet",
+    "hekimBransHerhangi": [
+      "İç Hastalıkları",
+      "Fiziksel Tıp ve Rehabilitasyon",
+      "Romatoloji",
+      "Ortopedi ve Travmatoloji",
+      "Kadın Hastalıkları ve Doğum",
+      "Endokrinoloji",
+      "Tıbbi Onkoloji"
+    ],
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "KMY ölçümü rapordan en çok 2 yıl önce mi; tarih ve sonucu reçete veya raporda yazılı mı? (75 yaş üstü veya osteoporotik patolojik kalça kırığında aranmaz)",
+      "T skoru eşiği: patolojik kırık varsa ≤ -1; kırıksız 65 yaş ve üstü ≤ -2,5; 65 yaş altı ≤ -3; sekonder osteoporozda ≤ -1.",
+      "Birden fazla osteoporoz ilacı birlikte yazılmamış olmalı (yalnız biri ödenir).",
+      "Ürün 60 mg osteoporoz formu mu? (120 mg onkoloji formu başka maddededir)",
+      "Bifosfonat tolere edilemiyor, yanıtsız veya böbrek yetmezliği nedeniyle kullanılamıyor mu? (onkoloji hastaları: tıbbi onkoloji içeren kurul raporu)",
+      "Reçeteyi yazan uzman hekim mi?"
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.17.A(1)-(2), (6)(b)",
+      "metin": "(1) (Değişik:RG-21/4/2015-29333)33\nOsteoporoz tedavisinde bifosfonatlar (kombinasyonları dahil) ve diğer\nosteoporoz ilaçları (raloksifen, calcitonin, stronsiyum ranelat\n(kombinasyonları dahil), denosumab) aşağıda belirtilen koşullar çerçevesinde\nödenir. Bu ilaçlar tedavi süresinin belirtildiği sağlık raporuna dayanılarak\nreçete edilirler. Rapor süresi (Değişik ibare:RG-21/3/2018-30367)(106)\n2 yıldır. Bu grup ilaçların birlikte kombine kullanımı halinde sadece\nbirinin bedeli ödenir.\n(2) Osteoporozda ilaç\ntedavisi, düzenlenecek rapor tarihinden önce son (Değişik\nibare:RG-21/3/2018-30367)(106) iki yıl içinde yapılan\nKemik Mineral Yoğunluk (KMY) ölçümüyle planlanır. Ölçüm yılda bir defadan daha\nsık yapılamaz. KMY ölçümünün tarihi ve sonucu reçete veya raporda belirtilir.\nKMY ölçümü bir kalçasında protez olan hastada diğer kalçadan, her iki\nkalçasında da protez olan hastada vertebra ya da ön koldan yapılabilir.\n(3) 75 yaş ve\nüzerindeki hastalar ile raporunda osteoporotik patolojik kalça kırığı\nbelirtilen hastalarda KMY ölçümü şartı aranmaz.\n\n--- SUT 4.2.17.A(6) ---\n(6) (Ek\nibare:RG-25/7/2014-29071)(16) (Değişik:RG-5/8/2015-29436)39\nStronsiyum ranelat (kombinasyonları dahil), raloksifen ve denosumab;\nb) (Değişik:RG-30/12/2020-31350\n2. Mükerrer)(136)\nDenosumab;\n1) Hormon ablasyonu\nuygulanmış olan nonmetastatik prostat kanserli veya meme kanseri nedeniyle\nadjuvan aromataz inhibitörü tedavisi gören yüksek kırık riskine sahip\nhastalardaki osteoporoz tedavisinde; bu durumun belirtildiği, en az bir tıbbi\nonkoloji uzman hekiminin yer aldığı sağlık kurulu raporuna dayanılarak tüm\nuzman hekimlerce reçete edilmesi halinde bedelleri Kurumca karşılanır.\n2) Bifosfonatları\ntolere edemeyen veya yeterli yanıt alınamayan (Ek ibare:RG-16/3/2023-32134\nMükerrer)(95) veya renal yetmezlik nedeniyle\nbifosfonatları kullanamayan osteoporozlu hastalardan;\na) Postmenopozal\nosteoporozu bulunan kadın veya osteoporozu bulunan erkek hastaların tedavisinde\nveya\nb) Yüksek kırık riski\nolan yetişkin hastalarda uzun dönem glukokortikoid tedavisiyle ilişkili kemik\nkaybının tedavisinde\niç hastalıkları,\nfiziksel tıp ve rehabilitasyon, romatoloji, ortopedi ve travmatoloji, kadın\nhastalıkları ve doğum veya endokrinoloji ve metabolizma hastalıkları uzman\nhekimlerinden en az birinin yer aldığı ve bu durumların belirtildiği sağlık\nkurulu raporuna istinaden tüm uzman hekimlerce reçete edilmesi halinde\nbedelleri Kurumca karşılanır."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi (1) fıkrasına göre 2 yıl."
+  },
+  {
+    "id": "SUT-4.2.38-3-ANALOG",
+    "ad": "Analog insülinler ve pioglitazon",
+    "atcOnek": [
+      "A10AB04",
+      "A10AB05",
+      "A10AB06",
+      "A10AD04",
+      "A10AD05",
+      "A10AE04",
+      "A10AE05",
+      "A10AE06",
+      "A10BG03",
+      "A10BD05",
+      "A10BD06",
+      "A10BD09"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Endokrinoloji",
+      "İç Hastalıkları",
+      "Çocuk Sağlığı ve Hastalıkları",
+      "Kardiyoloji"
+    ],
+    "raporsuzReceteBranslari": [
+      "Endokrinoloji",
+      "İç Hastalıkları",
+      "Çocuk Sağlığı ve Hastalıkları",
+      "Kardiyoloji"
+    ],
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "Alogliptin+pioglitazon ise DPP-4 şartları da aranır (ayrı kural)."
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.38(3); rapor süresi: SUT 4.1.3(5)",
+      "metin": "(3)\n(Değişik:RG-9/9/2017-30175)(96) Analog insülinler,\npioglitazon, pioglitazonun oral kombinasyonları veya pioglitazonun insülin ile\nkombine kullanımları endokrinoloji, iç hastalıkları, çocuk sağlığı ve\nhastalıkları ve kardiyoloji uzman hekimlerince veya bu hekimlerce düzenlenen\nuzman hekim raporuna dayanılarak tüm hekimlerce reçete edilebilir.\n\n--- SUT 4.1.3(5) ---\n(5) Sağlık raporları,\nSUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile\ngeçerlidir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı. İnsülin degludek+aspart (A10AD06, sağlık kurulu raporu) ve glarjin+liksisenatid (A10AE54) kapsam dışı. İnsan insülinleri tüm hekimlerce yazılır."
+  },
+  {
+    "id": "SUT-4.2.38-5-EKSENATID",
+    "ad": "Eksenatid (GLP-1)",
+    "atcOnek": [
+      "A10BJ01",
+      "A10BX04"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Endokrinoloji"
+    ],
+    "raporluReceteBranslari": [
+      "Endokrinoloji",
+      "İç Hastalıkları",
+      "Aile Hekimliği"
+    ],
+    "raporsuzReceteBranslari": [
+      "Endokrinoloji"
+    ],
+    "raporSuresiGunMax": 366,
+    "elleKontrol": [
+      "Tedavi başlangıcında VKİ 35 kg/m² üzerinde mi; akut pankreatit öyküsü yok mu?",
+      "Raporsuz ise: yalnız başlangıç dozu (2x5 mcg, 1 kutu) ve başlama kriterleri reçetede yazılı mı?",
+      "İlk devam raporu 6 ay, sonrakiler 1 yıl süreli olmalı.",
+      "DPP-4 antagonisti ile birlikte yazılmamış olmalı."
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.38(5); aile hekimi yetkisi: SUT 4.1.1(8)",
+      "metin": "(5) (Değişik:RG-18/6/2016-29746)\n(52) Eksenatid; vücut kitle indeksi tedavi başlangıcında 35\nkg/m2’nin üzerinde olan ve tedavi öncesi anamnezde akut pankreatit geçirilme\nöyküsü bulunmayan tip 2 diyabet hastalarında;\na) Metformin ve/veya\nsülfonilürelerin maksimum tolere edilebilir dozlarında yeterli glisemik kontrol\nsağlanamamış hastalarda kombinasyon şeklinde,\nb) Metformin ve/veya\npioglitazon ile kombine ya da tek başına bazal insülin ile yeterli glisemik\nkontrol sağlanamamış hastalarda bazal insüline ek olarak kullanılabilir.\nc) Bu fıkradaki\nkriterlere uyan hastalara başlangıç dozu rapor şartı aranmaksızın (2x5mcg) (1\nkutu) olarak endokrinoloji uzman hekimlerince reçete edilir. Başlama kriterleri\nilk reçetede belirtilecektir. Tedaviye devam edilecekse; devam kararı, başlama\nkriterleri ve metformin ve/veya sülfonilüreler ve/veya pioglitazon ve/veya\nbazal insülin için hastaya verilen maksimum dozlar, 6 ay süreli endokrinoloji\nuzman hekim raporunda belirtilir. Tedaviye devam edilecekse bundan sonraki\nraporlar 1 yıl süreli düzenlenir. Söz konusu raporlara dayanılarak\nendokrinoloji veya iç hastalıkları uzman hekimlerince reçete edilir. Tedavi\nesnasında akut pankreatit geçirilmesi durumunda ilaç kesilir ve tekrar\nkullanılmaz.\nç) (Ek:RG-16/6/2020-31157\nMükerrer)(134) DPP-4 antagonistleri ile birlikte\nkullanılması halinde bedelleri Kurumca karşılanmaz.\n\n--- SUT 4.1.1(8) ---\n(8) Sağlık\nBakanlığınca aile hekimliği sözleşmesi yapılan veya yetkilendirilen hekimler,\naile hekimliği uzman hekiminin yazabildiği tüm ilaçları reçete edebilirler. (Ek cümle:RG-18/5/2024-32550)(108) SUT’un 4.2.13.1,\n4.2.13.2, 4.2.15.B, 4.2.15.C, 4.2.15.Ç, 4.2.15.D-1, 4.2.15.D-2, 4.2.15.E,\n4.2.15.F, 4.2.20 ve 4.2.38 maddelerinde yer alan ve sağlık raporuna istinaden\niç hastalıkları veya çocuk hastalıkları uzman hekimlerince reçete edilebilen\nilaçların, SUT’ta yer alan genel ve özel hükümler saklı kalmak\nkaydıyla sağlık raporuna istinaden Sağlık Bakanlığınca aile hekimliği\nsözleşmesi yapılan veya yetkilendirilen hekimlerce (Ek\nibare:RG-25/3/2025-32852)(125)\nveya aile hekimliği uzman hekimlerince de reçete edilmesi halinde\nbedelleri Kurumca ödenir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Liraglutid, dulaglutid ve semaglutid için 4.2.38 içinde hüküm görülmedi; kurala alınmadı."
+  },
+  {
+    "id": "SUT-4.2.9.A-ESA",
+    "ad": "Eritropoietin ve darbepoetin",
+    "atcOnek": [
+      "B03XA01",
+      "B03XA02",
+      "B03XA03"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "Endikasyon KBY anemisi veya (epoetin alfa-beta) myelodisplastik sendrom mu?",
+      "KBY: raporu nefroloji, iç hastalıkları, çocuk veya diyaliz sertifikalı uzman mı düzenlemiş?",
+      "KBY reçetesi: prediyaliz/periton diyalizinde nefroloji; hemodiyalizde nefroloji, iç hastalıkları, çocuk veya diyaliz sertifikalı hekim mi?",
+      "MDS: hematoloji raporu ve hematoloji veya iç hastalıkları reçetesi mi?",
+      "Tetkik tarihi ve sonucu reçete veya raporda; KBY başlangıcında Hb < 10 g/dL, Hb > 12 ise kesilir.",
+      "Raporda doz ve süre yazılı mı? Bir defada en fazla 1 aylık ilaç."
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.9.A(1)-(4), 4.2.9.A-1(1)-(2), 4.2.9.A-2; rapor süresi: SUT 4.1.3(5)",
+      "metin": "4.2.9.A -\nEritropoietin, darbepoietin ve roksadustat kullanım ilkeleri\n(Değişik:RG-19/10/2023-32344)(100)\n(1)\nEritropoietin ve darbepoietin preparatları kronik böbrek yetmezliği ile\nilişkili anemi ve myelodisplastik sendrom dışındaki endikasyonlarda,\nroksadustat preparatları ise kronik böbrek yetmezliği ile ilişkili anemi\ndışındaki endikasyonlarda Kurumca karşılanmaz.\n(2)\nTetkik sonuç belgesinin tarihi ve sonucu reçete veya raporda belirtilir.\n(3)\nEritropoietin alfa-beta-zeta, metoksipolietilen glikol epoetin beta,\ndarbepoetin ve roksadustat, endikasyon muadili olarak birbirlerinin yerine\nkullanılabilirler.\n(4)\nEritropoietin, darbepoetin ve roksadustatın ilgili uzman hekim raporlarında\nilacın kullanım dozu ve süresi belirtilir. Bir defada en fazla 1 aylık ilaç\nverilir.\n4.2.9.A-1 - Kronik böbrek\nyetmezliği ile ilişkili anemi endikasyonunda (Değişik:RG-19/10/2023-32344)(100)\n(1) Eritropoietin\nalfa-beta-zeta, metoksipolietilen glikol epoetin beta, darbepoetin ve\nroksadustat ile tedaviye başlamadan önce; hastanın ferritin ve/veya transferrin\nsaturasyonu (TSAT) değerlerine bakılacaktır. Bu değerler TSAT < %20 ve/veya\nferritin <100 µg/L ise hastaya öncelikle oral veya intravenöz demir\ntedavisine başlanacaktır. TSAT ≥ %20 ve/veya ferritin ≥ 100 µg/L olduğunda\nhemoglobin değeri 10 gr/dl altında ise tedaviye başlanır. Hedef hemoglobin\ndeğeri 11-12 gr/dl arasıdır. Hemoglobin değeri 11 gr/dl'ye ulaşıncaya kadar\nbaşlangıç dozunda tedaviye devam edilir ve Hb seviyesini 11-12 gr/dl arasında\ntutabilmek için idame dozda tedaviye devam edilir. Hb seviyesi 12 gr/dl'yi\naşınca tedavi kesilir. Hasta Hb seviyesi için takibe alınır ve Hb seviyesi\n11-12 gr/dl’nin arasına gelince hastaya idame dozda tedaviye tekrar\nbaşlanabilir. İdame tedavi sırasında ve/veya tedaviye yeniden başlandığında\nTSAT >%20 ve/veya ferritin >100 µg/L olmalıdır. Bu değerlere hemodiyaliz\nhastalarında 3 ayda bir, periton diyaliz hastalarında 4 ayda bir bakılır ve\ntetkik sonuç belgesinin tarihi ve sonucu reçete veya raporda belirtilir.\n(2) Eritropoietin\nalfa-beta-zeta, metoksipolietilen glikol epoetin beta, darbepoetin ve\nroksadustat nefroloji, iç hastalıkları, çocuk sağlığı ve hastalıkları uzman\nhekimleri veya diyaliz sertifikalı uzman hekimlerden biri tarafından düzenlenen\nuzman hekim raporuna dayanılarak reçete edilir. Reçeteler; prediyaliz ve\nperiton diyaliz hastalarında nefroloji uzman hekimi tarafından, hemodiyaliz\nhastalarında nefroloji, iç hastalıkları, çocuk sağlığı ve hastalıkları uzman\nhekimlerince veya diyaliz merkezinde görevli diyaliz sertifikalı tüm hekimlerce\nreçete edilebilir.\n(3) Tedaviye başlama\nve idame dozu, sırasıyla; darbepoetin için 0.25-0.75 mcg/kg/hafta ve idame dozu\n0.13-0.35 mcg/kg/hafta, eritropoietin alfa-beta-zeta için tedaviye başlangıç\ndozu 50-150 IU/kg/hafta ve idame dozu 25- 75 IU/kg/haftadır. Metoksipolietilen\nglikol epoetin beta için ise tedaviye başlama dozu iki haftada bir; 0,4-0,94\nmcg/kg, idame dozu ise ayda bir 0,8-1,88 mcg/kg dır.\n(4) Roksadustat için\nmevcut durumda eritropoez uyarıcı ajan (ESA) tedavisi almayan hastalarda\nbaşlangıç dozu en fazla, ağırlığı 100 kg'dan az olan hastalarda haftada üç kez\n70 mg ve ağırlığı 100 kg ve üzeri hastalarda haftada üç kez 100 mg'dır.\n(5) Mevcut durumda\nbir ESA tedavisi alırken durumu stabil olan diyaliz hastalarında, yalnızca\ngeçerli bir klinik neden olması ve bu durumun raporda belirtilmesi halinde\nroksadustat tedavisine geçilebilir. Başlangıç roksadustat dozu, geçişten önceki\n4 haftada reçete edilen ortalama ESA dozuna bağlı olup, ilacın Sağlık\nBakanlığınca onaylı Kısa Ürün Bilgisinde (KÜB) belirtildiği şekilde\nyapılmalıdır.\n4.2.9.A-2 - Myelodisplastik\nSendrom endikasyonunda\n(1) (Değişik:RG-26/9/2013-28777)(6)\nHemoglobin değeri 11 gr/dl'nin, blast oranı %5’in ve serum\neritropoietin düzeyi 500 mu/ml’nin altında olan hastalarda tedaviye başlanır.\nHedef hemoglobin değeri 12 gr/dl’dir. Hb seviyesi 12 gr/dl’yi aşınca tedavi\nkesilir. Eritropoietin alfa-beta için maksimum doz haftada 900 IU/kg’ı (Mülga\nibare:RG-9/5/2024-32541 Mükerrer)(106) aşmamalıdır.\nEritropoietin alfa-beta (Mülga ibare:RG-9/5/2024-32541 Mükerrer)(106),\nhematoloji uzman hekimi tarafından düzenlenen uzman hekim raporuna dayanılarak,\nhematoloji veya iç hastalıkları uzman hekimlerince reçete edilebilir. Hemogram\nsonuç belgesinin tarihi ve sonucu reçetede belirtilir.\n\n--- SUT 4.1.3(5) ---\n(5) Sağlık raporları,\nSUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile\ngeçerlidir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı. Diyaliz sertifikası branş listesiyle ifade edilemediği için branşlar otomatik kontrol edilmedi. Roksadustat kapsam dışı."
+  },
+  {
+    "id": "SUT-4.2.28.C-EZETIMIB",
+    "ad": "Ezetimib (mono ve statinli kombinasyonlar)",
+    "atcOnek": [
+      "C10AX09",
+      "C10BA02",
+      "C10BA05",
+      "C10BA06"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Kardiyoloji",
+      "İç Hastalıkları",
+      "Nöroloji",
+      "Kalp ve Damar Cerrahisi"
+    ],
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "En az 6 ay statine rağmen LDL > 100 mg/dL belgelenmiş mi; veya AST/ALT ya da CK yüksekliği nedeniyle statin kullanılamadığı belgelenmiş mi?",
+      "Kombinasyondaki statin dozu yüksek doz sınırındaysa 4.2.28.A-1(4) branş şartı da sağlanıyor mu?"
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.28.C(1)-(2); rapor süresi: SUT 4.1.3(5)",
+      "metin": "4.2.28.C\n– (Değişik başlık:RG-28/4/2021-31468 Mükerrer)(140) Ezetimib içeren\nmono/kombine ürünler, safra asidi tutucular ve ezetimib içeren mono/kombine\nürünler ile safra asidi tutucuların statinler ile birlikte kullanımı\n(1) En az 6 ay\nboyunca statinlerle tedavi edilmiş olmasına rağmen LDL düzeyi 100 mg/dL’nin\nüzerinde kalan hastalarda bu durumun belgelenmesi koşuluyla ve kardiyoloji, iç\nhastalıkları, nöroloji ya da kalp ve damar cerrahisi uzman hekimlerinden biri\ntarafından düzenlenen uzman hekim raporuna istinaden tüm hekimlerce reçete\nedilebilir.\n(2) Karaciğer\nenzimlerinden en az birinin (AST/SGOT ya da ALT/SGPT) normal değer aralığının\nüst sınırının en az 3 kat üstüne çıkması ya da kreatin fosfokinaz düzeylerinin\nnormal aralığının üst katının en az 2 kat üzerine çıkması durumlarında, bu\nnedenlerden dolayı statin kullanılamadığının belgelenmesi koşuluyla;\nkardiyoloji, iç hastalıkları, nöroloji ya da kalp ve damar cerrahisi uzman\nhekimlerinden biri tarafından düzenlenen uzman hekim raporuna istinaden tüm\nhekimlerce reçete edilebilir.\n\n--- SUT 4.1.3(5) ---\n(5) Sağlık raporları,\nSUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile\ngeçerlidir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı."
+  },
+  {
+    "id": "SUT-4.2.11-GLOKOM",
+    "ad": "Glokom ilaçları",
+    "atcOnek": [
+      "S01E"
+    ],
+    "raporGerekli": true,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Göz Hastalıkları"
+    ],
+    "raporsuzReceteBranslari": [
+      "Göz Hastalıkları"
+    ],
+    "raporSuresiGunMax": 731,
+    "elleKontrol": [
+      "Endikasyon glokom mu? (S01E grubundaki her ürün glokom ilacı olmayabilir)"
+    ],
+    "kaynak": {
+      "ad": "SUT",
+      "referans": "SUT 4.2.11(1); rapor süresi: SUT 4.1.3(5)",
+      "metin": "4.2.11 - Glokom ilaçları\n(1) Glokom ilaçları\nile tedaviye göz sağlığı ve hastalıkları uzman hekimi tarafından başlanacaktır.\nGöz sağlığı ve hastalıkları uzman hekimi tarafından düzenlenen uzman hekim\nraporuna dayanılarak diğer hekimlerce de reçete edilebilir.\n\n--- SUT 4.1.3(5) ---\n(5) Sağlık raporları,\nSUT’ta yer alan özel düzenlemeler hariç olmak üzere en fazla iki yıl süre ile\ngeçerlidir."
+    },
+    "gecerlilik": {
+      "baslangic": "2026-10-02",
+      "bitis": null
+    },
+    "durum": "taslak",
+    "girenRol": "AI taslağı (SUT metninden)",
+    "not": "Kaynak: mevzuat.gov.tr konsolide SUT, MevzuatNo 17229 (metindeki en son değişiklik RG-2/10/2026-33388). ATC kodları SUT metninde yazmaz; taslağı hazırlayan eşledi, alan uzmanı doğrulamalı. Rapor süresi maddede yazmıyor; genel hüküm (en fazla 2 yıl) uygulandı. Metindeki \"göz sağlığı ve hastalıkları\" branşı \"Göz Hastalıkları\" olarak yazıldı; uygulamadaki branş adıyla eşleşmeli."
   }
 ]

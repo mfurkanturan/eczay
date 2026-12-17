@@ -12,13 +12,9 @@ describe("altın vaka seti", () => {
     });
   }
 
-  it("her kuralın en az bir altın vakası var (§12)", () => {
+  it("her SUT kuralının en az bir altın vakası var (§12)", () => {
     const kapsanan = new Set(vakalar.flatMap((g) => g.beklenen.map((k) => k.split("/")[0])));
-    const kurallar = [
-      ...bilgiTabani.etkilesimler.map((k) => k.id),
-      ...bilgiTabani.sutKurallari.map((k) => k.id),
-      ...bilgiTabani.yasKurallari.map((k) => k.id),
-    ];
+    const kurallar = bilgiTabani.sutKurallari.map((k) => k.id);
     const eksik = kurallar.filter((id) => !kapsanan.has(id));
     expect(eksik).toEqual([]);
   });

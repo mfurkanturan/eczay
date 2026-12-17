@@ -116,6 +116,10 @@ export function vakaOlustur(ham: HamVaka, bt: BilgiTabani): VakaSonucu {
     ...(ham.receteHekimBrans?.trim() ? { receteHekimBrans: ham.receteHekimBrans.trim() } : {}),
     lab,
     ilaclar,
+    ...(ham.gebelik ? { gebelik: true } : {}),
+    ...(ham.gebelik && [1, 2, 3].includes(ham.trimester ?? 0) ? { trimester: ham.trimester } : {}),
+    ...(ham.emzirme ? { emzirme: true } : {}),
+    ...(ham.karacigerYetmezligi ? { karacigerYetmezligi: true } : {}),
     ...(ham.alerjiler?.length ? { alerjiler: ham.alerjiler.map((a) => a.trim()).filter(Boolean) } : {}),
     ...(ham.rapor
       ? {

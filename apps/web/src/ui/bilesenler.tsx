@@ -7,7 +7,7 @@ export const Dugme = ({ className, birincil, ...p }: ComponentProps<"button"> & 
   <button
     type="button"
     className={cn(
-      "tiklanir min-h-8 px-3 disabled:cursor-default disabled:opacity-50",
+      "tiklanir min-h-10 px-4 disabled:cursor-default disabled:opacity-50",
       birincil && "!border-vurgu !bg-vurgu text-white",
       className,
     )}
@@ -15,15 +15,18 @@ export const Dugme = ({ className, birincil, ...p }: ComponentProps<"button"> & 
   />
 );
 
-export const alanSinifi = "cerceve min-h-8 w-full bg-alan px-2 text-base sm:text-sm";
+export const alanSinifi = "cerceve min-h-10 w-full !rounded-lg bg-alan px-3 text-base sm:text-sm";
 export const Girdi = ({ className, ...p }: ComponentProps<"input">) => <input className={cn(alanSinifi, className)} {...p} />;
 export const Liste = ({ className, ...p }: ComponentProps<"select">) => <select className={cn(alanSinifi, className)} {...p} />;
 
-/** Bölüm: başlık satırı + içerik. */
-export const Grup = ({ baslik, children, className }: { baslik: ReactNode; children: ReactNode; className?: string }) => (
+/** Bölüm: isteğe bağlı sıra numarası, başlık ve içerik. */
+export const Grup = ({ baslik, no, children, className }: { baslik: ReactNode; no?: number; children: ReactNode; className?: string }) => (
   <section className={cn("cerceve min-w-0 bg-panel", className)}>
-    <h2 className="border-b border-acik-kenar px-3 py-2 font-semibold">{baslik}</h2>
-    <div className="p-3">{children}</div>
+    <h2 className="flex items-center gap-2.5 px-4 pt-3 text-base font-semibold">
+      {no && <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-marka text-xs text-white">{no}</span>}
+      {baslik}
+    </h2>
+    <div className="p-4 pt-3">{children}</div>
   </section>
 );
 

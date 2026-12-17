@@ -1,7 +1,7 @@
 // Etkileşim: tüm ilaç ikilileri için matris araması. n ilaç → n(n−1)/2 kontrol.
 
 import type { BilgiTabani, Bulgu, Vaka } from "../types";
-import { gecerliMi, kaynakYaz, tumAtc } from "./ortak";
+import { atcUyar, gecerliMi, kaynakYaz, tumAtc } from "./ortak";
 
 export function etkilesimKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
   const out: Bulgu[] = [];
@@ -16,8 +16,8 @@ export function etkilesimKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
         const eslesir = tumAtc(a).some((x) =>
           tumAtc(b).some(
             (y) =>
-              (x.startsWith(k.atcA) && y.startsWith(k.atcB)) ||
-              (x.startsWith(k.atcB) && y.startsWith(k.atcA)),
+              (atcUyar(x, [k.atcA]) && atcUyar(y, [k.atcB])) ||
+              (atcUyar(x, [k.atcB]) && atcUyar(y, [k.atcA])),
           ),
         );
         const anahtar = `${k.id}|${i}|${j}`;
@@ -32,7 +32,7 @@ export function etkilesimKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
           gerekce: k.mekanizma,
           kaynak: kaynakYaz(k.kaynak, k.gecerlilik),
           oneri: k.oneri,
-          ...(k.ornek ? { kuralDurumu: "ornek" as const } : {}),
+          kuralDurumu: k.ornek ? "ornek" : "taslak",
         });
       }
     }

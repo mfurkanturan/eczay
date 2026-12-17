@@ -1,11 +1,11 @@
 import { Grup, basHucre, hucre } from "../ui/bilesenler";
 
 const BILGILER = [
-  ["Neyi kontrol eder?", "SUT rapor şartları (rapor türü, branş, süre, doz), ilaç etkileşimi, ilaç alerjisi, yaşa uygunluk ve aynı etken maddenin iki kez yazılması."],
+  ["Neyi kontrol eder?", "SUT rapor şartları (rapor türü, branş, süre, doz), ilaç etkileşimi, ilaç alerjisi, yaşa uygunluk, böbrek, karaciğer, gebelik ve emzirme uygunsuzluğu ve aynı etken maddenin iki kez yazılması."],
   ["Nasıl karar verir?", "Kararı yazılı kurallar verir, yapay zekâ değil. Her uyarının kaynağı ve gerekçesi sonuç ekranındaki ayrıntı bölümünde görünür."],
   ["Hasta verisi", "Ad, kimlik numarası veya adres sorulmaz. Girilen her şey tarayıcıda kalır; sunucuya veri gönderilmez."],
   ["Kurulum", "Kurulum yoktur: bilgisayar, tablet veya telefonun tarayıcısında çalışır."],
-  ["Demo sınırları", "SUT kuralları taslaktır ve alan uzmanı onayı beklemektedir; etkileşim ve yaş kuralları yalnızca örnektir. Araç hiçbir zaman “sorun yok” demez ve mesleki değerlendirmenin yerine geçmez."],
+  ["Demo sınırları", "Kuralların tümü taslak ya da örnektir; alan uzmanı onayı beklemektedir. Araç hiçbir zaman “sorun yok” demez ve mesleki değerlendirmenin yerine geçmez."],
 ] as const;
 
 export function Hakkinda() {

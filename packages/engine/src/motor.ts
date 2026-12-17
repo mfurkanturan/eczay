@@ -4,6 +4,7 @@ import { alerjiKontrol } from "./modules/alerji";
 import { genisEtkilesimKontrol } from "./modules/etkilesim-genis";
 import { etkilesimKontrol } from "./modules/etkilesim";
 import { mukerrerKontrol } from "./modules/mukerrer";
+import { organKontrol } from "./modules/organ";
 import { raporKontrol } from "./modules/rapor";
 import { yasKontrol } from "./modules/yas";
 import type { BilgiTabani, Bulgu, Seviye, Vaka } from "./types";
@@ -89,6 +90,7 @@ export function degerlendir(v: Vaka, bt: BilgiTabani): Bulgu[] {
     ...elle,
     ...genisEtkilesimKontrol(v, bt, elle),
     ...yasKontrol(v, bt),
+    ...organKontrol(v, bt),
     ...mukerrerKontrol(v),
   ];
   const gorulen = new Set<string>();

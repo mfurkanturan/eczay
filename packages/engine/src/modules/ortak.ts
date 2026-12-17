@@ -9,7 +9,8 @@ export function kaynakYaz(k: Kaynak, g: Gecerlilik) {
 }
 
 export function atcUyar(atc: string, onekler: string[]): boolean {
-  return onekler.some((o) => atc.startsWith(o));
+  // Glukozamin M01A altında durur ama NSAİİ değildir.
+  return onekler.some((o) => atc.startsWith(o) && !(o === "M01A" && atc === "M01AX05"));
 }
 
 /** Ürünün kendi ATC kodu ve (kombineyse) bileşenlerinin kodları. */

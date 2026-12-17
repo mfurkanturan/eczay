@@ -5,6 +5,7 @@ import ornekUrunler from "./urunler.json";
 import etkilesimler from "./etkilesimler.json";
 import sutKurallari from "./sut-kurallari.json";
 import yasKurallari from "./yas-kurallari.json";
+import organKurallari from "./organ-kurallari.json";
 import { urunlereCevir, type TitckSatiri } from "./titck.mjs";
 
 // SUT metni kombine ürünleri AÇIKÇA kapsayan kurallar. Listede olmayan kural, yalnız bileşenden
@@ -31,6 +32,7 @@ export const bilgiTabani: BilgiTabani = {
     KOMBINE_DAHIL.has(k.id) ? { ...k, kombineDahil: true } : k,
   ),
   yasKurallari: yasKurallari as BilgiTabani["yasKurallari"],
+  organKurallari: organKurallari as BilgiTabani["organKurallari"],
 };
 
 export const bilgiTabaniUyari: string = meta.uyari;

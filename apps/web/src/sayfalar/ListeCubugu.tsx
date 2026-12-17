@@ -22,8 +22,8 @@ export function ListeCubugu() {
   }
 
   return (
-    <div className="mx-3 mt-3 flex flex-wrap items-center gap-2 print:hidden">
-      <p className="min-w-0">
+    <div className="cerceve mx-3 mt-3 flex flex-wrap items-center gap-2 bg-panel px-4 py-2 print:hidden">
+      <p className="mr-auto min-w-0">
         {liste ? (
           <>İlaç listesi: <strong>{bilgiTabani.urunler.length.toLocaleString("tr-TR")} ürün</strong> <span className="text-soluk">({liste.dosya.slice(0, 40)})</span></>
         ) : (

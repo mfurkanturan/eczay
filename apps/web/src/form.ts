@@ -16,6 +16,10 @@ export interface Form {
   yas: string;
   receteBrans: string;
   alerji: string;
+  gebelik: boolean;
+  trimester: string;
+  emzirme: boolean;
+  karaciger: boolean;
   satirlar: Satir[];
   raporVar: boolean;
   raporTuru?: RaporTuru;
@@ -29,7 +33,7 @@ export interface Form {
 export const bosSatir = (): Satir => ({ sorgu: "", dozMetni: "", kutu: "", raporluDozMg: "" });
 
 export const bosForm = (tarih: string): Form => ({
-  tarih, yas: "", receteBrans: "", alerji: "", satirlar: [bosSatir()], raporVar: false,
+  tarih, yas: "", receteBrans: "", alerji: "", gebelik: false, trimester: "", emzirme: false, karaciger: false, satirlar: [bosSatir()], raporVar: false,
   icd: "", brans: "", raporBas: "", raporBit: "", lab: {},
 });
 
@@ -46,6 +50,9 @@ export function formdanHamVaka(f: Form): HamVaka {
     ...(f.yas.trim() ? { yas: Number(f.yas) } : {}),
     ...(f.receteBrans.trim() ? { receteHekimBrans: f.receteBrans } : {}),
     lab,
+    ...(f.gebelik ? { gebelik: true, ...(f.trimester ? { trimester: Number(f.trimester) } : {}) } : {}),
+    ...(f.emzirme ? { emzirme: true } : {}),
+    ...(f.karaciger ? { karacigerYetmezligi: true } : {}),
     ...(f.alerji.trim() ? { alerjiler: f.alerji.split(/[,;]+/).filter((a) => a.trim()) } : {}),
     ilaclar: doluSatirlar(f).map((s) => ({
       ...(s.urunId ? { urunId: s.urunId } : { sorgu: s.sorgu }),

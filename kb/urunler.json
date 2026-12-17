@@ -28,5 +28,20 @@
   {"id":"U027","ad":"Vildagliptin 50 mg tablet","form":"tablet","etkenler":[{"ad":"vildagliptin","atc":"A10BH02","miktarMg":50}]},
   {"id":"U028","ad":"Linagliptin 5 mg tablet","form":"tablet","etkenler":[{"ad":"linagliptin","atc":"A10BH05","miktarMg":5}]},
   {"id":"U029","ad":"Dapagliflozin 10 mg tablet","form":"tablet","etkenler":[{"ad":"dapagliflozin","atc":"A10BK01","miktarMg":10}]},
-  {"id":"U030","ad":"Empagliflozin 10 mg tablet","form":"tablet","etkenler":[{"ad":"empagliflozin","atc":"A10BK03","miktarMg":10}]}
+  {"id":"U030","ad":"Empagliflozin 10 mg tablet","form":"tablet","etkenler":[{"ad":"empagliflozin","atc":"A10BK03","miktarMg":10}]},
+  {"id":"U031","ad":"Formoterol 12 mcg inhaler","form":"inhaler","etkenler":[{"ad":"formoterol","atc":"R03AC13","miktarMg":0.012}]},
+  {"id":"U032","ad":"Tiotropium 18 mcg inhaler","form":"inhaler","etkenler":[{"ad":"tiotropium","atc":"R03BB04","miktarMg":0.018}]},
+  {"id":"U033","ad":"Flutikazon/umeklidinyum/vilanterol inhaler","form":"inhaler","etkenler":[{"ad":"üçlü inhaler","atc":"R03AL08","miktarMg":0}]},
+  {"id":"U034","ad":"Montelukast 10 mg tablet","form":"tablet","etkenler":[{"ad":"montelukast","atc":"R03DC03","miktarMg":10}]},
+  {"id":"U035","ad":"Levetirasetam 500 mg tablet","form":"tablet","etkenler":[{"ad":"levetirasetam","atc":"N03AX14","miktarMg":500}]},
+  {"id":"U036","ad":"Lamotrijin 100 mg tablet","form":"tablet","etkenler":[{"ad":"lamotrijin","atc":"N03AX09","miktarMg":100}]},
+  {"id":"U037","ad":"Pregabalin 75 mg kapsül","form":"kapsül","etkenler":[{"ad":"pregabalin","atc":"N02BF02","miktarMg":75}]},
+  {"id":"U038","ad":"Gabapentin 300 mg kapsül","form":"kapsül","etkenler":[{"ad":"gabapentin","atc":"N02BF01","miktarMg":300}]},
+  {"id":"U039","ad":"Alendronat 70 mg tablet","form":"tablet","etkenler":[{"ad":"alendronat","atc":"M05BA04","miktarMg":70}]},
+  {"id":"U040","ad":"Denosumab 60 mg enjektör","form":"enjektör","etkenler":[{"ad":"denosumab","atc":"M05BX04","miktarMg":60}]},
+  {"id":"U041","ad":"İnsülin glarjin kalem","form":"kalem","etkenler":[{"ad":"insülin glarjin","atc":"A10AE04","miktarMg":0}]},
+  {"id":"U042","ad":"Eksenatid 10 mcg kalem","form":"kalem","etkenler":[{"ad":"eksenatid","atc":"A10BJ01","miktarMg":0.01}]},
+  {"id":"U043","ad":"Epoetin alfa 4000 IU enjektör","form":"enjektör","etkenler":[{"ad":"epoetin alfa","atc":"B03XA01","miktarMg":0}]},
+  {"id":"U044","ad":"Ezetimib 10 mg tablet","form":"tablet","etkenler":[{"ad":"ezetimib","atc":"C10AX09","miktarMg":10}]},
+  {"id":"U045","ad":"Latanoprost göz damlası","form":"damlası","etkenler":[{"ad":"latanoprost","atc":"S01EE01","miktarMg":0}]}
 ]

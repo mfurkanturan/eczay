@@ -6,7 +6,7 @@ import { bilgiTabani } from "../../../../kb";
 import { bosForm, bosSatir, doluSatirlar, formdanHamVaka, type Form, type RaporTuru, type Satir } from "../form";
 import { ornekler } from "../ornekler";
 import { Alinti, DurumRozeti } from "../ortak";
-import { Acilir, Sekmeler, Alan, Dugme, Girdi, Grup, Liste, alanSinifi, basHucre, cn, hucre } from "../ui/bilesenler";
+import { Acilir, Sekmeler, Alan, Dugme, Girdi, Grup, Liste, alanSinifi, cn } from "../ui/bilesenler";
 
 // Bu ekranda hasta kimliği alanı YOKTUR (P1). Veri hiçbir yere gönderilmez; her şey tarayıcıda çalışır.
 
@@ -14,10 +14,10 @@ type Seviye = Bulgu["seviye"];
 
 const bugun = () => new Date().toISOString().slice(0, 10);
 
-const SEVIYE: Record<Seviye, { etiket: string; kisa: string; hucre: string }> = {
-  engelleyici: { etiket: "Engelleyici", kisa: "ENGEL", hucre: "bg-engel-zemin text-engel" },
-  dikkat: { etiket: "Dikkat", kisa: "DİKKAT", hucre: "bg-dikkat-zemin" },
-  bilgi: { etiket: "Bilgi", kisa: "BİLGİ", hucre: "bg-bilgi-zemin text-bilgi" },
+const SEVIYE: Record<Seviye, { etiket: string; rozet: string; serit: string }> = {
+  engelleyici: { etiket: "Engel", rozet: "bg-engel text-white", serit: "border-l-engel" },
+  dikkat: { etiket: "Dikkat", rozet: "bg-dikkat-zemin text-dikkat", serit: "border-l-dikkat" },
+  bilgi: { etiket: "Bilgi", rozet: "bg-bilgi-zemin text-bilgi", serit: "border-l-bilgi" },
 };
 
 const RAPOR_TURLERI = [["uzman", "Uzman hekim raporu"], ["heyet", "Sağlık kurulu (heyet) raporu"]] as const;
@@ -27,9 +27,7 @@ const LAB_BIRIM: Record<string, string> = {
 };
 
 const BRANSLAR = [
-  "Aile Hekimliği", "Acil Tıp", "Beyin ve Sinir Cerrahisi", "Çocuk Sağlığı ve Hastalıkları",
-  "Dermatoloji", "Endokrinoloji", "Geriatri", "Göğüs Hastalıkları", "İç Hastalıkları",
-  "Kalp ve Damar Cerrahisi", "Kardiyoloji", "Nefroloji", "Nöroloji", "Radyoloji",
+  "Acil Tıp", "Aile Hekimliği", "Alerji", "Algoloji", "Beyin ve Sinir Cerrahisi", "Dermatoloji", "Endokrinoloji", "Fiziksel Tıp ve Rehabilitasyon", "Geriatri", "Göz Hastalıkları", "Göğüs Cerrahisi", "Göğüs Hastalıkları", "Kadın Hastalıkları ve Doğum", "Kalp ve Damar Cerrahisi", "Kardiyoloji", "Nefroloji", "Nöroloji", "Ortopedi ve Travmatoloji", "Psikiyatri", "Radyoloji", "Romatoloji", "Tıbbi Ekoloji ve Hidroklimatoloji", "Tıbbi Onkoloji", "Çocuk Sağlığı ve Hastalıkları", "İç Hastalıkları",
 ];
 
 /** Bulgu başlığı ilaç adını zaten gösterdiği için mesajın başındaki "İlaç: " önekini atar. */
@@ -61,10 +59,10 @@ function kararVer(sayac: Record<Seviye, number>, bekleyen: number, eslesmeyen: n
   return { tur: "temiz", baslik: "Tanımlı kurallarda uyarı yok", alt: "Yalnızca bilgi tabanındaki kurallar için geçerlidir." };
 }
 
-const KARAR_STIL: Record<Karar["tur"], string> = {
-  engel: "border-engel bg-engel-zemin text-engel",
-  dikkat: "border-dikkat bg-dikkat-zemin text-dikkat",
-  temiz: "border-tamam bg-tamam-zemin text-tamam",
+const KARAR_STIL: Record<Karar["tur"], { kutu: string; simge: string }> = {
+  engel: { kutu: "bg-engel text-white", simge: "✕" },
+  dikkat: { kutu: "bg-[#ffd45c] text-yazi", simge: "!" },
+  temiz: { kutu: "bg-tamam text-white", simge: "✓" },
 };
 
 export function Kontrol() {
@@ -74,7 +72,6 @@ export function Kontrol() {
   const [yapistirNotu, setYapistirNotu] = useState("");
   const [isaretli, setIsaretli] = useState<Record<string, boolean>>({});
   const [kopyaNotu, setKopyaNotu] = useState("");
-  const [secili, setSecili] = useState(0);
 
   const { tarih, yas, receteBrans, satirlar, raporVar, raporTuru, icd, brans, raporBas, raporBit, lab } = form;
   const degistir = (deg: Partial<Form>) => {
@@ -101,7 +98,6 @@ export function Kontrol() {
   const tamamlanan = kontroller.filter((b) => isaretli[kontrolAnahtari(b)]).length;
   const eslesmeyen = bulgular.filter((b) => b.kuralId === "SIS/belirsiz" || b.kuralId === "SIS/taninmadi").length;
   const karar = kararVer(sayac, kontroller.length - tamamlanan, eslesmeyen);
-  const seciliBulgu = uyarilar[Math.min(secili, uyarilar.length - 1)];
 
   const temizle = (yeni: Form = bosForm(bugun())) => {
     setForm(yeni);
@@ -109,7 +105,6 @@ export function Kontrol() {
     setYapistirMetni("");
     setYapistirNotu("");
     setKopyaNotu("");
-    setSecili(0);
   };
 
   const ornekYukle = (yeni: Form) => {
@@ -188,7 +183,7 @@ export function Kontrol() {
         <button
           type="button"
           onClick={() => document.getElementById("sonuc")?.scrollIntoView({ behavior: "smooth" })}
-          className={cn("sticky top-0 z-40 mt-2 flex w-full items-center gap-2 border-b-2 px-3 py-2 text-left font-bold lg:hidden print:hidden", KARAR_STIL[karar.tur])}
+          className={cn("sticky top-0 z-40 mt-2 flex w-full items-center gap-2 border-b-2 px-3 py-2 text-left font-bold lg:hidden print:hidden", KARAR_STIL[karar.tur].kutu)}
         >
           <span className="mr-auto">{karar.baslik}</span>
           <span className="tiklanir px-2.5 py-1 text-yazi">Sonuca git</span>
@@ -201,9 +196,9 @@ export function Kontrol() {
         ))}
       </datalist>
 
-      <main className="grid items-start gap-3 p-3 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] print:block">
+      <main className="grid items-start gap-3 p-3 lg:grid-cols-[minmax(0,33rem)_minmax(0,1fr)] print:block">
         <div className="min-w-0 space-y-3 print:hidden">
-          <Grup baslik="Reçete bilgisi">
+          <Grup no={1} baslik="Hasta ve reçete">
             <div className="grid gap-2 sm:grid-cols-[9.5rem_4.5rem_1fr]">
               <Alan id="tarih" etiket="Reçete tarihi">
                 <Girdi id="tarih" type="date" value={tarih} onChange={(e) => degistir({ tarih: e.target.value })} />
@@ -220,9 +215,26 @@ export function Kontrol() {
                 <Girdi id="alerji" value={form.alerji} placeholder="ör. penisilin, aspirin" onChange={(e) => degistir({ alerji: e.target.value })} />
               </Alan>
             </div>
+            <fieldset className="flex flex-wrap items-center gap-2 pt-3">
+              <legend className="sr-only">Hastanın durumu</legend>
+              {([["gebelik", "Gebe"], ["emzirme", "Emziriyor"], ["karaciger", "Karaciğer yetmezliği"]] as const).map(([alan, ad]) => (
+                <label key={alan} className={cn("tiklanir flex min-h-10 items-center gap-2 px-3", form[alan] && "!border-vurgu !bg-secili")}>
+                  <input type="checkbox" className="size-4" checked={form[alan]} onChange={(e) => degistir({ [alan]: e.target.checked })} />
+                  {ad}
+                </label>
+              ))}
+              {form.gebelik && (
+                <Liste aria-label="Trimester" className="!w-auto" value={form.trimester} onChange={(e) => degistir({ trimester: e.target.value })}>
+                  <option value="">Trimester?</option>
+                  <option value="1">1. trimester</option>
+                  <option value="2">2. trimester</option>
+                  <option value="3">3. trimester</option>
+                </Liste>
+              )}
+            </fieldset>
           </Grup>
 
-          <Grup baslik={`İlaçlar (${dolu.length})`}>
+          <Grup no={2} baslik={`İlaçlar (${dolu.length})`}>
             <Sekmeler etiket="İlaç giriş yöntemi" secenekler={[["elle", "İlaç listesi"], ["yapistir", "Ekrandan yapıştır"]]} secili={girisSekmesi} sec={setGirisSekmesi} />
             <div className="pt-2">
               {yapistirNotu && <p className="mb-1" role="status">{yapistirNotu}</p>}
@@ -265,7 +277,7 @@ export function Kontrol() {
             </div>
           </Grup>
 
-          <Grup baslik="Rapor bilgisi">
+          <Grup no={3} baslik="Rapor">
             <label className="flex min-h-7 items-center gap-2">
               <input type="checkbox" className="size-4" checked={raporVar} onChange={(e) => degistir({ raporVar: e.target.checked })} />
               Rapor var
@@ -296,7 +308,7 @@ export function Kontrol() {
             )}
           </Grup>
 
-          <Grup baslik="Laboratuvar (isteğe bağlı)">
+          <Grup no={4} baslik="Tahlil (isteğe bağlı)">
             <Acilir baslik="Değer gir">
               <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-3">
                 {LAB_PARAMETRELERI.map((p) => (
@@ -309,81 +321,64 @@ export function Kontrol() {
           </Grup>
         </div>
 
-        <div id="sonuc" className="min-w-0 scroll-mt-12 space-y-3">
-          <Grup baslik="Kontrol sonucu">
-            {!ilacVar ? (
-              <p className="text-soluk">İlaç girin ya da araç çubuğundan bir örnek reçete açın.</p>
-            ) : (
-              <div className="space-y-2">
-                <div role="status" className={cn("flex flex-wrap items-baseline gap-x-3 rounded-r-md border-l-4 px-3 py-2.5", KARAR_STIL[karar.tur])}>
-                  <strong className="text-lg">{karar.baslik}</strong>
-                  <span className="text-yazi">{karar.alt}</span>
+        <div id="sonuc" className="min-w-0 scroll-mt-12 space-y-3 lg:sticky lg:top-3 lg:max-h-[calc(100vh-1.5rem)] lg:overflow-y-auto">
+          {!ilacVar ? (
+            <section className="cerceve bg-panel p-5">
+              <h2 className="text-xl font-semibold">Reçeteyi girin, sonuç burada çıksın</h2>
+              <p className="pt-1 text-soluk">Ya da hazır bir reçeteyle deneyin:</p>
+              <ul className="grid gap-2 pt-3 sm:grid-cols-2">
+                {ornekler(bugun()).map((o) => (
+                  <li key={o.id}>
+                    <button type="button" onClick={() => ornekYukle(o.form)} className="tiklanir h-full w-full p-3 text-left">
+                      <span className="block font-semibold">{o.baslik}</span>
+                      <span className="block text-sm font-normal text-soluk">{o.aciklama}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : (
+            <section aria-label="Kontrol sonucu" className="space-y-3">
+              <div role="status" className={cn("flex items-center gap-4 rounded-xl px-5 py-4", KARAR_STIL[karar.tur].kutu)}>
+                <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full border-[3px] border-current text-3xl font-bold">
+                  {KARAR_STIL[karar.tur].simge}
+                </span>
+                <div>
+                  <strong className="block text-2xl leading-tight">{karar.baslik}</strong>
+                  <span>{karar.alt}</span>
                 </div>
-                <p className="hidden print:block">Reçete tarihi: {tarih.split("-").reverse().join(".")} · İlaçlar: {ilacAdlari}</p>
-                <p>
-                  Engel: <b>{sayac.engelleyici}</b> · Dikkat: <b>{sayac.dikkat}</b> · Bilgi: <b>{sayac.bilgi}</b>
-                  {kontroller.length > 0 && <> · Elle kontrol: <b>{tamamlanan}/{kontroller.length}</b></>}
-                </p>
+              </div>
+              <p className="hidden print:block">Reçete tarihi: {tarih.split("-").reverse().join(".")} · İlaçlar: {ilacAdlari}</p>
+              <p className="flex flex-wrap gap-2 text-sm font-medium">
+                {(Object.keys(SEVIYE) as Seviye[]).map((k) => (
+                  <span key={k} className={cn("rounded-full px-3 py-0.5", sayac[k] ? SEVIYE[k].rozet : "bg-panel text-soluk")}>{SEVIYE[k].etiket} {sayac[k]}</span>
+                ))}
+                {kontroller.length > 0 && <span className="rounded-full bg-panel px-3 py-0.5">Elle kontrol {tamamlanan}/{kontroller.length}</span>}
+              </p>
 
-                {uyarilar.length > 0 && (
-                  <div className="cerceve max-h-72 overflow-auto print:max-h-none">
-                    <table className="w-full border-collapse" aria-live="polite">
-                      <thead className="sticky top-0">
-                        <tr>
-                          <th className={cn(basHucre, "w-20")}>Durum</th>
-                          <th className={basHucre}>İlaç / açıklama</th>
-                          <th className={cn(basHucre, "w-24 print:hidden")}><span className="sr-only">Ayrıntı</span></th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {uyarilar.map((b, i) => {
-                          const isaretliSatir = b === seciliBulgu;
-                          return (
-                            <tr key={`${b.kuralId}-${i}`} onClick={() => setSecili(i)} className={cn("cursor-pointer", isaretliSatir && "bg-secili print:bg-white")}>
-                              <td className={cn(hucre, "font-bold", SEVIYE[b.seviye].hucre)}>{SEVIYE[b.seviye].kisa}</td>
-                              <td className={hucre}>
-                                <b>{b.ilgiliIlaclar.join(" + ") || "Genel"}</b>
-                                <span className="block">{mesajGovdesi(b)}</span>
-                                <span className="hidden text-xs print:block">{b.oneri} Kaynak: {b.kaynak.referans}</span>
-                              </td>
-                              <td className={cn(hucre, "text-right print:hidden")}>
-                                <button
-                                  type="button"
-                                  aria-pressed={isaretliSatir}
-                                  onClick={() => setSecili(i)}
-                                  className={cn("tiklanir min-h-8 px-2.5", isaretliSatir && "!border-vurgu !bg-vurgu text-white")}
-                                >
-                                  Ayrıntı
-                                </button>
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-
-                {seciliBulgu && (
-                  <div className="border-t border-acik-kenar pt-3 print:hidden">
-                    <p className="flex flex-wrap items-center gap-2 font-semibold">
-                      Ayrıntı: {seciliBulgu.ilgiliIlaclar.join(" + ") || "Genel"} <DurumRozeti durum={seciliBulgu.kuralDurumu} />
+              <ul className="space-y-2" aria-live="polite">
+                {uyarilar.map((b, i) => (
+                  <li key={`${b.kuralId}-${b.ilgiliIlaclar.join("+")}-${i}`} className={cn("cerceve border-l-[6px] bg-panel p-4", SEVIYE[b.seviye].serit)}>
+                    <p className="flex flex-wrap items-center gap-2">
+                      <span className={cn("rounded px-2 text-xs font-bold uppercase", SEVIYE[b.seviye].rozet)}>{SEVIYE[b.seviye].etiket}</span>
+                      <b>{b.ilgiliIlaclar.join(" + ") || "Genel"}</b>
+                      <DurumRozeti durum={b.kuralDurumu} />
                     </p>
-                    <div className="mt-1 space-y-1.5">
-                      {seciliBulgu.oneri && <p><b>Yapılacak:</b> {seciliBulgu.oneri}</p>}
-                      <p><b>Gerekçe:</b> {seciliBulgu.gerekce}</p>
-                      <Acilir key={seciliBulgu.kuralId} baslik="Kaynak ve SUT metni">
-                          <p className="text-soluk">
-                            {seciliBulgu.kaynak.ad} — {seciliBulgu.kaynak.referans} · Geçerlilik: {seciliBulgu.kaynak.gecerlilik} · {seciliBulgu.kuralId}
-                          </p>
-                          {seciliBulgu.kaynak.metin && <Alinti metin={seciliBulgu.kaynak.metin} />}
+                    <p className="pt-1">{mesajGovdesi(b)}</p>
+                    {b.oneri && <p className="pt-1 text-soluk"><b className="text-yazi">Yapılacak:</b> {b.oneri}</p>}
+                    <p className="hidden text-xs print:block">Kaynak: {b.kaynak.referans}</p>
+                    <div className="pt-2 print:hidden">
+                      <Acilir baslik="Gerekçe ve kaynak">
+                        <p>{b.gerekce}</p>
+                        <p className="break-words text-sm text-soluk">{b.kaynak.ad} — {b.kaynak.referans} · Geçerlilik: {b.kaynak.gecerlilik} · {b.kuralId}</p>
+                        {b.kaynak.metin && <Alinti metin={b.kaynak.metin} />}
                       </Acilir>
                     </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </Grup>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {kontroller.length > 0 && (
             <Grup baslik={`Elle kontrol edilecekler (${tamamlanan}/${kontroller.length})`}>

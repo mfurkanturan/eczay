@@ -9,6 +9,12 @@ const GRUPLAR = [
   ["SUT-4.2.28", "Kolesterol ilaçları"],
   ["SUT-4.2.15", "Kan sulandırıcılar"],
   ["SUT-4.2.38", "Diyabet ilaçları"],
+  ["SUT-4.2.24", "Astım ve KOAH ilaçları"],
+  ["SUT-4.2.25", "Epilepsi ilaçları"],
+  ["SUT-4.2.35", "Sinir ağrısı ilaçları"],
+  ["SUT-4.2.17", "Osteoporoz ilaçları"],
+  ["SUT-4.2.9", "Kansızlık ilaçları"],
+  ["SUT-4.2.11", "Göz ilaçları"],
 ] as const;
 
 interface Satir {
@@ -108,7 +114,14 @@ function sutSatirlari(): Satir[] {
   return tekil;
 }
 
-const { etkilesimler, yasKurallari, sutKurallari } = bilgiTabani;
+const { etkilesimler, yasKurallari, sutKurallari, organKurallari = [] } = bilgiTabani;
+
+const DURUM_AD = { bobrek: "Böbrek", karaciger: "Karaciğer", gebelik: "Gebelik", emzirme: "Emzirme" } as const;
+const kaynakSatiri = (k: { id: string; kaynak: { ad: string; referans: string } }) => (
+  <p className="break-words text-sm text-soluk">{k.kaynak.ad} — {k.kaynak.referans} · {k.id}</p>
+);
+const ornekNotu = (hepsi: ReadonlyArray<{ ornek?: boolean }>) =>
+  hepsi.some((k) => k.ornek) ? "Taslak: alan uzmanı onayı bekliyor. Bir kısmı doğrulanmamış örnek kayıt." : "Hepsi taslak: alan uzmanı onayı bekliyor.";
 
 const SEKMELER = [
   {
@@ -120,24 +133,39 @@ const SEKMELER = [
   {
     id: "etkilesim",
     ad: "Etkileşim",
-    not: "Hepsi örnek kural: gerçek kaynaktan doğrulanmadı.",
+    not: ornekNotu(etkilesimler),
     satirlar: etkilesimler.map((k): Satir => {
       const [ad, ozet] = bol(k.mekanizma, ": ");
-      return { anahtar: k.id, grup: "", ad, ozet, sag: "", detay: <><p>{k.oneri}</p><p className="text-soluk">{k.id}</p></> };
+      return { anahtar: k.id, grup: "", ad, ozet, sag: "", detay: <><p>{k.oneri}</p>{kaynakSatiri(k)}</> };
     }),
   },
   {
     id: "yas",
     ad: "Yaş",
-    not: "Hepsi örnek kural: gerçek kaynaktan doğrulanmadı.",
+    not: ornekNotu(yasKurallari),
     satirlar: yasKurallari.map((k): Satir => ({
       anahtar: k.id,
       grup: "",
       ad: k.mesaj,
       ozet: "",
       sag: k.yasAlt ? `${k.yasAlt} yaş ve üstü` : `${k.yasUst} yaş ve altı`,
-      detay: <><p>{k.oneri}</p><p className="text-soluk">{k.id}</p></>,
+      detay: <><p>{k.oneri}</p>{kaynakSatiri(k)}</>,
     })),
+  },
+  {
+    id: "organ",
+    ad: "Organ ve gebelik",
+    not: "Hepsi taslak: alan uzmanı onayı bekliyor.",
+    satirlar: (Object.keys(DURUM_AD) as Array<keyof typeof DURUM_AD>).flatMap((durum) =>
+      organKurallari.filter((k) => k.durum === durum).map((k): Satir => ({
+        anahtar: k.id,
+        grup: DURUM_AD[durum],
+        ad: k.mesaj,
+        ozet: k.atcOnek.join(", "),
+        sag: k.egfrAlt ? `eGFR ${k.egfrAlt} altı` : k.trimester ? `${k.trimester.join(", ")}. trimester` : "",
+        detay: <><p>{k.oneri}</p>{kaynakSatiri(k)}</>,
+      })),
+    ),
   },
 ] as const;
 

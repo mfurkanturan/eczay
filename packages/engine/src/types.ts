@@ -98,12 +98,30 @@ export interface YasKural {
   ornek?: boolean;
 }
 
+export type OrganDurumu = "bobrek" | "karaciger" | "gebelik" | "emzirme";
+
+export interface OrganKural {
+  id: string;
+  atcOnek: string[];
+  durum: OrganDurumu;
+  /** Yalnız böbrek: eGFR bu değerin altındaysa uygulanır. */
+  egfrAlt?: number;
+  /** Yalnız gebelik: ilgili trimesterler; boşsa tüm gebelik. */
+  trimester?: number[];
+  seviye: Seviye;
+  mesaj: string;
+  oneri?: string;
+  kaynak: Kaynak;
+  gecerlilik: Gecerlilik;
+}
+
 export interface BilgiTabani {
   surum: string;
   urunler: Urun[];
   etkilesimler: EtkilesimKural[];
   sutKurallari: SutKural[];
   yasKurallari: YasKural[];
+  organKurallari?: OrganKural[];
   /** İsteğe bağlı geniş etkileşim tablosu: ATC → ilaç sırası, sıra → etkileştiği büyük sıralar. */
   genisEtkilesim?: { kodlar: Record<string, number[]>; major: Record<string, number[]>; orta: Record<string, number[]> };
 }
@@ -124,6 +142,10 @@ export interface HamVaka {
   dogumTarihi?: string;
   cinsiyet?: "K" | "E";
   kiloKg?: number;
+  gebelik?: boolean;
+  trimester?: number;
+  emzirme?: boolean;
+  karacigerYetmezligi?: boolean;
   /** Reçeteyi yazan hekimin branşı (rapor branşından ayrı). */
   receteHekimBrans?: string;
   lab?: Record<string, number>;
@@ -165,6 +187,10 @@ export interface Vaka {
   yas: { yil: number; ay?: number } | null;
   cinsiyet?: "K" | "E";
   kiloKg?: number;
+  gebelik?: boolean;
+  trimester?: number;
+  emzirme?: boolean;
+  karacigerYetmezligi?: boolean;
   receteHekimBrans?: string;
   lab: Record<string, number>;
   ilaclar: VakaIlac[];

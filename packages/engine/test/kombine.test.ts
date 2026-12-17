@@ -33,9 +33,9 @@ describe.skipIf(!listeVar)("kombine ürünler", () => {
     expect(k).toContain("SUT-4.2.38-6-SGLT2/rapor-yok");
   });
   it("etkileşim bileşenden yakalanır", () => {
-    expect(kimlikler(["C10AA01", "A02BD07"])).toContain("ETK-002");
+    expect(kimlikler(["C10AA01", "A02BD07"])).toContain("ETK-101");
     expect(kimlikler(["B01AA03", "N02BA51"])).toContain("ETK-003");
-    expect(kimlikler(["C09BA02", "C03DA01"])).toContain("ETK-004");
+    expect(kimlikler(["C09BA02", "C03DA01"])).toContain("ETK-125");
   });
   it("tekli + kombine aynı etken mükerrer sayılır", () => {
     expect(kimlikler(["C10AA07", "C10BA06"])).toContain("MUK/C10AA07");

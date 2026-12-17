@@ -1,34 +1,36 @@
 @import "tailwindcss";
 
-/* Sade iş programı: beyaz zemin, ince çizgi, tek vurgu rengi. Degrade, gölge ve süs yok. */
+/* Eczane kimliği: koyu çam yeşili şerit, kırmızı "E" tabelası, sakin zemin. Renk yalnız anlam taşır. */
 @theme {
-  --color-zemin: #f6f8fa;
-  --color-yuz: #f6f8fa;
+  --color-marka: #0c3b33;
+  --color-eczane: #d3202f;
+  --color-zemin: #eef2f0;
+  --color-yuz: #f5f8f6;
   --color-panel: #ffffff;
   --color-alan: #ffffff;
-  --color-yazi: #1f2328;
-  --color-soluk: #59636e;
-  --color-kenar: #8c959f;
-  --color-acik-kenar: #d8dee4;
-  --color-vurgu: #0969da;
-  --color-dugme: #f3f5f7;
-  --color-dugme-ustu: #e6eaef;
-  --color-dugme-kenar: #aab3bd;
-  --color-secili: #ddf4ff;
-  --color-engel: #b3261e;
-  --color-engel-zemin: #fdeceb;
-  --color-dikkat: #9a6700;
-  --color-dikkat-zemin: #fff6d6;
-  --color-bilgi: #0969da;
-  --color-bilgi-zemin: #ddf4ff;
-  --color-tamam: #1a7f37;
-  --color-tamam-zemin: #e3f6e8;
+  --color-yazi: #12211d;
+  --color-soluk: #54655f;
+  --color-kenar: #8a9a94;
+  --color-acik-kenar: #d6dfdb;
+  --color-vurgu: #0b6b55;
+  --color-dugme: #ffffff;
+  --color-dugme-ustu: #e7efeb;
+  --color-dugme-kenar: #a9bab3;
+  --color-secili: #def2ea;
+  --color-engel: #b4161f;
+  --color-engel-zemin: #fdeaea;
+  --color-dikkat: #8a5300;
+  --color-dikkat-zemin: #fff1cc;
+  --color-bilgi: #1c5d99;
+  --color-bilgi-zemin: #e3eff9;
+  --color-tamam: #12703c;
+  --color-tamam-zemin: #e0f4e8;
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "IBM Plex Sans Variable", system-ui, "Segoe UI", sans-serif;
 }
 
 @layer base {
-  body { background: var(--color-zemin); color: var(--color-yazi); font-size: 14px; line-height: 1.45; }
+  body { background: var(--color-zemin); color: var(--color-yazi); font-size: 15px; line-height: 1.5; }
   button, select, summary { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-vurgu); outline-offset: 1px; }
   input[type="number"] { appearance: textfield; }
@@ -38,13 +40,13 @@
 /* Düğme ve liste çerçevesi */
 @utility cerceve {
   border: 1px solid var(--color-acik-kenar);
-  border-radius: 6px;
+  border-radius: 10px;
 }
 
 /* Tıklanabilen her şey aynı görünür: çerçeve, dolgu, üstüne gelince koyulaşma */
 @utility tiklanir {
   border: 1px solid var(--color-dugme-kenar);
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: var(--color-dugme);
   font-weight: 500;
   cursor: pointer;

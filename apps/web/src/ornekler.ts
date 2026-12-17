@@ -47,7 +47,7 @@ export function ornekler(bugun: string): Ornek[] {
       id: "uygun",
       baslik: "Uygun reçete, elle kontrol",
       aciklama: "Branşlar uygun; raporda bakılacak maddeler var.",
-      form: vaka({ yas: "72", receteBrans: "Aile Hekimliği", satirlar: [ilac("Rivaroksaban 20 mg tablet")], ...rapor("heyet", "Kardiyoloji") }),
+      form: vaka({ yas: "72", receteBrans: "Aile Hekimliği", satirlar: [ilac("Rivaroksaban 20 mg tablet")], lab: { eGFR: "80" }, ...rapor("heyet", "Kardiyoloji") }),
     },
   ];
 }
