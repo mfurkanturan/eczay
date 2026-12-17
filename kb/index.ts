@@ -23,13 +23,19 @@ const KOMBINE_DAHIL = new Set([
 // @ts-ignore — import.meta.glob derleyicisi Vite'tır.
 const yerel = import.meta.glob("./yerel/etkilesim-ddinter.json", { eager: true, import: "default" }) as Record<string, BilgiTabani["genisEtkilesim"]>;
 
+// Aynı ATC kodunda farklı kullanım için satılan ürünler: kural bunlara uygulanmaz.
+const AD_HARIC: Record<string, string[]> = {
+  // Denosumab 120 mg kanser içindir; osteoporoz kuralı 60 mg formunundur.
+  "SUT-4.2.17.A-DENOSUMAB": ["xgeva", "120 mg"],
+};
+
 export const bilgiTabani: BilgiTabani = {
   genisEtkilesim: Object.values(yerel)[0],
   surum: meta.surum,
   urunler: ornekUrunler,
   etkilesimler: etkilesimler as BilgiTabani["etkilesimler"],
   sutKurallari: (sutKurallari as BilgiTabani["sutKurallari"]).map((k) =>
-    KOMBINE_DAHIL.has(k.id) ? { ...k, kombineDahil: true } : k,
+    ({ ...k, ...(KOMBINE_DAHIL.has(k.id) ? { kombineDahil: true } : {}), ...(AD_HARIC[k.id] ? { adHaric: AD_HARIC[k.id] } : {}) }),
   ),
   yasKurallari: yasKurallari as BilgiTabani["yasKurallari"],
   organKurallari: organKurallari as BilgiTabani["organKurallari"],

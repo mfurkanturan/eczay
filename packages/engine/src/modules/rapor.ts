@@ -11,8 +11,46 @@ import type { BilgiTabani, Bulgu, LabSarti, Seviye, Vaka } from "../types";
 import { atcUyar, gecerliMi, gunFarki, kaynakYaz, trTarih, tumAtc } from "./ortak";
 
 function bransIcinde(brans: string, liste: string[]): boolean {
+  const adlar = [brans, ...anaDallar(brans)].map(tekAd);
+  return liste.some((x) => adlar.includes(tekAd(x)));
+}
+
+/** Aynı dalın farklı yazılışları: her satırın ilk adı esas alınır. */
+const ES_ADLAR = [
+  ["Anesteziyoloji ve Reanimasyon", "Anestezi ve Reanimasyon"],
+  ["Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji", "Enfeksiyon Hastalıkları"],
+  ["Kulak Burun Boğaz Hastalıkları", "Kulak Burun Boğaz"],
+  ["İmmünoloji ve Alerji Hastalıkları", "İmmünoloji ve Alerji"],
+  ["Çocuk Metabolizma Hastalıkları", "Çocuk Metabolizma"],
+].map((satir) => satir.map(metniNormallestir));
+
+function tekAd(brans: string): string {
   const b = metniNormallestir(brans);
-  return liste.some((x) => metniNormallestir(x) === b);
+  return ES_ADLAR.find((s) => s.includes(b))?.[0] ?? b;
+}
+
+const IC = "İç Hastalıkları";
+const COCUK = "Çocuk Sağlığı ve Hastalıkları";
+const IC_YAN_DALLARI = ["Endokrinoloji", "Nefroloji", "Gastroenteroloji", "Hematoloji", "Romatoloji", "Tıbbi Onkoloji", "Geriatri", "İmmünoloji ve Alerji", "İmmünoloji ve Alerji Hastalıkları"];
+const DIGER_YAN_DALLAR: [string, string[]][] = [
+  ["Neonatoloji", [COCUK]],
+  ["Perinatoloji", ["Kadın Hastalıkları ve Doğum"]],
+  ["Jinekolojik Onkoloji", ["Kadın Hastalıkları ve Doğum"]],
+  ["Cerrahi Onkoloji", ["Genel Cerrahi"]],
+  ["Çocuk Endokrinolojisi ve Metabolizma Hastalıkları", ["Çocuk Endokrinolojisi", "Çocuk Metabolizma Hastalıkları", COCUK]],
+];
+/** Adı "Çocuk …" ile başlasa da ayrı ana dal olanlar. */
+const COCUK_ANA_DAL = ["Çocuk Cerrahisi", "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları", COCUK];
+
+/** Yan dal uzmanı ana dalının yetkisini taşır (SUT 4.1.1(7)). Tersi geçerli değildir. */
+export function anaDallar(brans: string): string[] {
+  const b = metniNormallestir(brans);
+  const ayni = (x: string) => metniNormallestir(x) === b;
+  const diger = DIGER_YAN_DALLAR.find(([ad]) => ayni(ad));
+  if (diger) return diger[1];
+  if (IC_YAN_DALLARI.some(ayni)) return [IC];
+  if (b.startsWith(metniNormallestir("Çocuk ")) && !COCUK_ANA_DAL.some(ayni)) return [COCUK];
+  return [];
 }
 
 function labKarsilar(deger: number, s: LabSarti): boolean {
@@ -35,6 +73,7 @@ export function raporKontrol(v: Vaka, bt: BilgiTabani): Bulgu[] {
       (k) =>
         gecerliMi(k.gecerlilik, tarih) &&
         tumAtc(ilac).some((a) => atcUyar(a, k.atcOnek)) &&
+        !k.adHaric?.some((x) => metniNormallestir(ilac.ad).includes(metniNormallestir(x))) &&
         // Güç kapsamı: gücü bilinmeyen üründe kural uygulanmaz, aşağıda elle kontrole düşer.
         (k.minGucMg === undefined || ilac.gucMg === undefined || ilac.gucMg >= k.minGucMg),
     );

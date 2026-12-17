@@ -56,6 +56,8 @@ export interface SutKural {
   atcOnek: string[];
   /** Kapsam: yalnızca etken madde miktarı bu değer ve üstü olan ürünlere uygulanır (ör. yüksek doz statin). */
   minGucMg?: number;
+  /** Ürün adında bunlardan biri geçiyorsa kural uygulanmaz (aynı ATC'de farklı kullanım). */
+  adHaric?: string[];
   /** Rapor şartı. raporsuzReceteBranslari doluysa bu branşlar raporsuz da yazabilir. */
   raporGerekli: boolean;
   raporTuru?: "uzman" | "heyet";

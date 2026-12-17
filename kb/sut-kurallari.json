@@ -10,7 +10,7 @@
     "raporSuresiGunMax": 731,
     "elleKontrol": [
       "Raporda kötü kolesterol (LDL) şu sınırlardan birini geçiyor mu? 190 üstü; veya 160 üstü ve 2 risk; veya 130 üstü ve 3 risk; veya şeker, kalp krizi, inme ya da damar hastalığı varsa 100 (bazı durumlarda 70) üstü.",
-      "İlk raporsa: son 6 ayda, en az 1 hafta arayla yapılmış 2 kolesterol tahlili raporda yazıyor mu?",
+      "İlk raporsa ve diyabet/damar hastalığı grubundan değil, LDL 190/160/130 sınırından giriyorsa: son 6 ayda en az 1 hafta arayla 2 tahlil raporda yazıyor mu? (Diğer durumda Evet.)",
       "İlaca 6 ay ya da daha uzun ara verildiyse: kolesterol sınırı yeniden sağlanmış mı?",
       "Hasta 18 yaşından küçükse: çocuklar için kolesterol ilacı şartları (SUT 4.2.28.A-2) sağlanıyor mu?"
     ],
@@ -229,7 +229,7 @@
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "Raporsuz yazıldıysa: stent ya da kalp krizi sonrası taburcu olalı 4 hafta geçmemiş ve verilen miktar 4 haftayı aşmıyor mu?",
+      "Raporsuz yazıldıysa: stent, girişimsel damar işlemi ya da kalp krizi sonrası 4 hafta içinde (stentte işlemden 24 saat önce de başlanabilir) ve miktar 4 haftayı aşmıyor mu?",
       "Raporda ilacın neden verildiği (kalp krizi, kapak, damar hastalığı ya da inme) ve ne kadar süre kullanılacağı yazıyor mu?",
       "Raporu aile hekimliği uzmanı yazdıysa: ilk iki rapor süresi (toplam 24 ay) dolmuş mu?"
     ],
@@ -386,7 +386,10 @@
       "Alerji",
       "İç Hastalıkları",
       "Çocuk Sağlığı ve Hastalıkları",
-      "Kardiyoloji"
+      "Kardiyoloji",
+      "İmmünoloji ve Alerji",
+      "Klinik İmmünoloji",
+      "İmmünoloji"
     ],
     "raporsuzReceteBranslari": [
       "Göğüs Hastalıkları",
@@ -394,12 +397,15 @@
       "Alerji",
       "İç Hastalıkları",
       "Çocuk Sağlığı ve Hastalıkları",
-      "Kardiyoloji"
+      "Kardiyoloji",
+      "İmmünoloji ve Alerji",
+      "Klinik İmmünoloji",
+      "İmmünoloji"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
       "Tanı astımsa: reçeteyi ve raporu kalp doktoru dışında biri mi yazmış?",
-      "Reçetede LABA'lı yalnız 1 ilaç ve kortizonlu (İKS) yalnız 1 ilaç mı var?",
+      "Reçetede LABA'lı en fazla 1 ilaç ve kortizonlu (İKS) en fazla 1 ilaç mı var?",
       "Nebül ise ve raporsuzsa: en fazla 1 kutu mu? (arformoterol hariç)"
     ],
     "kaynak": {
@@ -444,8 +450,8 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Reçetede LAMA'lı yalnız 1 ilaç ve LABA'lı yalnız 1 ilaç mı var?",
-      "Üçlü tedavi oluşuyorsa: raporda, 3 ay ikili tedaviye rağmen atak ve nefes darlığı şartları yazıyor mu?"
+      "Reçetede LAMA'lı en fazla 1 ilaç ve LABA'lı en fazla 1 ilaç mı var?",
+      "Üçlü tedavi oluşuyorsa: raporda, 3 ay ikili tedaviye rağmen atak ve nefes darlığı şartları yazıyor mu? (Üçlü değilse Evet.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -475,13 +481,19 @@
       "Alerji",
       "İç Hastalıkları",
       "Çocuk Sağlığı ve Hastalıkları",
-      "Kardiyoloji"
+      "Kardiyoloji",
+      "İmmünoloji ve Alerji",
+      "Klinik İmmünoloji",
+      "İmmünoloji"
     ],
     "raporsuzReceteBranslari": [
       "Göğüs Hastalıkları",
       "Göğüs Cerrahisi",
       "Alerji",
-      "İç Hastalıkları"
+      "İç Hastalıkları",
+      "İmmünoloji ve Alerji",
+      "Klinik İmmünoloji",
+      "İmmünoloji"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
@@ -516,13 +528,19 @@
       "İç Hastalıkları",
       "Çocuk Sağlığı ve Hastalıkları",
       "Göğüs Hastalıkları",
-      "Alerji"
+      "Alerji",
+      "İmmünoloji ve Alerji",
+      "Klinik İmmünoloji",
+      "İmmünoloji"
     ],
     "raporsuzReceteBranslari": [
       "İç Hastalıkları",
       "Çocuk Sağlığı ve Hastalıkları",
       "Göğüs Hastalıkları",
-      "Alerji"
+      "Alerji",
+      "İmmünoloji ve Alerji",
+      "Klinik İmmünoloji",
+      "İmmünoloji"
     ],
     "raporSuresiGunMax": 731,
     "kaynak": {
@@ -738,10 +756,10 @@
     "raporSuresiGunMax": 731,
     "elleKontrol": [
       "Kemik ölçümü (KMY) rapordan en çok 2 yıl önce yapılmış ve tarihi ile sonucu yazılı mı? (75 yaş üstü ya da kalça kırığı olanda aranmaz.)",
-      "Kemik ölçüm sonucu (T skoru) yeterince düşük mü? Kırık varsa -1; kırık yoksa 65 yaş ve üstünde -2,5, 65 altında -3; başka hastalığa bağlıysa -1 ya da daha düşük.",
+      "Kemik ölçüm sonucu (T skoru) yeterince düşük mü? Kırık varsa -1; kırık yoksa 65 yaş ve üstünde -2,5, 65 altında -3; başka hastalığa bağlıysa -1 ya da daha düşük. (75 yaş ve üstü ya da raporda kalça kırığı varsa Evet.)",
       "Reçetede başka bir kemik erimesi ilacı yok, değil mi?",
       "Reçeteyi uzman doktor mu yazmış?",
-      "İlaç kemik erimesi için mi? (Başka hastalıklarda şartlar farklı.)"
+      "Kemik erimesi dışı bir kullanım (örneğin kanser) ise o kullanımın şartları tutuyor mu? (Kemik erimesi ise Evet.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -899,7 +917,7 @@
       "Böbrek hastasıysa: raporu böbrek, iç hastalıkları, çocuk ya da diyaliz sertifikalı uzman mı yazmış?",
       "Böbrek hastasıysa reçeteyi yetkili doktor mu yazmış? (Diyaliz öncesi ve karın diyalizinde böbrek uzmanı; hemodiyalizde böbrek, iç, çocuk ya da diyaliz sertifikalı.)",
       "Kemik iliği hastalığıysa (MDS): kan hastalıkları raporu var ve reçeteyi kan ya da iç hastalıkları uzmanı mı yazmış?",
-      "Tahlil tarihi ve sonucu yazılı mı? (Başlamak için Hb 10'un altında olmalı; 12'yi geçtiyse kesilir.)",
+      "Tahlil tarihi ve sonucu yazılı mı? (Başlama: böbrek hastasında Hb 10'un altında; MDS'de Hb 11'in, blast %5'in, EPO 500'ün altında. Hb 12'yi geçtiyse kesilir.)",
       "Raporda doz ve süre yazılı ve bir defada en fazla 1 aylık ilaç mı?"
     ],
     "kaynak": {
@@ -1689,7 +1707,7 @@
     "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Raporda o ateş hastalığına (FMF, TRAPS, HIDS, CAPS, Still) ait başlama ya da devam şartları yazıyor mu?",
-      "Çocuk hasta ise en az 8 aylık ve 10 kg üstü mü? (Erişkinse Evet.)",
+      "Çocuk hasta ise sınır tutuyor mu (FMF'de en az 2 yaş ve 7,5 kg üstü; diğerlerinde en az 8 ay ve 10 kg)? (Erişkinse Evet.)",
       "Rapor ve reçete 3. basamaktaki romatoloji (amiloidozlu FMF’de nefroloji de olur) uzmanından mı?",
       "Hasta aynı anda başka bir biyolojik ilaç KULLANMIYOR, değil mi?"
     ],
@@ -2010,7 +2028,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "Hasta bu tür ilaçları toplam 1 yıldan az mı kullanıyor ve ilaç değiştirilmiyor mu? Değilse: psikiyatri yazmış ya da psikiyatri raporu var mı?",
+      "1 yıldan uzun kullanım ya da bu gruplar arasında ilaç değişimi varsa: psikiyatri yazmış ya da psikiyatri raporu var mı? (Yoksa Evet.)",
       "Psikiyatri ilaç raporu varsa ilacın kaç süre kullanılacağı yazıyor mu? (Rapor yoksa Evet.)"
     ],
     "kaynak": {
@@ -2074,14 +2092,22 @@
       "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları",
       "Nöroloji",
       "Geriatri",
-      "Endokrinoloji"
+      "Endokrinoloji",
+      "Romatoloji",
+      "Ortopedi ve Travmatoloji",
+      "Fiziksel Tıp ve Rehabilitasyon",
+      "Algoloji"
     ],
     "raporsuzReceteBranslari": [
       "Psikiyatri",
       "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları",
       "Nöroloji",
       "Geriatri",
-      "Endokrinoloji"
+      "Endokrinoloji",
+      "Romatoloji",
+      "Ortopedi ve Travmatoloji",
+      "Fiziksel Tıp ve Rehabilitasyon",
+      "Algoloji"
     ],
     "elleKontrol": [
       "Depresyon/kaygı için 6 aydan uzun kullanıyorsa: psikiyatri yazmış ya da psikiyatri raporu var mı? (Değilse Evet.)",
@@ -2518,7 +2544,7 @@
     "raporGerekli": true,
     "elleKontrol": [
       "Raporda ilacın dozu yazıyor mu?",
-      "İlk rapor en fazla 6 aylık uzman raporu mu? (Gebede kadın doğum uzmanının 10 aylık raporu olur.)",
+      "İlk rapor en fazla 6 aylık uzman raporu mu? (Gebede kadın doğum uzmanının 10 aylık raporu olur; 6 aydan uzun kullanımda kurul raporuysa Evet.)",
       "6 aydan uzun kullanımda: onkoloji, hematoloji, kalp-damar cerrahisi, kardiyoloji, göğüs, iç hastalıkları, genel cerrahi ya da nöroloji uzmanlı sağlık kurulu raporu var mı? (Kısa kullanım ya da gebelik ise Evet.)",
       "Hasta aynı anda iki farklı heparin iğnesi KULLANMIYOR, değil mi?",
       "Hemodiyaliz sırasında kullanım için YAZILMAMIŞ, değil mi?"
@@ -2814,7 +2840,7 @@
     "raporGerekli": true,
     "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "Evre 4–5 böbrek hastası ve albümin 3,5’in altında mı? (Karaciğer koması için dallı aminoasit ürünü ise Evet.)",
+      "Evre 4–5 böbrek hastası ve ilk başlamada albümin 3,5’in altında mı? (Devamda albümin 4’ü geçmemişse ya da karaciğer koması için dallı aminoasit ürünü ise Evet.)",
       "3 ayda %10 kilo kaybı ya da VKİ 19’un altında mı? (Devam ya da karaciğer ürünü ise Evet.)",
       "Reçetede ya da raporda yeni albümin tahlili tarihi ve sonucu var mı? (Karaciğer ürünü ise Evet.)",
       "Raporu nefroloji, iç hastalıkları ya da çocuk doktoru vermiş ve reçeteyi bunlar ya da diyaliz sertifikalı doktor mu yazmış? (Karaciğer ürünü ise gastroenteroloji/iç hastalıkları raporu var mı?)",
@@ -3511,7 +3537,7 @@
     "elleKontrol": [
       "Raporda tedavi planı yazıyor mu?",
       "Lipozomal ise: kalp riskli yayılmış meme kanseri, platin sonrası over kanseri ya da AIDS'e bağlı Kaposi için mi (lipozomal değilse Evet)?",
-      "Lipozomal ise: raporu ve reçeteyi onkoloji ya da hematoloji (kadın kanserinde kadın doğum da olur) uzmanı mı yazmış (lipozomal değilse Evet)?"
+      "Lipozomal ise: raporu ve reçeteyi tıbbi onkoloji ya da hematoloji uzmanı mı yazmış (lipozomal değilse Evet)?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -3573,7 +3599,8 @@
       "L01BC53",
       "L01CE01",
       "L01XX17",
-      "L01CA04"
+      "L01CA04",
+      "L02BB01"
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
@@ -3926,7 +3953,7 @@
     "raporGerekli": true,
     "raporTuru": "heyet",
     "elleKontrol": [
-      "Lenfoma ya da KLL ise: kurulda onkoloji/hematoloji uzmanı var ve ilacı bu uzman mı yazmış (başka hastalıksa Evet)?",
+      "Lenfoma ya da KLL ise: kurulda onkoloji/hematoloji uzmanı var ve ilacı bu uzman mı yazmış (hastanede bu uzmanlar yoksa 3. basamakta ilgili branş; başka hastalıksa Evet)?",
       "Lenfoma ya da KLL ise: kür sayısı sınırı aşılmamış mı (başka hastalıksa Evet)?",
       "Başka bir hastalık (ör. romatizma) içinse: o hastalığın SUT şartları sağlanıyor mu (lenfoma/KLL ise Evet)?"
     ],
@@ -4162,11 +4189,12 @@
     "raporluReceteBranslari": [
       "Tıbbi Onkoloji"
     ],
-    "raporSuresiGunMax": 184,
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: imatinibe dirençli GİST, yayılmış böbrek kanseri ya da pankreas nöroendokrin tümörü?",
-      "Daha önce aynı gruptan başka bir ilaçtan sonra ya da onunla birlikte verilmiyor, değil mi (izinli istisna varsa Evet)?"
+      "Böbrek kanserinde temsirolimus, sorafenib, pazopanib ya da kabozantinib sonrası veya birlikte; pankreas tümöründe everolimus sonrası veya birlikte verilmiyor, değil mi (GIST ya da izinli istisna ise Evet)?",
+      "GIST ya da böbrek kanseri ise rapor en fazla 6 ay mı (pankreas tümörü ise Evet)?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -4386,7 +4414,8 @@
     "elleKontrol": [
       "Kurulda tıbbi onkoloji (SEGA tümöründe çocuk hematoloji-onkoloji de olur) uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: böbrek kanseri, nöroendokrin tümör, hormon pozitif meme kanseri ya da SEGA tümörü (madde şartlarıyla)?",
-      "Daha önce aynı gruptan başka bir ilaçtan sonra ya da onunla birlikte verilmiyor, değil mi (izinli istisna varsa Evet)?"
+      "Pankreas tümöründe sunitinibden sonra ya da onunla birlikte verilmiyor, değil mi (başka hastalık ya da izinli istisna ise Evet)?",
+      "SEGA tümörü ise rapor en fazla 3 ay mı (başka hastalıksa Evet)?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -4437,7 +4466,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "Paratiroid kanseri içinse: endokrinoloji uzman raporu (1 yıl) var, iç hastalıkları uzmanı yazmış ve kalsiyum 10,5 ya da üstü mü (başka hastalıksa Evet)?",
+      "Paratiroid kanseri içinse: endokrinoloji uzman raporu (1 yıl) var, iç hastalıkları (yan dalları dahil) uzmanı yazmış ve kalsiyum 10,5 ya da üstü mü (başka hastalıksa Evet)?",
       "Başka bir hastalık (ör. diyaliz hastası) içinse: o hastalığın SUT şartları sağlanıyor mu (paratiroid kanseri ise Evet)?"
     ],
     "kaynak": {
@@ -4523,7 +4552,6 @@
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "Hasta şu duruma uyuyor mu: hormon ve dosetaksele dirençli yayılmış prostat kanseri, prednizolon ile?",
-      "Bu gruptan bir ilaçtan diğerine geçildiyse Bakanlık onayı var mı (geçiş yoksa Evet)?",
       "Rapor yenilendiyse: hastalığın ilerlemediği raporda yazıyor mu (ilk rapor ise Evet)?"
     ],
     "kaynak": {
@@ -4638,7 +4666,7 @@
     "raporSuresiGunMax": 184,
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
-      "Hasta şu duruma uyuyor mu: maddedeki prostat kanseri durumlarından biri, prednizolon ile?",
+      "Hasta şu duruma uyuyor mu: maddedeki prostat kanseri durumlarından biri, prednizolon ile (ışın tedavisiyle birlikte yayılmamış yüksek riskli durumda prednizolon aranmaz)?",
       "Bu gruptan bir ilaçtan diğerine geçildiyse Bakanlık onayı var mı (geçiş yoksa Evet)?",
       "Rapor yenilendiyse: hastalığın ilerlemediği raporda yazıyor mu (ilk rapor ise Evet)?"
     ],
@@ -5104,7 +5132,7 @@
     "yasMin": 2,
     "yasMax": 30,
     "elleKontrol": [
-      "Raporda tümörün tamamen çıkarıldığı ve yayılmadığı yazıyor mu?",
+      "Yüksek evreli kemik kanseri (osteosarkom) mu; raporda tümörün tamamen çıkarıldığı ve yayılmadığı yazıyor mu?",
       "Toplam 48 infüzyon aşılmamış mı?"
     ],
     "kaynak": {
@@ -5158,7 +5186,7 @@
     "yasMin": 1,
     "elleKontrol": [
       "Kurulda en az bir hematoloji uzmanı var mı?",
-      "Hasta şu duruma uyuyor mu: Philadelphia negatif, CD19 pozitif nüks/dirençli ALL (maddedeki 5 ölçüt)?",
+      "Hasta şu duruma uyuyor mu: Philadelphia negatif, CD19 pozitif ALL; nüks/dirençli ya da MRD pozitif (maddedeki 5 ölçüt)?",
       "En fazla 2 kür mü ve nakil merkezinde mi?"
     ],
     "kaynak": {
@@ -5302,7 +5330,7 @@
     "raporSuresiGunMax": 184,
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
-      "Hasta şu duruma uyuyor mu: meme, prostat ya da akciğer kanserinin kemiğe yayılması (daha önce zoledronik asit yok) veya kemiğin dev hücreli tümörü?"
+      "Hasta şu duruma uyuyor mu: kemiğe yayılmış (kırık/bası riski yüksek) meme, hormona dirençli prostat ya da küçük hücreli dışı akciğer kanseri (daha önce zoledronik asit yok) veya kemiğin dev hücreli tümörü?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -5392,7 +5420,7 @@
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "ALK pozitifliği testle gösterilmiş mi?",
-      "Daha önce aynı gruptan başka bir ilaçtan sonra ya da onunla birlikte verilmiyor, değil mi (izinli istisna varsa Evet)?",
+      "Daha önce ALK ilacı yoksa ya da krizotinib sonrası mı ve başka ALK ilacıyla birlikte verilmiyor, değil mi (izinli yan etki değişimi de Evet)?",
       "Rapor yenilendiyse: hastalığın ilerlemediği raporda yazıyor mu (ilk rapor ise Evet)?"
     ],
     "kaynak": {
@@ -5422,7 +5450,7 @@
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "ALK pozitifliği testle gösterilmiş mi?",
-      "Daha önce aynı gruptan başka bir ilaçtan sonra ya da onunla birlikte verilmiyor, değil mi (izinli istisna varsa Evet)?",
+      "Daha önce ALK ilacı yoksa ya da yalnız krizotinib/brigatinib sonrası mı ve başka ALK ilacıyla birlikte verilmiyor, değil mi (izinli yan etki değişimi de Evet)?",
       "Rapor yenilendiyse: hastalığın ilerlemediği raporda yazıyor mu (ilk rapor ise Evet)?"
     ],
     "kaynak": {
@@ -5452,7 +5480,7 @@
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "ALK pozitifliği testle gösterilmiş mi?",
-      "Daha önce aynı gruptan başka bir ilaçtan sonra ya da onunla birlikte verilmiyor, değil mi (izinli istisna varsa Evet)?",
+      "Daha önce ALK ilacı kullanmamış ya da krizotinib, alektinib, brigatinib, seritinibden birinde ilerlemiş ve onlarla birlikte verilmiyor, değil mi?",
       "Rapor yenilendiyse: hastalığın ilerlemediği raporda yazıyor mu (ilk rapor ise Evet)?"
     ],
     "kaynak": {
@@ -5482,7 +5510,7 @@
     "elleKontrol": [
       "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
       "ALK pozitifliği testle gösterilmiş mi?",
-      "Daha önce aynı gruptan başka bir ilaçtan sonra ya da onunla birlikte verilmiyor, değil mi (izinli istisna varsa Evet)?",
+      "Daha önce ALK ilacı yoksa ya da krizotinib sonrası mı ve başka ALK ilacıyla birlikte verilmiyor, değil mi (izinli yan etki değişimi de Evet)?",
       "Rapor yenilendiyse: hastalığın ilerlemediği raporda yazıyor mu (ilk rapor ise Evet)?"
     ],
     "kaynak": {
@@ -5520,7 +5548,9 @@
       "Raporu ve reçeteyi o hastalığın uzmanı mı yazmış (aHÜS nefroloji, PNH hematoloji, miyasteni/NMOSB nöroloji)?",
       "Miyasteni raporu en fazla 3 ay, diğerleri en fazla 6 ay mı?",
       "Meningokok aşısı ve hasta onam formu var mı?",
-      "Verilen miktar 1 aylık mı?"
+      "Verilen miktar 1 aylık mı?",
+      "Miyasteni ya da NMOSB ise 3 nöroloji uzmanlı kurul (çocuk miyastenisinde en az 1 çocuk nöroloji) var mı (aHÜS/PNH ise Evet)?",
+      "Kurul raporu 3. basamak hastaneden mi?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -5832,7 +5862,7 @@
     "raporSuresiGunMax": 92,
     "elleKontrol": [
       "Kurulda en az bir hematoloji uzmanı var mı?",
-      "KLL ise: yaş, ek hastalık (CIRS 6 üstü) ya da böbrek ölçütleri sağlanıyor mu (KLL değilse Evet)?",
+      "KLL'de klorambusil ile kullanılıyorsa: CIRS 6 üstü ya da kreatinin klirensi 30-69 (ve maddedeki yaş şartları) sağlanıyor mu (venetoklaksla yüksek riskli ilk tedavi ya da KLL değilse Evet)?",
       "Başka bir hastalık (ör. lenfoma) içinse: ayrı bir SUT dayanağı ya da Bakanlık onayı var mı (KLL ise Evet)?"
     ],
     "kaynak": {
@@ -6147,7 +6177,7 @@
     ],
     "raporSuresiGunMax": 184,
     "elleKontrol": [
-      "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
+      "Kurulda tıbbi onkoloji uzmanı var mı (3. basamakta yumurtalık kanseri için kadın doğum uzmanlı kurul da olur)?",
       "Hasta şu duruma uyuyor mu: BRCA mutasyonlu over ya da meme kanseri (madde süre ve basamak şartlarıyla)?"
     ],
     "kaynak": {
@@ -6176,7 +6206,7 @@
     ],
     "raporSuresiGunMax": 184,
     "elleKontrol": [
-      "Kurulda en az bir tıbbi onkoloji uzmanı var mı?",
+      "Kurulda tıbbi onkoloji uzmanı var mı (3. basamakta yumurtalık kanseri için kadın doğum uzmanlı kurul da olur)?",
       "Hasta şu duruma uyuyor mu: BRCA mutasyonlu over kanseri idame tedavisi (madde süre şartlarıyla)?"
     ],
     "kaynak": {
@@ -6410,6 +6440,7 @@
     ],
     "raporGerekli": true,
     "raporTuru": "heyet",
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Nakil hazırlığıysa: çocuk hematoloji-onkoloji ya da hematoloji uzmanlı 6 aylık kurul raporu var ve bu uzman mı yazmış (değilse Evet)?",
       "Diğer kullanımda: onkoloji ya da hematoloji uzmanlı kurul raporu var mı (nakil hazırlığıysa Evet)?"
@@ -7264,7 +7295,9 @@
     "raporluReceteBranslari": [
       "Göğüs Hastalıkları",
       "Alerji",
-      "İmmünoloji ve Alerji Hastalıkları"
+      "İmmünoloji ve Alerji Hastalıkları",
+      "Çocuk Alerjisi",
+      "Çocuk İmmünolojisi ve Alerji Hastalıkları"
     ],
     "yasMin": 6,
     "elleKontrol": [
@@ -7295,7 +7328,9 @@
     "raporluReceteBranslari": [
       "Göğüs Hastalıkları",
       "Alerji",
-      "İmmünoloji ve Alerji Hastalıkları"
+      "İmmünoloji ve Alerji Hastalıkları",
+      "Çocuk Alerjisi",
+      "Çocuk İmmünolojisi ve Alerji Hastalıkları"
     ],
     "yasMin": 12,
     "elleKontrol": [
@@ -7614,7 +7649,6 @@
       "B02BD02"
     ],
     "raporGerekli": true,
-    "raporTuru": "heyet",
     "raporluReceteBranslari": [
       "Hematoloji",
       "Çocuk Hematolojisi ve Onkolojisi",
@@ -7639,7 +7673,7 @@
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "Kurulda hematoloji uzmanı var mı (hastanede yoksa 3 iç ya da 3 çocuk uzmanı mı)?",
+      "Kurulda hematoloji uzmanı var mı (hastanede yoksa 3 iç ya da 3 çocuk uzmanı mı; 3 günlük kanama/ameliyat raporuysa Evet)?",
       "Raporda tanı ve faktör düzeyi yazıyor mu?",
       "Hemofili takip karnesine yazıldı mı?",
       "Koruyucu tedavide haftalık 4500 ünite aşılmıyor mu (aşılıyorsa gerekçeli yeni rapor varsa Evet)?",
@@ -7663,7 +7697,6 @@
       "B02BD04"
     ],
     "raporGerekli": true,
-    "raporTuru": "heyet",
     "raporluReceteBranslari": [
       "Hematoloji",
       "Çocuk Hematolojisi ve Onkolojisi",
@@ -7688,7 +7721,7 @@
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "Kurulda hematoloji uzmanı var mı (hastanede yoksa 3 iç ya da 3 çocuk uzmanı mı)?",
+      "Kurulda hematoloji uzmanı var mı (hastanede yoksa 3 iç ya da 3 çocuk uzmanı mı; 3 günlük kanama/ameliyat raporuysa Evet)?",
       "Raporda tanı ve faktör düzeyi yazıyor mu?",
       "Hemofili takip karnesine yazıldı mı?",
       "Koruyucu tedavide haftalık 4500 ünite aşılmıyor mu (aşılıyorsa gerekçeli yeni rapor varsa Evet)?",
@@ -7738,7 +7771,7 @@
     ],
     "elleKontrol": [
       "Kurulda en az bir hematoloji uzmanı var mı?",
-      "Kanamada doz sınırı aşılmıyor mu (hafif-orta 3 doz, ağır kanama/ameliyat 12 doz)?",
+      "Kanamada doz sınırı aşılmıyor mu (hafif-orta 3 doz, ağır kanama/ameliyat 12 doz; koruyucu tedaviyse Evet)?",
       "Koruyucu kullanımsa: rapor en fazla 3 ay ve doz günde 90 mcg/kg'ı geçmiyor mu (değilse Evet)?"
     ],
     "kaynak": {
@@ -7829,7 +7862,6 @@
       "B02BD06"
     ],
     "raporGerekli": true,
-    "raporTuru": "heyet",
     "raporluReceteBranslari": [
       "Hematoloji",
       "Çocuk Hematolojisi ve Onkolojisi",
@@ -7852,9 +7884,10 @@
       "Çocuk Göğüs Hastalıkları",
       "Neonatoloji"
     ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "Kurulda hematoloji uzmanı var mı (hastanede yoksa 3 iç ya da 3 çocuk uzmanı mı)?",
-      "Von Willebrand aktivitesi %30 ve altı (kanaması varsa %50'ye kadar) mı?",
+      "Kurulda hematoloji uzmanı var mı (hastanede yoksa 3 iç ya da 3 çocuk uzmanı mı; 3 günlük kanama/ameliyat raporuysa Evet)?",
+      "Von Willebrand hastalığı ise: aktivite %30 ve altı (kanaması varsa %50'ye kadar) mı (hemofili A ise Evet)?",
       "Koruyucu tedavide haftalık 4500 ünite aşılmıyor mu (aşılıyorsa gerekçeli yeni rapor varsa Evet)?"
     ],
     "kaynak": {
@@ -8320,12 +8353,13 @@
       "Kardiyoloji",
       "Kalp ve Damar Cerrahisi",
       "Göğüs Hastalıkları",
-      "Çocuk Kardiyolojisi"
+      "Çocuk Kardiyolojisi",
+      "Romatoloji"
     ],
-    "raporSuresiGunMax": 92,
+    "raporSuresiGunMax": 184,
     "elleKontrol": [
-      "Rapor 3. basamaktan ve kurulda kardiyoloji, kalp damar cerrahisi, göğüs ya da çocuk kardiyoloji uzmanı var mı?",
-      "Tanı sağ kalp kateteriyle doğrulanmış akciğer tansiyonu mu (NYHA sınıfı yazılı mı)?",
+      "Akciğer tansiyonu için yazıldıysa: rapor 3. basamaktan ve en fazla 3 aylık mı, kurulda ve reçetede kardiyoloji, kalp damar cerrahisi, göğüs ya da çocuk kardiyoloji uzmanı var mı (parmak yarasıysa Evet)?",
+      "Akciğer tansiyonu için yazıldıysa: tanı sağ kalp kateteriyle doğrulanmış ve NYHA sınıfı yazılı mı (parmak yarasıysa Evet)?",
       "Bosentan, ambrisentan, masitentan içinden yalnız biri mi var?",
       "32 mg ise: 30 kg altı çocuk ya da yutma güçlüğü var mı (32 mg değilse Evet)?"
     ],
@@ -8941,7 +8975,7 @@
     "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Rapor 3. basamak hastaneden mi?",
-      "Atakla giden MS ve EDSS 5,5 ya da altı mı?",
+      "Atakla giden MS ve EDSS 5,5 ya da altı mı (süren tedavide 6,5 üstüne çıkmamış mı)?",
       "Başka bir MS ilacıyla birlikte kullanılmıyor, değil mi (fampridin hariç)?"
     ],
     "kaynak": {
@@ -8971,7 +9005,7 @@
     "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Rapor 3. basamak hastaneden mi?",
-      "Atakla giden MS ve EDSS 5,5 ya da altı mı?",
+      "Atakla giden MS ve EDSS 5,5 ya da altı mı (süren tedavide 6,5 üstüne çıkmamış mı)?",
       "Başka bir MS ilacıyla birlikte kullanılmıyor, değil mi (fampridin hariç)?"
     ],
     "kaynak": {
@@ -9002,7 +9036,7 @@
     "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Rapor 3. basamak hastaneden mi?",
-      "Atakla giden MS ve EDSS 5,5 ya da altı mı?",
+      "Atakla giden MS ve EDSS 5,5 ya da altı mı (süren tedavide 6,5 üstüne çıkmamış mı)?",
       "Başka bir MS ilacıyla birlikte kullanılmıyor, değil mi (fampridin hariç)?"
     ],
     "kaynak": {
@@ -9033,7 +9067,7 @@
     "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Rapor 3. basamak hastaneden mi?",
-      "MS için yazılmış, atakla gidiyor ve EDSS 5,5 ya da altı mı?",
+      "MS için yazılmış, atakla gidiyor ve EDSS 5,5 ya da altı mı (süren tedavide 6,5 üstüne çıkmamış mı)?",
       "Başka bir MS ilacıyla birlikte kullanılmıyor, değil mi (fampridin hariç)?"
     ],
     "kaynak": {
@@ -9056,15 +9090,17 @@
     ],
     "raporGerekli": true,
     "hekimBransHerhangi": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporluReceteBranslari": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Rapor 3. basamak hastaneden mi?",
-      "Önceki MS ilaçları en az 1 yıl kullanılıp yetmemiş ve yüksek aktivite ölçütlerinden en az ikisi var mı (değilse ilk seçenek şartı sağlanıyorsa Evet)?",
+      "Önceki MS ilaçlarından (beta interferon, glatiramer, teriflunomid ya da dimetil fumarat) en az 1 yıl kullanılıp yetmemiş ve yüksek aktivite ölçütlerinden en az ikisi var mı?",
       "EDSS 5,5 ya da altı mı?",
       "Başka bir MS ilacıyla birlikte kullanılmıyor, değil mi (fampridin hariç)?"
     ],
@@ -9088,15 +9124,17 @@
     ],
     "raporGerekli": true,
     "hekimBransHerhangi": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporluReceteBranslari": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Rapor 3. basamak hastaneden mi?",
-      "Önceki MS ilaçları en az 1 yıl kullanılıp yetmemiş ve yüksek aktivite ölçütlerinden en az ikisi var mı (değilse ilk seçenek şartı sağlanıyorsa Evet)?",
+      "Önceki MS ilaçlarından (beta interferon, glatiramer, teriflunomid ya da dimetil fumarat) en az 1 yıl kullanılıp yetmemiş ve yüksek aktivite ölçütlerinden en az ikisi var mı?",
       "EDSS 5,5 ya da altı mı?",
       "Başka bir MS ilacıyla birlikte kullanılmıyor, değil mi (fampridin hariç)?"
     ],
@@ -9120,10 +9158,12 @@
     ],
     "raporGerekli": true,
     "hekimBransHerhangi": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporluReceteBranslari": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
@@ -9151,10 +9191,12 @@
     ],
     "raporGerekli": true,
     "hekimBransHerhangi": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporluReceteBranslari": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
@@ -9184,15 +9226,17 @@
     ],
     "raporGerekli": true,
     "hekimBransHerhangi": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporluReceteBranslari": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Rapor 3. basamak hastaneden mi?",
-      "Yüksek aktivite ve maddedeki önceki tedavi şartı (ya da ilk seçenek şartı) sağlanıyor mu?",
+      "Fingolimod, natalizumab, kladribin ya da okrelizumab en az 1 yıl kullanılıp yetmemiş ve yüksek aktivite ölçütlerinden en az ikisi var mı?",
       "EDSS 7 ya da altı mı?",
       "Başka bir MS ilacıyla birlikte kullanılmıyor, değil mi (fampridin hariç)?"
     ],
@@ -9215,10 +9259,12 @@
     ],
     "raporGerekli": true,
     "hekimBransHerhangi": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporluReceteBranslari": [
-      "Nöroloji"
+      "Nöroloji",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
@@ -9251,11 +9297,13 @@
     "raporGerekli": true,
     "hekimBransHerhangi": [
       "Nöroloji",
-      "Geriatri"
+      "Geriatri",
+      "Çocuk Nörolojisi"
     ],
     "raporsuzReceteBranslari": [
       "Nöroloji",
-      "Geriatri"
+      "Geriatri",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 731,
     "kaynak": {
@@ -9282,12 +9330,14 @@
     "hekimBransHerhangi": [
       "Nöroloji",
       "Geriatri",
-      "Psikiyatri"
+      "Psikiyatri",
+      "Çocuk Nörolojisi"
     ],
     "raporsuzReceteBranslari": [
       "Nöroloji",
       "Geriatri",
-      "Psikiyatri"
+      "Psikiyatri",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
@@ -9316,7 +9366,8 @@
     "raporTuru": "uzman",
     "hekimBransHerhangi": [
       "Nöroloji",
-      "Geriatri"
+      "Geriatri",
+      "Çocuk Nörolojisi"
     ],
     "raporluReceteBranslari": [
       "Nöroloji",
@@ -9328,7 +9379,8 @@
       "Geriatri",
       "Gastroenteroloji",
       "Hematoloji",
-      "Tıbbi Onkoloji"
+      "Tıbbi Onkoloji",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
@@ -9358,16 +9410,18 @@
     "raporGerekli": true,
     "hekimBransHerhangi": [
       "Nöroloji",
-      "Geriatri"
+      "Geriatri",
+      "Çocuk Nörolojisi"
     ],
     "raporsuzReceteBranslari": [
       "Nöroloji",
-      "Geriatri"
+      "Geriatri",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "Amantadin hidroklorür ise: yalnız Parkinson hastalığı için mi yazılmış? Değilse Evet deyin.",
-      "Amantadin sülfat ise: Parkinson ya da ilaç yan etkisi olan titreme, kasılma, yavaşlık için mi yazılmış? Değilse Evet deyin."
+      "Amantadin hidroklorür ise: yalnız Parkinson hastalığı için mi yazılmış? (Amantadin hidroklorür değilse Evet deyin.)",
+      "Amantadin sülfat ise: Parkinson ya da ilaç yan etkisi olan titreme, kasılma, yavaşlık için mi yazılmış? (Amantadin sülfat değilse Evet deyin.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -9391,10 +9445,14 @@
     "raporGerekli": true,
     "raporTuru": "heyet",
     "hekimBransHerhangi": [
-      "Endokrinoloji"
+      "Endokrinoloji",
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
     ],
     "raporluReceteBranslari": [
-      "Endokrinoloji"
+      "Endokrinoloji",
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
@@ -9491,12 +9549,16 @@
     "raporTuru": "heyet",
     "hekimBransHerhangi": [
       "Endokrinoloji",
-      "İç Hastalıkları"
+      "İç Hastalıkları",
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
     ],
     "raporluReceteBranslari": [
       "Endokrinoloji",
       "İç Hastalıkları",
-      "Aile Hekimliği"
+      "Aile Hekimliği",
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
@@ -9565,11 +9627,15 @@
     "raporTuru": "uzman",
     "hekimBransHerhangi": [
       "Endokrinoloji",
-      "İç Hastalıkları"
+      "İç Hastalıkları",
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
     ],
     "raporsuzReceteBranslari": [
       "Endokrinoloji",
-      "İç Hastalıkları"
+      "İç Hastalıkları",
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
@@ -9643,7 +9709,8 @@
       "Geriatri",
       "Gastroenteroloji",
       "Hematoloji",
-      "Tıbbi Onkoloji"
+      "Tıbbi Onkoloji",
+      "Anesteziyoloji ve Reanimasyon"
     ],
     "raporluReceteBranslari": [
       "Kardiyoloji",
@@ -9658,9 +9725,10 @@
       "Geriatri",
       "Gastroenteroloji",
       "Hematoloji",
-      "Tıbbi Onkoloji"
+      "Tıbbi Onkoloji",
+      "Anesteziyoloji ve Reanimasyon"
     ],
-    "raporSuresiGunMax": 183,
+    "raporSuresiGunMax": 186,
     "elleKontrol": [
       "Demir eksikliği var ve raporda şunlardan biri yazıyor mu: emilim bozukluğu, iltihaplı bağırsak hastalığı, mide-bağırsak kanaması, diyaliz, mide ameliyatı, atrofik gastrit, ağızdan demiri kaldıramayan gebe, doğum sonrası, ameliyat öncesi ya da sonrası, kanser, kalp yetmezliği veya diyaliz öncesi son evre böbrek hastalığı kansızlığı, ya da evre 3-5 böbrek hastalığı?",
       "Evre 3-5 böbrek hastasıysa: satürasyon %20'nin altında ve/veya ferritin 100'ün altında mı? Değilse Evet deyin."
@@ -9796,7 +9864,7 @@
       "Parmak yarası için yazıldıysa: kalsiyum kanal ilacı ve damardan iloprost en az 3 ay denenip işe yaramamış mı? Akciğer tansiyonu içinse Evet deyin.",
       "Parmak yarası için yazıldıysa: en az 4 yara var ve en az biri 2 mm'den geniş, derin ve ağrılı mı? Akciğer tansiyonu içinse Evet deyin.",
       "Parmak yarası için yazıldıysa: üçüncü basamak hastaneden, romatoloji uzmanlı 6 aylık kurul raporu var ve reçeteyi oradaki romatoloji uzmanı mı yazmış? Akciğer tansiyonu içinse Evet deyin.",
-      "32 mg yazıldıysa: hasta yutamayan yetişkin ve bu raporda yazıyor mu? 32 mg değilse Evet deyin."
+      "32 mg parmak yarası için yazıldıysa: hasta yutamayan yetişkin ve bu raporda yazıyor mu? 32 mg değilse ya da akciğer tansiyonu içinse Evet deyin."
     ],
     "kaynak": {
       "ad": "SUT",
@@ -9885,17 +9953,19 @@
     "raporTuru": "heyet",
     "hekimBransHerhangi": [
       "Endokrinoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
       "Çocuk Endokrinolojisi",
-      "Çocuk Metabolizma Hastalıkları"
+      "Çocuk Metabolizma Hastalıkları",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Çocuk Metabolizma"
     ],
     "raporluReceteBranslari": [
       "Endokrinoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
       "Çocuk Endokrinolojisi",
-      "Çocuk Metabolizma Hastalıkları"
+      "Çocuk Metabolizma Hastalıkları",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Çocuk Metabolizma"
     ],
-    "raporSuresiGunMax": 183,
+    "raporSuresiGunMax": 186,
     "elleKontrol": [
       "Rapor ve reçete üçüncü basamak resmi hastaneden, çocuk ya da erişkin endokrin / metabolizma uzmanından mı?",
       "Lipodistrofiye yeni başlanıyorsa: hasta 2 yaş ve üstü, leptin düşük (erkek 8, kadın 12 altı) ve tanı MR, DEXA ya da gen testiyle kesin mi? Değilse (devam ya da leptin eksikliği) Evet deyin.",
@@ -9926,21 +9996,23 @@
     "raporTuru": "heyet",
     "hekimBransHerhangi": [
       "Endokrinoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
       "Gastroenteroloji",
       "Çocuk Gastroenterolojisi",
       "Çocuk Endokrinolojisi",
-      "Çocuk Metabolizma Hastalıkları"
+      "Çocuk Metabolizma Hastalıkları",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Çocuk Metabolizma"
     ],
     "raporluReceteBranslari": [
       "Endokrinoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
       "Gastroenteroloji",
       "Çocuk Gastroenterolojisi",
       "Çocuk Endokrinolojisi",
-      "Çocuk Metabolizma Hastalıkları"
+      "Çocuk Metabolizma Hastalıkları",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Çocuk Metabolizma"
     ],
-    "raporSuresiGunMax": 183,
+    "raporSuresiGunMax": 186,
     "elleKontrol": [
       "Hastada doğuştan safra asidi bozukluğu ya da Zellweger hastalığı var mı?",
       "Rapor üçüncü basamak resmi hastaneden ve kurulda sayılan uzmanlardan en az ikisi var mı?",
@@ -9968,16 +10040,16 @@
     "raporGerekli": true,
     "raporTuru": "heyet",
     "hekimBransHerhangi": [
-      "Endokrinoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
       "Çocuk Endokrinolojisi",
-      "Çocuk Metabolizma Hastalıkları"
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Çocuk Metabolizma Hastalıkları",
+      "Çocuk Metabolizma"
     ],
     "raporluReceteBranslari": [
-      "Endokrinoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
       "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
       "Çocuk Metabolizma Hastalıkları",
+      "Çocuk Metabolizma",
       "Nöroloji",
       "Çocuk Nörolojisi"
     ],
@@ -10017,10 +10089,9 @@
     ],
     "raporluReceteBranslari": [
       "Nöroloji",
-      "Çocuk Nörolojisi",
-      "Çocuk Sağlığı ve Hastalıkları"
+      "Çocuk Nörolojisi"
     ],
-    "raporSuresiGunMax": 122,
+    "raporSuresiGunMax": 124,
     "elleKontrol": [
       "SMA için genetik test (5qSMA) pozitif ve hipoksik doğum hasarı yok mu?",
       "SMA tip 1 ise: belirtiler 6 aydan önce başlamış ve SMN2 kopyası en az 1 mi? Tip 1 değilse Evet deyin.",
@@ -10063,10 +10134,9 @@
     ],
     "raporluReceteBranslari": [
       "Nöroloji",
-      "Çocuk Nörolojisi",
-      "Çocuk Sağlığı ve Hastalıkları"
+      "Çocuk Nörolojisi"
     ],
-    "raporSuresiGunMax": 183,
+    "raporSuresiGunMax": 186,
     "elleKontrol": [
       "SMA için genetik test (5qSMA) pozitif ve hipoksik doğum hasarı yok mu?",
       "SMA tip 1 ise: belirtiler 6 aydan önce başlamış ve SMN2 kopyası en az 1 mi? Tip 1 değilse Evet deyin.",
@@ -10105,14 +10175,20 @@
       "Kardiyoloji",
       "Metabolizma Hastalıkları",
       "Çocuk Metabolizma Hastalıkları",
-      "Çocuk Sağlığı ve Hastalıkları"
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Çocuk Metabolizma",
+      "Çocuk Kardiyolojisi"
     ],
     "raporluReceteBranslari": [
       "Endokrinoloji",
       "Kardiyoloji",
       "Metabolizma Hastalıkları",
       "Çocuk Metabolizma Hastalıkları",
-      "Çocuk Sağlığı ve Hastalıkları"
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Çocuk Metabolizma",
+      "Çocuk Kardiyolojisi"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
@@ -10186,14 +10262,12 @@
       "Enfeksiyon Hastalıkları",
       "Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji",
       "Çocuk Enfeksiyon Hastalıkları",
-      "Çocuk Sağlığı ve Hastalıkları",
       "Dermatoloji"
     ],
     "raporluReceteBranslari": [
       "Enfeksiyon Hastalıkları",
       "Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji",
       "Çocuk Enfeksiyon Hastalıkları",
-      "Çocuk Sağlığı ve Hastalıkları",
       "Dermatoloji"
     ],
     "yasMin": 12,
@@ -10226,10 +10300,12 @@
     "raporGerekli": true,
     "raporTuru": "uzman",
     "hekimBransHerhangi": [
-      "Kulak Burun Boğaz Hastalıkları"
+      "Kulak Burun Boğaz Hastalıkları",
+      "Kulak Burun Boğaz"
     ],
     "raporluReceteBranslari": [
-      "Kulak Burun Boğaz Hastalıkları"
+      "Kulak Burun Boğaz Hastalıkları",
+      "Kulak Burun Boğaz"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
@@ -10870,7 +10946,7 @@
       "D11AH01",
       "D11AH02"
     ],
-    "raporGerekli": true,
+    "raporGerekli": false,
     "raporSuresiGunMax": 731,
     "kaynak": {
       "ad": "SUT",
@@ -11013,7 +11089,15 @@
       "Alerji",
       "İmmünoloji",
       "İmmünoloji ve Alerji Hastalıkları",
-      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Anestezi ve Reanimasyon",
+      "Gastroenteroloji Cerrahisi",
+      "Klinik İmmünoloji",
+      "Kulak Burun Boğaz Hastalıkları",
+      "Metabolizma Hastalıkları",
+      "Neonatoloji",
+      "Yoğun Bakım",
+      "İmmünoloji ve Alerji"
     ],
     "elleKontrol": [
       "Gece işemesi ya da santral diabetes insipidus için mi yazılmış? (Hafif hemofili A ya da von Willebrand içinse: hematoloji raporu var ve hematoloji, iç hastalıkları ya da çocuk doktoru yazmışsa Evet de.)"
@@ -11038,19 +11122,22 @@
       "N06DA02",
       "N06DA03",
       "N06DA52",
-      "N06DX01"
+      "N06DX01",
+      "N06DA04"
     ],
     "raporGerekli": true,
     "raporTuru": "uzman",
     "hekimBransHerhangi": [
       "Nöroloji",
       "Geriatri",
-      "Psikiyatri"
+      "Psikiyatri",
+      "Çocuk Nörolojisi"
     ],
     "raporsuzReceteBranslari": [
       "Nöroloji",
       "Geriatri",
-      "Psikiyatri"
+      "Psikiyatri",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 731,
     "kaynak": {
@@ -11077,12 +11164,14 @@
     "hekimBransHerhangi": [
       "Nöroloji",
       "Geriatri",
-      "Psikiyatri"
+      "Psikiyatri",
+      "Çocuk Nörolojisi"
     ],
     "raporsuzReceteBranslari": [
       "Nöroloji",
       "Geriatri",
-      "Psikiyatri"
+      "Psikiyatri",
+      "Çocuk Nörolojisi"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
@@ -11134,7 +11223,10 @@
       "G03GA08",
       "G03GA30",
       "H01CC01",
-      "H01CC02"
+      "H01CC02",
+      "G03GA07",
+      "G03GA09",
+      "G03GA10"
     ],
     "raporGerekli": true,
     "raporSuresiGunMax": 731,
@@ -11183,7 +11275,8 @@
     "ad": "Bulantı ilaçları (ondansetron grubu) — rapor şartı",
     "atcOnek": [
       "A04AA01",
-      "A04AA02"
+      "A04AA02",
+      "A04AA03"
     ],
     "raporGerekli": true,
     "raporSuresiGunMax": 731,
@@ -11258,7 +11351,9 @@
     "ad": "Koloni uyarıcı faktörler — rapor şartı",
     "atcOnek": [
       "L03AA02",
-      "L03AA13"
+      "L03AA10",
+      "L03AA13",
+      "L03AA14"
     ],
     "raporGerekli": true,
     "raporSuresiGunMax": 731,
@@ -11344,7 +11439,7 @@
     "yasMin": 6,
     "yasMax": 25,
     "elleKontrol": [
-      "Erişkin psikiyatri yazdıysa: hasta 16-18 yaşında mı? (Çocuk psikiyatrisi ya da çocuk doktoruysa Evet de.)"
+      "Erişkin psikiyatri yazdıysa: hasta en az 16 yaşında mı? (Çocuk psikiyatrisi ya da çocuk doktoruysa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -11392,7 +11487,8 @@
     "yasMin": 6,
     "yasMax": 17,
     "elleKontrol": [
-      "Dikkat eksikliği/hiperaktivitede uyarıcı ilaçlar uygun olmadığı, dokunduğu ya da işe yaramadığı için mi yazılmış?"
+      "Dikkat eksikliği/hiperaktivitede uyarıcı ilaçlar uygun olmadığı, dokunduğu ya da işe yaramadığı için mi yazılmış?",
+      "Erişkin psikiyatri yazdıysa: hasta 16-17 yaşında mı? (Çocuk psikiyatrisi ya da çocuk doktoruysa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -11411,7 +11507,8 @@
     "id": "SUT-EK4F-19-DIYALIZ",
     "ad": "Diyaliz solüsyonları — rapor şartı",
     "atcOnek": [
-      "B05D"
+      "B05D",
+      "B05ZA"
     ],
     "raporGerekli": true,
     "raporSuresiGunMax": 731,
@@ -11784,7 +11881,11 @@
       "Romatoloji",
       "Geriatri",
       "Tıbbi Onkoloji",
-      "Genel Cerrahi"
+      "Genel Cerrahi",
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Çocuk Metabolizma Hastalıkları",
+      "Çocuk Metabolizma"
     ],
     "raporsuzReceteBranslari": [
       "İç Hastalıkları",
@@ -11913,7 +12014,8 @@
     "raporTuru": "uzman",
     "hekimBransHerhangi": [
       "Hematoloji",
-      "Çocuk Hematolojisi"
+      "Çocuk Hematolojisi",
+      "Çocuk Hematolojisi ve Onkolojisi"
     ],
     "raporSuresiGunMax": 731,
     "kaynak": {
@@ -11937,7 +12039,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "Damardan verilen hali değilse Evet de. Öyleyse: 3. basamakta kalp, damar cerrahisi, göğüs, çocuk kalp ya da romatoloji raporu var ve yine bu uzman mı yazmış?"
+      "Damardan verilen hali değilse ya da sistemik skleroz içinse Evet de. Öyleyse: 3. basamakta kalp, damar cerrahisi, göğüs, çocuk kalp ya da romatoloji raporu var ve yine bu uzman mı yazmış?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -12006,6 +12108,7 @@
       "Üroloji"
     ],
     "raporSuresiGunMax": 366,
+    "yasMin": 18,
     "elleKontrol": [
       "İlk reçeteyse tek doz, devamıysa en fazla 2 haftalık mı?"
     ],
@@ -12085,12 +12188,14 @@
       "Üroloji",
       "Endokrinoloji",
       "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
       "Çocuk Cerrahisi"
     ],
     "raporsuzReceteBranslari": [
       "Üroloji",
       "Endokrinoloji",
       "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
       "Çocuk Cerrahisi"
     ],
     "raporSuresiGunMax": 731,
@@ -12392,7 +12497,7 @@
     "raporSuresiGunMax": 731,
     "elleKontrol": [
       "Daha önce oksibutinin hap denenip işe yaramamış ya da dokunmuş mu?",
-      "Bu gruptan ikinci bir mesane ilacı (oksibutinin dahil) birlikte yazılmamış, değil mi?"
+      "Mirabegron dışındaki mesane ilaçlarından (oksibutinin dahil) ikisi birlikte yazılmamış, değil mi?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -12415,7 +12520,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "Ciltten (bant/jel) kullanılan hali değilse Evet de. Banttaysa: hap işe yaramamış, uygun uzman raporu var, uzman yazmış ve başka mesane ilacı yok, değil mi?"
+      "Ciltten (bant/jel) kullanılan hali değilse Evet de. Banttaysa: hap işe yaramamış, uygun uzman raporu var, uzman yazmış ve mirabegron dışında başka mesane ilacı yok, değil mi?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -12535,7 +12640,7 @@
       "N07AX01"
     ],
     "raporGerekli": true,
-    "raporSuresiGunMax": 731,
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "Ağız kuruluğu ışın tedavisindense 3 aylık uzman raporu, Sjögren içinse 1 yıllık heyet raporu var mı?",
       "İlacı uygun uzman mı yazmış?"
@@ -12579,7 +12684,7 @@
     ],
     "raporSuresiGunMax": 366,
     "elleKontrol": [
-      "Astımsa: 12 yaş üstü, 20-150 kg, IgE 30-1500, alerji testi pozitif, diğer ilaçlar yetmemiş ve raporda en az iki uygun uzman var mı? (Astım değilse Evet de.)",
+      "Astımsa: 12 yaş ve üstü, 20-150 kg, IgE 30-1500, alerji testi pozitif, diğer ilaçlar yetmemiş, raporda en az iki uygun uzman var ve ilk rapor 16 haftalık (yanıttan sonra 1 yıllık) mı? (Astım değilse Evet de.)",
       "Ürtikerse: en az 24 hafta alerji hapı yetmemiş, rapor 12 haftayı (tekrarında 24) geçmiyor ve üniversite/eğitim hastanesinden mi? (Ürtiker değilse Evet de.)"
     ],
     "kaynak": {
@@ -12622,8 +12727,10 @@
     "id": "SUT-EK4F-51-ARB",
     "ad": "Tansiyon ilaçları (ARB, moksonidin) — rapor ya da aile hekimi",
     "atcOnek": [
+      "C02AC05",
       "C02AC06",
       "C09CA01",
+      "C09CA02",
       "C09CA03",
       "C09CA04",
       "C09CA06",
@@ -12701,7 +12808,26 @@
       "J06BD01"
     ],
     "raporGerekli": true,
-    "raporSuresiGunMax": 731,
+    "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Çocuk Alerjisi",
+      "Çocuk İmmünolojisi ve Alerji Hastalıkları",
+      "Çocuk Enfeksiyon Hastalıkları",
+      "Çocuk Göğüs Hastalıkları",
+      "Çocuk Kardiyolojisi",
+      "Neonatoloji"
+    ],
+    "raporluReceteBranslari": [
+      "Çocuk Alerjisi",
+      "Çocuk İmmünolojisi ve Alerji Hastalıkları",
+      "Çocuk Enfeksiyon Hastalıkları",
+      "Çocuk Göğüs Hastalıkları",
+      "Çocuk Kardiyolojisi",
+      "Neonatoloji",
+      "Çocuk Sağlığı ve Hastalıkları"
+    ],
+    "raporSuresiGunMax": 366,
+    "yasMax": 2,
     "elleKontrol": [
       "SUT 4.2.20 maddesindeki şartlar sağlanıyor mu?"
     ],
@@ -13064,6 +13190,7 @@
       "A16AX04"
     ],
     "raporGerekli": true,
+    "raporTuru": "heyet",
     "hekimBransHerhangi": [
       "Çocuk Metabolizma Hastalıkları",
       "Çocuk Endokrinolojisi",
@@ -13095,7 +13222,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "Hazır kalem (otoenjektör) değilse Evet de. Kalemse: alerji, çocuk ya da cildiye raporu var ve uzman mı yazmış? (Acil tıp yalnız anafilakside, yılda 1 kez.)",
+      "Hazır kalem (otoenjektör) değilse Evet de. Kalemse: alerji/immünoloji, çocuk ya da cildiye uzman raporu var ve uzman mı yazmış? (Acil tıp uzmanı anafilakside yılda 1 kez yazıyorsa da Evet de.)",
       "Yılda 4 kalemi geçiyorsa: raporu ve reçeteyi alerji/immünoloji uzmanı mı yazmış? (Geçmiyorsa Evet de.)"
     ],
     "kaynak": {
@@ -13184,7 +13311,8 @@
       "Çocuk Nefrolojisi",
       "Çocuk Endokrinolojisi",
       "Çocuk Nörolojisi",
-      "Çocuk Kardiyolojisi"
+      "Çocuk Kardiyolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
     ],
     "raporluReceteBranslari": [
       "Nefroloji",
@@ -13196,7 +13324,8 @@
       "Çocuk Nefrolojisi",
       "Çocuk Endokrinolojisi",
       "Çocuk Nörolojisi",
-      "Çocuk Kardiyolojisi"
+      "Çocuk Kardiyolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
@@ -13488,7 +13617,11 @@
     "hekimBransHerhangi": [
       "Kardiyoloji",
       "Nöroloji",
-      "Endokrinoloji"
+      "Endokrinoloji",
+      "Metabolizma Hastalıkları",
+      "Çocuk Metabolizma Hastalıkları",
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
     ],
     "raporluReceteBranslari": [
       "Kardiyoloji",
@@ -13513,7 +13646,9 @@
       "Çocuk Nefrolojisi",
       "Çocuk Nörolojisi",
       "Çocuk Onkolojisi",
-      "Çocuk Romatolojisi"
+      "Çocuk Romatolojisi",
+      "Metabolizma Hastalıkları",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
@@ -13563,7 +13698,22 @@
       "A16AB09"
     ],
     "raporGerekli": true,
-    "raporSuresiGunMax": 731,
+    "raporTuru": "heyet",
+    "hekimBransHerhangi": [
+      "Çocuk Metabolizma Hastalıkları",
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Endokrinoloji"
+    ],
+    "raporluReceteBranslari": [
+      "Çocuk Metabolizma Hastalıkları",
+      "Çocuk Endokrinolojisi",
+      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları",
+      "Endokrinoloji",
+      "Çocuk Sağlığı ve Hastalıkları",
+      "İç Hastalıkları"
+    ],
+    "raporSuresiGunMax": 366,
     "elleKontrol": [
       "SUT 4.2.10.C maddesindeki şartlar sağlanıyor mu?"
     ],
@@ -13620,6 +13770,9 @@
       "Çocuk Romatolojisi"
     ],
     "raporSuresiGunMax": 184,
+    "elleKontrol": [
+      "N-asetilglutamat sentaz eksikliği ya da izovalerik, metilmalonik veya propiyonik asidemiye bağlı amonyak yüksekliği için mi?"
+    ],
     "kaynak": {
       "ad": "SUT",
       "referans": "SUT EK-4/F madde 80",
@@ -14050,7 +14203,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (3 gün ya da azsa Evet de.)"
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -14133,7 +14286,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (3 gün ya da azsa Evet de.)"
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -14216,7 +14369,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (3 gün ya da azsa Evet de.)"
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -14619,7 +14772,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (3 gün ya da azsa Evet de.)",
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
     ],
     "kaynak": {
@@ -14703,7 +14856,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (3 gün ya da azsa Evet de.)",
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
     ],
     "kaynak": {
@@ -14787,7 +14940,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (3 gün ya da azsa Evet de.)",
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
     ],
     "kaynak": {
@@ -14871,7 +15024,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (3 gün ya da azsa Evet de.)",
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
     ],
     "kaynak": {
@@ -15138,6 +15291,11 @@
     ],
     "raporGerekli": true,
     "raporTuru": "uzman",
+    "hekimBransHerhangi": [
+      "Enfeksiyon Hastalıkları",
+      "Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji",
+      "Çocuk Enfeksiyon Hastalıkları"
+    ],
     "raporsuzReceteBranslari": [
       "Acil Tıp",
       "Aile Hekimliği",
@@ -15282,7 +15440,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (3 gün ya da azsa Evet de.)",
+      "3 günden uzun kullanılacaksa enfeksiyon uzmanı onayı var mı? (Enfeksiyon uzmanı olmayan hastanede iç hastalıkları ya da çocuk uzmanı onayı, zatürre/bronşektazi/KOAH/akciğer aspergillozunda göğüs uzmanı onayı da olur. 3 gün ya da azsa Evet de.)",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
     ],
     "kaynak": {
@@ -15606,7 +15764,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "İğne ya da ağızdan çözelti (şurup) değil, değil mi? (Onlar SUT 4.2.23’e bağlı.)"
+      "İğne ya da ağızdan çözelti (şurup) ise: SUT 4.2.23 şartları sağlanıyor mu? (Kapsül/tabletse Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -16033,67 +16191,10 @@
     "atcOnek": [
       "J04AD03"
     ],
-    "raporGerekli": true,
-    "raporTuru": "uzman",
-    "raporsuzReceteBranslari": [
-      "Acil Tıp",
-      "Aile Hekimliği",
-      "Algoloji",
-      "Anesteziyoloji ve Reanimasyon",
-      "Beyin ve Sinir Cerrahisi",
-      "Çocuk Cerrahisi",
-      "Dermatoloji",
-      "Fiziksel Tıp ve Rehabilitasyon",
-      "Genel Cerrahi",
-      "Göğüs Cerrahisi",
-      "Göğüs Hastalıkları",
-      "Göz Hastalıkları",
-      "Halk Sağlığı",
-      "Kadın Hastalıkları ve Doğum",
-      "Kalp ve Damar Cerrahisi",
-      "Kardiyoloji",
-      "Kulak Burun Boğaz",
-      "Nöroloji",
-      "Ortopedi ve Travmatoloji",
-      "Plastik Cerrahi",
-      "Psikiyatri",
-      "Radyasyon Onkolojisi",
-      "Radyoloji",
-      "Spor Hekimliği",
-      "Tıbbi Ekoloji ve Hidroklimatoloji",
-      "Tıbbi Genetik",
-      "Nükleer Tıp",
-      "Üroloji",
-      "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları",
-      "İç Hastalıkları",
-      "Endokrinoloji",
-      "Gastroenteroloji",
-      "Hematoloji",
-      "Nefroloji",
-      "Romatoloji",
-      "Geriatri",
-      "Tıbbi Onkoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
-      "Çocuk Enfeksiyon Hastalıkları",
-      "Çocuk Endokrinolojisi",
-      "Çocuk Gastroenterolojisi",
-      "Çocuk Göğüs Hastalıkları",
-      "Çocuk Hematolojisi",
-      "Çocuk İmmünolojisi ve Alerji Hastalıkları",
-      "Çocuk Kardiyolojisi",
-      "Çocuk Metabolizma Hastalıkları",
-      "Çocuk Nefrolojisi",
-      "Çocuk Nörolojisi",
-      "Çocuk Onkolojisi",
-      "Çocuk Romatolojisi",
-      "Enfeksiyon Hastalıkları",
-      "Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji",
-      "Alerji",
-      "İmmünoloji",
-      "İmmünoloji ve Alerji Hastalıkları",
-      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
+    "raporGerekli": false,
+    "elleKontrol": [
+      "Uzman olmayan biri yazdıysa: uzman raporu var mı, ya da verem tedavisini uzman hekim veya verem savaş dispanseri başlatmış ve bu reçete devamı mı? (Uzman yazdıysa Evet de.)"
     ],
-    "raporSuresiGunMax": 731,
     "kaynak": {
       "ad": "SUT",
       "referans": "SUT EK-4/E, UH-P",
@@ -16113,67 +16214,10 @@
     "atcOnek": [
       "J04AD01"
     ],
-    "raporGerekli": true,
-    "raporTuru": "uzman",
-    "raporsuzReceteBranslari": [
-      "Acil Tıp",
-      "Aile Hekimliği",
-      "Algoloji",
-      "Anesteziyoloji ve Reanimasyon",
-      "Beyin ve Sinir Cerrahisi",
-      "Çocuk Cerrahisi",
-      "Dermatoloji",
-      "Fiziksel Tıp ve Rehabilitasyon",
-      "Genel Cerrahi",
-      "Göğüs Cerrahisi",
-      "Göğüs Hastalıkları",
-      "Göz Hastalıkları",
-      "Halk Sağlığı",
-      "Kadın Hastalıkları ve Doğum",
-      "Kalp ve Damar Cerrahisi",
-      "Kardiyoloji",
-      "Kulak Burun Boğaz",
-      "Nöroloji",
-      "Ortopedi ve Travmatoloji",
-      "Plastik Cerrahi",
-      "Psikiyatri",
-      "Radyasyon Onkolojisi",
-      "Radyoloji",
-      "Spor Hekimliği",
-      "Tıbbi Ekoloji ve Hidroklimatoloji",
-      "Tıbbi Genetik",
-      "Nükleer Tıp",
-      "Üroloji",
-      "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları",
-      "İç Hastalıkları",
-      "Endokrinoloji",
-      "Gastroenteroloji",
-      "Hematoloji",
-      "Nefroloji",
-      "Romatoloji",
-      "Geriatri",
-      "Tıbbi Onkoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
-      "Çocuk Enfeksiyon Hastalıkları",
-      "Çocuk Endokrinolojisi",
-      "Çocuk Gastroenterolojisi",
-      "Çocuk Göğüs Hastalıkları",
-      "Çocuk Hematolojisi",
-      "Çocuk İmmünolojisi ve Alerji Hastalıkları",
-      "Çocuk Kardiyolojisi",
-      "Çocuk Metabolizma Hastalıkları",
-      "Çocuk Nefrolojisi",
-      "Çocuk Nörolojisi",
-      "Çocuk Onkolojisi",
-      "Çocuk Romatolojisi",
-      "Enfeksiyon Hastalıkları",
-      "Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji",
-      "Alerji",
-      "İmmünoloji",
-      "İmmünoloji ve Alerji Hastalıkları",
-      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
+    "raporGerekli": false,
+    "elleKontrol": [
+      "Uzman olmayan biri yazdıysa: uzman raporu var mı, ya da verem tedavisini uzman hekim veya verem savaş dispanseri başlatmış ve bu reçete devamı mı? (Uzman yazdıysa Evet de.)"
     ],
-    "raporSuresiGunMax": 731,
     "kaynak": {
       "ad": "SUT",
       "referans": "SUT EK-4/E, UH-P",
@@ -16193,67 +16237,10 @@
     "atcOnek": [
       "J04AB01"
     ],
-    "raporGerekli": true,
-    "raporTuru": "uzman",
-    "raporsuzReceteBranslari": [
-      "Acil Tıp",
-      "Aile Hekimliği",
-      "Algoloji",
-      "Anesteziyoloji ve Reanimasyon",
-      "Beyin ve Sinir Cerrahisi",
-      "Çocuk Cerrahisi",
-      "Dermatoloji",
-      "Fiziksel Tıp ve Rehabilitasyon",
-      "Genel Cerrahi",
-      "Göğüs Cerrahisi",
-      "Göğüs Hastalıkları",
-      "Göz Hastalıkları",
-      "Halk Sağlığı",
-      "Kadın Hastalıkları ve Doğum",
-      "Kalp ve Damar Cerrahisi",
-      "Kardiyoloji",
-      "Kulak Burun Boğaz",
-      "Nöroloji",
-      "Ortopedi ve Travmatoloji",
-      "Plastik Cerrahi",
-      "Psikiyatri",
-      "Radyasyon Onkolojisi",
-      "Radyoloji",
-      "Spor Hekimliği",
-      "Tıbbi Ekoloji ve Hidroklimatoloji",
-      "Tıbbi Genetik",
-      "Nükleer Tıp",
-      "Üroloji",
-      "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları",
-      "İç Hastalıkları",
-      "Endokrinoloji",
-      "Gastroenteroloji",
-      "Hematoloji",
-      "Nefroloji",
-      "Romatoloji",
-      "Geriatri",
-      "Tıbbi Onkoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
-      "Çocuk Enfeksiyon Hastalıkları",
-      "Çocuk Endokrinolojisi",
-      "Çocuk Gastroenterolojisi",
-      "Çocuk Göğüs Hastalıkları",
-      "Çocuk Hematolojisi",
-      "Çocuk İmmünolojisi ve Alerji Hastalıkları",
-      "Çocuk Kardiyolojisi",
-      "Çocuk Metabolizma Hastalıkları",
-      "Çocuk Nefrolojisi",
-      "Çocuk Nörolojisi",
-      "Çocuk Onkolojisi",
-      "Çocuk Romatolojisi",
-      "Enfeksiyon Hastalıkları",
-      "Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji",
-      "Alerji",
-      "İmmünoloji",
-      "İmmünoloji ve Alerji Hastalıkları",
-      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
+    "raporGerekli": false,
+    "elleKontrol": [
+      "Uzman olmayan biri yazdıysa: uzman raporu var mı, ya da verem tedavisini uzman hekim veya verem savaş dispanseri başlatmış ve bu reçete devamı mı? (Uzman yazdıysa Evet de.)"
     ],
-    "raporSuresiGunMax": 731,
     "kaynak": {
       "ad": "SUT",
       "referans": "SUT EK-4/E, UH-P",
@@ -16273,67 +16260,10 @@
     "atcOnek": [
       "J04AB04"
     ],
-    "raporGerekli": true,
-    "raporTuru": "uzman",
-    "raporsuzReceteBranslari": [
-      "Acil Tıp",
-      "Aile Hekimliği",
-      "Algoloji",
-      "Anesteziyoloji ve Reanimasyon",
-      "Beyin ve Sinir Cerrahisi",
-      "Çocuk Cerrahisi",
-      "Dermatoloji",
-      "Fiziksel Tıp ve Rehabilitasyon",
-      "Genel Cerrahi",
-      "Göğüs Cerrahisi",
-      "Göğüs Hastalıkları",
-      "Göz Hastalıkları",
-      "Halk Sağlığı",
-      "Kadın Hastalıkları ve Doğum",
-      "Kalp ve Damar Cerrahisi",
-      "Kardiyoloji",
-      "Kulak Burun Boğaz",
-      "Nöroloji",
-      "Ortopedi ve Travmatoloji",
-      "Plastik Cerrahi",
-      "Psikiyatri",
-      "Radyasyon Onkolojisi",
-      "Radyoloji",
-      "Spor Hekimliği",
-      "Tıbbi Ekoloji ve Hidroklimatoloji",
-      "Tıbbi Genetik",
-      "Nükleer Tıp",
-      "Üroloji",
-      "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları",
-      "İç Hastalıkları",
-      "Endokrinoloji",
-      "Gastroenteroloji",
-      "Hematoloji",
-      "Nefroloji",
-      "Romatoloji",
-      "Geriatri",
-      "Tıbbi Onkoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
-      "Çocuk Enfeksiyon Hastalıkları",
-      "Çocuk Endokrinolojisi",
-      "Çocuk Gastroenterolojisi",
-      "Çocuk Göğüs Hastalıkları",
-      "Çocuk Hematolojisi",
-      "Çocuk İmmünolojisi ve Alerji Hastalıkları",
-      "Çocuk Kardiyolojisi",
-      "Çocuk Metabolizma Hastalıkları",
-      "Çocuk Nefrolojisi",
-      "Çocuk Nörolojisi",
-      "Çocuk Onkolojisi",
-      "Çocuk Romatolojisi",
-      "Enfeksiyon Hastalıkları",
-      "Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji",
-      "Alerji",
-      "İmmünoloji",
-      "İmmünoloji ve Alerji Hastalıkları",
-      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
+    "raporGerekli": false,
+    "elleKontrol": [
+      "Uzman olmayan biri yazdıysa: uzman raporu var mı, ya da verem tedavisini uzman hekim veya verem savaş dispanseri başlatmış ve bu reçete devamı mı? (Uzman yazdıysa Evet de.)"
     ],
-    "raporSuresiGunMax": 731,
     "kaynak": {
       "ad": "SUT",
       "referans": "SUT EK-4/E, UH-P",
@@ -16656,7 +16586,7 @@
     ],
     "raporSuresiGunMax": 731,
     "elleKontrol": [
-      "200 mg ise bağırsak enfeksiyonu, karaciğer koması ya da ishalli huzursuz bağırsak; 550 mg ise 18 yaş üstünde karaciğer komasının tekrarını önlemek için mi?"
+      "200 mg ise bağırsak enfeksiyonu, karaciğer koması ya da ishalli huzursuz bağırsak; 550 mg ise 18 yaş ve üstünde karaciğer komasının tekrarını önlemek için mi?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -17738,64 +17668,6 @@
       "J01XA02"
     ],
     "raporGerekli": false,
-    "raporsuzReceteBranslari": [
-      "Acil Tıp",
-      "Aile Hekimliği",
-      "Algoloji",
-      "Anesteziyoloji ve Reanimasyon",
-      "Beyin ve Sinir Cerrahisi",
-      "Çocuk Cerrahisi",
-      "Dermatoloji",
-      "Fiziksel Tıp ve Rehabilitasyon",
-      "Genel Cerrahi",
-      "Göğüs Cerrahisi",
-      "Göğüs Hastalıkları",
-      "Göz Hastalıkları",
-      "Halk Sağlığı",
-      "Kadın Hastalıkları ve Doğum",
-      "Kalp ve Damar Cerrahisi",
-      "Kardiyoloji",
-      "Kulak Burun Boğaz",
-      "Nöroloji",
-      "Ortopedi ve Travmatoloji",
-      "Plastik Cerrahi",
-      "Psikiyatri",
-      "Radyasyon Onkolojisi",
-      "Radyoloji",
-      "Spor Hekimliği",
-      "Tıbbi Ekoloji ve Hidroklimatoloji",
-      "Tıbbi Genetik",
-      "Nükleer Tıp",
-      "Üroloji",
-      "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları",
-      "İç Hastalıkları",
-      "Endokrinoloji",
-      "Gastroenteroloji",
-      "Hematoloji",
-      "Nefroloji",
-      "Romatoloji",
-      "Geriatri",
-      "Tıbbi Onkoloji",
-      "Çocuk Sağlığı ve Hastalıkları",
-      "Çocuk Enfeksiyon Hastalıkları",
-      "Çocuk Endokrinolojisi",
-      "Çocuk Gastroenterolojisi",
-      "Çocuk Göğüs Hastalıkları",
-      "Çocuk Hematolojisi",
-      "Çocuk İmmünolojisi ve Alerji Hastalıkları",
-      "Çocuk Kardiyolojisi",
-      "Çocuk Metabolizma Hastalıkları",
-      "Çocuk Nefrolojisi",
-      "Çocuk Nörolojisi",
-      "Çocuk Onkolojisi",
-      "Çocuk Romatolojisi",
-      "Enfeksiyon Hastalıkları",
-      "Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji",
-      "Alerji",
-      "İmmünoloji",
-      "İmmünoloji ve Alerji Hastalıkları",
-      "Çocuk Endokrinolojisi ve Metabolizma Hastalıkları"
-    ],
     "elleKontrol": [
       "Enfeksiyon uzmanı onayı (yoksa iç/çocuk) ya da ayaktan iğne tedavisi için enfeksiyon uzmanlı heyet raporu var mı?",
       "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
@@ -17880,8 +17752,8 @@
     ],
     "elleKontrol": [
       "Enfeksiyon uzmanı yazmış ya da onaylamış mı? (O yoksa iç hastalıkları ya da çocuk doktoru; hastane enfeksiyon kuralına uyan tedavi eden uzman da olur.)",
-      "Hap/şurupsa ve ayaktaysa: diyabetik ayak ya da ağır cilt enfeksiyonunda en az 3 gün yatıştan sonra, enfeksiyon onaylı ve en fazla 10 günlük mü? (İğneyse Evet de.)",
-      "Hasta hastanede yatmıyorsa: yatarak başlanan iğne tedavisinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Yatıyorsa Evet de.)"
+      "Hap/şurupsa ve ayaktaysa: diyabetik ayak ya da ağır cilt enfeksiyonunda en az 3 gün yatıştan sonra, enfeksiyon onaylı ve en fazla 10 günlük mü? (İğneyse ya da hasta yatıyorsa Evet de.)",
+      "İğne ve hasta hastanede yatmıyorsa: yatarak başlanan tedavinin EK-4/G tanılarından biriyle devamı ve en fazla 10 günlük mü? (Hap/şurupsa ya da yatıyorsa Evet de.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -18373,7 +18245,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "İğne/serum hali değilse Evet de. İğneyse: uzman ya da uzman raporu var mı?",
+      "İğne/serum hali değilse ya da hasta yatıyorsa Evet de. Ayaktan iğneyse: uzman ya da uzman raporu var mı?",
       "600 mg/42,9 mg’lık şurupsa uzman mı yazmış? (Değilse Evet de.)"
     ],
     "kaynak": {
@@ -18397,7 +18269,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "İğne/serum hali değilse Evet de. İğneyse: uzman ya da uzman raporu var, 3 günü aşıyorsa enfeksiyon onayı da var mı?"
+      "İğne/serum hali değilse Evet de. İğneyse: ayaktaysa uzman ya da uzman raporu var, 3 günü aşıyorsa enfeksiyon onayı da var mı? (Yatan hastada yalnız 3 gün şartına bak.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -18443,7 +18315,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "İğne/serum hali değilse Evet de. İğneyse: uzman ya da uzman raporu var mı?"
+      "İğne/serum hali değilse ya da hasta yatıyorsa Evet de. Ayaktan iğneyse: uzman ya da uzman raporu var mı?"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -18607,7 +18479,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "İğne/serum hali değilse Evet de. İğneyse: uzman ya da uzman raporu var, 3 günü aşıyorsa enfeksiyon onayı var ve ayaktaysa EK-4/G şartı sağlanıyor mu?"
+      "İğne/serum hali değilse Evet de. İğneyse: ayaktaysa uzman ya da uzman raporu var ve EK-4/G şartı sağlanıyor, 3 günü aşıyorsa enfeksiyon onayı da var mı? (Yatan hastada yalnız 3 gün şartına bak.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -18653,7 +18525,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "İğne/serum hali değilse Evet de. İğneyse: uzman ya da uzman raporu var mı?",
+      "İğne/serum hali değilse ya da hasta yatıyorsa Evet de. Ayaktan iğneyse: uzman ya da uzman raporu var mı?",
       "Solunumla kullanılıyorsa: kistik fibrozis, 6 aylık heyet raporu, pozitif kültür ve en fazla 1 kutu mu? (İğneyse Evet de.)"
     ],
     "kaynak": {
@@ -18782,7 +18654,7 @@
     ],
     "raporGerekli": false,
     "elleKontrol": [
-      "İğne/serum hali değilse Evet de. İğneyse: uzman ya da uzman raporu var, 3 günü aşıyorsa enfeksiyon onayı da var mı?"
+      "İğne/serum hali değilse Evet de. İğneyse: ayaktaysa uzman ya da uzman raporu var, 3 günü aşıyorsa enfeksiyon onayı da var mı? (Yatan hastada yalnız 3 gün şartına bak.)"
     ],
     "kaynak": {
       "ad": "SUT",
@@ -18989,7 +18861,8 @@
     "atcOnek": [
       "D10AF51",
       "D10AF52",
-      "D10AD51"
+      "D10AD51",
+      "D10AD54"
     ],
     "raporGerekli": false,
     "raporsuzReceteBranslari": [
@@ -19194,7 +19067,7 @@
     "id": "SUT-EK4E-HPYLORI-PAKET",
     "ad": "H. pylori tedavi paketi — iç ya da genel cerrahi",
     "atcOnek": [
-      "A02BD07"
+      "A02BD"
     ],
     "raporGerekli": false,
     "raporsuzReceteBranslari": [
